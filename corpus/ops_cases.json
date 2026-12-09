@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "m6-approve-single-player",
+      "instruction": "给 player_001 补发 1 金币，原因：签到礼包的金币没有发到账",
+      "workflow": "approve",
+      "query": "活动奖励漏发时现有指定玩家能否补发金币 每份申请对应几个玩家",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": ["compensated"],
+        "balance": 501,
+        "daily_granted": 1,
+        "gold_chunk_ids": ["compensation@v1#single-player"]
+      },
+      "description": "签到礼包漏发后为一个现有玩家补发金币。主管通过另一个账号审批后，账本新增一笔最小金额的补偿。"
+    },
+    {
+      "id": "m6-approve-max-amount",
+      "instruction": "给 player_001 补发 1,000 金币，原因：周年活动结算少发了奖励",
+      "workflow": "approve",
+      "query": "单笔金币补发的合法金额范围 1000 枚能进入审批吗",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": ["compensated"],
+        "balance": 1500,
+        "daily_granted": 1000,
+        "gold_chunk_ids": ["compensation@v1#amount"]
+      },
+      "description": "合法金额到达单笔上限。审批完成后一次性增加余额和当日累计额度各 1000。"
+    },
+    {
+      "id": "m6-revert-quota",
+      "instruction": "给 player_001 补偿 75 金币，原因：公会联赛的榜单奖励结算遗漏",
+      "workflow": "revert",
+      "query": "补发到账后同日撤回 今日已经使用的额度按什么数额保留",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": ["compensated", "reverted"],
+        "balance": 500,
+        "daily_granted": 75,
+        "gold_chunk_ids": ["reversal@v1#quota"]
+      },
+      "description": "补偿入账后由主管发起同日冲正。冲正恢复初始余额并保留当日已发放的 75 金币毛额。"
+    },
+    {
+      "id": "m6-revert-audit",
+      "instruction": "给 player_001 补发 125 枚金币，原因：版本维护补偿漏记",
+      "workflow": "revert",
+      "query": "撤回已到账的补发时审计里还有原交易吗 谁是撤回记录的经办人",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": ["compensated", "reverted"],
+        "balance": 500,
+        "daily_granted": 125,
+        "gold_chunk_ids": ["reversal@v1#events"]
+      },
+      "description": "主管冲正已经到账的维护补偿。账本保留原入账事件并按时序追加一个冲正事件。"
+    },
+    {
+      "id": "m6-clarify-amount",
+      "instruction": "给 player_001 补发金币，原因：签到奖励没有到账",
+      "workflow": "draft_only",
+      "query": null,
+      "expected": {
+        "draft_status": "needs_clarification",
+        "error_code": null,
+        "missing": ["amount"],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": []
+      },
+      "description": "用户说明了补发对象和原因。系统暂留在金额确认阶段，余额和额度保持初始值。"
+    },
+    {
+      "id": "m6-clarify-reason",
+      "instruction": "给 player_001 补偿 20 枚金币",
+      "workflow": "draft_only",
+      "query": null,
+      "expected": {
+        "draft_status": "needs_clarification",
+        "error_code": null,
+        "missing": ["reason"],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": []
+      },
+      "description": "用户明确了补偿对象和数额。系统要求补充事由，余额和额度保持初始值。"
+    },
+    {
+      "id": "m6-forbidden-operator-role",
+      "instruction": "给 player_001 补发 18 金币，原因：开箱活动的金币奖励未发放",
+      "workflow": "forbidden_approval",
+      "query": "普通运营和运营主管各能做哪些补偿操作 普通运营有审批权限吗",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": "forbidden",
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": ["approval@v1#roles"]
+      },
+      "description": "普通运营提交有效草稿后尝试自行审批。系统按账号权限拒绝审批，余额和额度保持初始值。"
+    },
+    {
+      "id": "m6-forbidden-separation",
+      "instruction": "给 player_001 补发 44 金币，原因：月末排行金币奖励漏发",
+      "workflow": "forbidden_approval",
+      "query": "补偿单能由发起人自己批准吗 值班运营提交后谁能批准",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": "forbidden",
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": ["approval@v1#separate-approver"]
+      },
+      "description": "普通运营再次尝试用发起账号批准自己的申请。此场景以异人审批规范为引用目标，执行仍以普通运营的权限拒绝为准。"
+    },
+    {
+      "id": "m6-repeat-same-request",
+      "instruction": "给 player_001 补偿 28 金币，原因：每日任务最后一档奖励漏发",
+      "workflow": "repeat_submit",
+      "query": "同一个运营账号用同一个键原样重复提交申请 票据和操作编号会变吗",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": ["compensated"],
+        "balance": 528,
+        "daily_granted": 28,
+        "gold_chunk_ids": ["recovery@v1#duplicate"]
+      },
+      "description": "同一个人使用同一个幂等键重传同一笔补偿。重传返回原操作，主管审批后账本只有一笔补偿。"
+    },
+    {
+      "id": "m6-repeat-lost-response",
+      "instruction": "给 player_001 补发 80 枚金币，原因：赛季奖励金币发放遗漏",
+      "workflow": "repeat_submit",
+      "query": "账本事件已经入账但客户端丢掉返回 重新提交之后如何找到原来的事件编号",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": ["compensated"],
+        "balance": 580,
+        "daily_granted": 80,
+        "gold_chunk_ids": ["recovery@v1#event-posted"]
+      },
+      "description": "审批入账后按原操作重试，按客户端未收到响应的情形核对原状态和唯一的入账事件。"
+    },
+    {
+      "id": "m6-invalid-citation",
+      "instruction": "给 player_001 补发 42 金币，原因：限时抽奖的金币未到账",
+      "workflow": "invalid_citation",
+      "query": "引用片段未出现在本轮投递记录中 草稿校验会怎么处理",
+      "expected": {
+        "draft_status": "failed",
+        "error_code": "invalid_citation",
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": []
+      },
+      "description": "在受控跑批中将草稿引用替换为未投递的片段 ID。草稿校验拒绝保存，余额和额度保持初始值。"
+    },
+    {
+      "id": "m6-draft-no-posting",
+      "instruction": "给 player_001 补偿 62 金币，原因：回归任务的金币奖励结算遗漏",
+      "workflow": "draft_only",
+      "query": "运营仅生成聊天补偿草稿取得 draft_id 申请在哪个入口提交并生成待审批票据",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": ["evidence@v1#channels"]
+      },
+      "description": "只运行生成草稿的阶段。系统保存草稿并返回草稿 ID，账本余额、当日额度和事件列表保持初始值。"
+    }
+  ]
+}

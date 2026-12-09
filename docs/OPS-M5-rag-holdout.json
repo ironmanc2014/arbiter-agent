@@ -1,0 +1,4796 @@
+{
+  "scope": "冻结后的独立 QA",
+  "configuration": {
+    "index": {
+      "candidate_limit_per_retriever": 20,
+      "fusion": "equal_weight_reciprocal_rank",
+      "rrf_offset": 10,
+      "dense_similarity": "cosine",
+      "rerank_passage": "heading_and_sentence_max_cosine",
+      "rerank_normalization": "candidate_min_max",
+      "rerank_document_weight": 0.25,
+      "rerank_passage_weight": 0.25,
+      "rerank_bm25_weight": 0.5
+    },
+    "model_files_sha256": {
+      "onnx/model_quantized.onnx": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+      "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+    },
+    "onnxruntime_version": "1.24.4",
+    "source_sha256": {
+      "rag/chunk.py": "83f90d5f6c020e592931f5feb2bafd2c889092f85963957d14eb03702b5e4a39",
+      "rag/index.py": "daa5c1619bf70e83bfe54b77f5bba371549808f1f27bde65e402a9517bb4dc63",
+      "rag/dense.py": "cfde1e7ccfba472487f5b90bef286489fd2d1b95f4b655f06a5a0f97ebaf55b8",
+      "rag/hybrid.py": "0df853435fca33f0655609a8fb4058379b68b298f98ac023533e896f5a978646",
+      "eval/ops_rag.py": "880c4cd186746e5182110580cd73a1e02924eaeb4dd99571d2ca90f990f57216",
+      "eval/ops_rag_compare.py": "24cf34fb0b91c8bfa91f3e6128136ee5ab44239110bea49a2d2a9efbbc46836b"
+    },
+    "runbook_versions": {
+      "compensation": "v1",
+      "approval": "v1",
+      "reversal": "v1",
+      "recovery": "v1",
+      "evidence": "v1"
+    },
+    "runbook_chunks": {
+      "approval@v1#pending": "sha256:v1:e55cc9cfe130b080df721a580e8984af6f28c19178c8bf6630db75153962dbc0",
+      "approval@v1#separate-approver": "sha256:v1:24e34101afcb1ec43e7d36125c75cc58624c0ee8076933b91b87f14d4e901a62",
+      "approval@v1#roles": "sha256:v1:c69588c566c3ed9626928060d8a24419d440c1290da2ec64e919776989d246bd",
+      "approval@v1#deny": "sha256:v1:0f37732e9de7aa70712d275672c3db41f7101fd1411d7e1c6df35dc71e788dfa",
+      "approval@v1#stale": "sha256:v1:7a291341ebf08918495a5a9b1ee6e8b64f54fd04040fe2a3c38ef80be9c672b5",
+      "approval@v1#audit": "sha256:v1:ddd34ba34b93710725347d2140acb6c7d02f5cf143ca0cd2f5ad97f1d5411695",
+      "compensation@v1#single-player": "sha256:v1:efb4b63b9c1307fe6ae6721aa9cab0da59699c4384f35c02981cefe230bcc73d",
+      "compensation@v1#draft-fields": "sha256:v1:50554405a7e90c9b88638483b21c3fe2919f8cc9831c646ca9a30caad85f4383",
+      "compensation@v1#amount": "sha256:v1:8c001313fa7ce12be47899e0a53e84a63d97e78f4b03b80fac1dbef089cda73e",
+      "compensation@v1#business-day": "sha256:v1:ff0335646a44d6f1950a728f8928f2762462272da7df94bd073531072f4407f6",
+      "compensation@v1#daily-limit": "sha256:v1:7f0b260f94f5d0fccd59e10bdf415e27fd717a72ccb273f623fd4e8804177a0f",
+      "evidence@v1#chunk-version": "sha256:v1:dfa4786981829885523833e983894b12ccbda8fed95862e36b44fb7c124115ce",
+      "evidence@v1#delivery": "sha256:v1:181f036666e37860999bda79d58f78253cf1c29d72e01b4e98f32b70a29905f5",
+      "evidence@v1#citations": "sha256:v1:cc6994cfea04c83b9c2722f67ff635937c1e89013e515a6812d9f8383e262d4a",
+      "evidence@v1#carry-forward": "sha256:v1:bda8b026aebed0ce168514c6e067a734d453e71987487a3b29ff77ffa6c22eaf",
+      "evidence@v1#read-scope": "sha256:v1:f16e364ebd3285943025242f566ca3923a564bebf3bc6b2dfd22e85449558d52",
+      "evidence@v1#channels": "sha256:v1:a54803533dcd48c874288af7aefa9219978f654823aa0d3098db04dc6e4b5a4f",
+      "recovery@v1#duplicate": "sha256:v1:34eb83f3bbcc62eabbd33aec5da06f3ab1af25319af17297176fe5695c91be48",
+      "recovery@v1#conflict": "sha256:v1:a12838b23cda677f048bf4cf2550e7d296c89c8759a435320924a2ecae8775ce",
+      "recovery@v1#missing-ticket": "sha256:v1:06a483510b94e4b91fc2cc8a4ec6a1555a447d860e6a5a5112f0d8983e1d49a1",
+      "recovery@v1#approval-saved": "sha256:v1:3a736224c4cb340a8d610a70334cc9cd0b5be9c46d052b16d96b00f61caa22e5",
+      "recovery@v1#event-posted": "sha256:v1:9600a974ecc2f45f9314f13f02d539df6ae6213d48af863a2948baba8a5e79c6",
+      "recovery@v1#reconciliation": "sha256:v1:82d37c2fd853678a809b892ff4e11f16ca15f738a32deacf1249ae6dd529a1f6",
+      "reversal@v1#eligibility": "sha256:v1:b9ee75a574ba55f14846fbe9946e1bded073901838ca8dc31f22146cb638fe08",
+      "reversal@v1#balance": "sha256:v1:b2b4f16acece367b6a332f894e977cb47e11c1b22439c983439d143fe707dc40",
+      "reversal@v1#quota": "sha256:v1:5fa8b834decad0e5a4f6417178d777a15a3e280b645b87380ca18bc948e144ba",
+      "reversal@v1#events": "sha256:v1:db15e384cd94b275962249ccbcafd7aaf1d41929be929bd7af324ccba9be2797",
+      "reversal@v1#replay": "sha256:v1:c7c3086e614eb5508b61ab1f16d192c6aff693821e672b40065b11abe2bbfb88"
+    }
+  },
+  "qa_sha256": "5a78a3aa831cfaba7bf3719952f01ed98ef78240f70b7db0b802c83a14460c4a",
+  "frozen_qa_sha256": "ce825fc8566d83e27631ecf9aac850db4d15b88c4ab369d9f061e7edf41097db",
+  "question_count": 10,
+  "chunk_count": 28,
+  "index_build_ms": 612.77,
+  "summary": {
+    "bm25": {
+      "recall_at_5": 0.9,
+      "strict_recall_at_5": 0.9,
+      "fully_recalled": 9,
+      "mrr_at_10": 0.7342857142857142,
+      "query_median_ms": 0.1205,
+      "query_max_ms": 0.157,
+      "regressed_vs_bm25": []
+    },
+    "dense": {
+      "recall_at_5": 0.9,
+      "strict_recall_at_5": 0.9,
+      "fully_recalled": 9,
+      "mrr_at_10": 0.6342857142857142,
+      "query_median_ms": 4.6434999999999995,
+      "query_max_ms": 5.458,
+      "regressed_vs_bm25": []
+    },
+    "hybrid": {
+      "recall_at_5": 0.9,
+      "strict_recall_at_5": 0.9,
+      "fully_recalled": 9,
+      "mrr_at_10": 0.62,
+      "query_median_ms": 4.785500000000001,
+      "query_max_ms": 5.615,
+      "regressed_vs_bm25": []
+    },
+    "hybrid_rerank": {
+      "recall_at_5": 1.0,
+      "strict_recall_at_5": 1.0,
+      "fully_recalled": 10,
+      "mrr_at_10": 0.8033333333333333,
+      "query_median_ms": 4.9125,
+      "query_max_ms": 5.927,
+      "regressed_vs_bm25": []
+    }
+  },
+  "traces": [
+    {
+      "id": "ops-holdout-01",
+      "question": "聊天助手写补发单的时候把补偿编号和申请人也预填了，理由和出处都齐。草稿校验时会怎样？让助手重写应该填哪几项？",
+      "answer": "这份草稿会被整份拒绝。重写时填写 player_id、amount、reason 和 citations，补偿编号和发起人由服务生成。",
+      "annotation_note": "草稿字段片段列出了模型应填写的四项，注明补偿 ID 和发起人属于服务生成字段，并说明模型预填此类字段会使草稿被拒绝。",
+      "gold_chunk_ids": [
+        "compensation@v1#draft-fields"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 26.585023626856938
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 25.229856372033975
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 20.737716939695922
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 20.567650390134407
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 18.75723052625898
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 14.290251378746994
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 13.760827318223717
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 13.724135792971492
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 12.617095032006633
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 12.50543624880164
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 11.974360671895335
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 11.019187352887178
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 10.84180882822246
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 10.12631646389912
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 9.95257082197353
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 9.837114178705532
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 9.558793744838598
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 9.138068365490994
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 8.972872548583966
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 8.176318737015343
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 7.992650025287018
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 7.9846867147376255
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 7.705527818257184
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 6.583854668334739
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 6.230790061773597
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 4.117106970189384
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 3.943191827124133
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 3.262080808807946
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#draft-fields": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 0.136
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.6773929595947266
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.6718400120735168
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.6346175670623779
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.6195980310440063
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.6117967367172241
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.598460853099823
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.5872205495834351
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.5855481624603271
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.5846767425537109
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.5826777219772339
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.576562762260437
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.5727053880691528
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.5724678635597229
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5658432841300964
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5518187284469604
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.551620364189148
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.5428217649459839
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.5422247648239136
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.5322092771530151
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5312431454658508
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.5247205495834351
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.5176874995231628
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.5088143348693848
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.4996985197067261
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.4996439218521118
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.4865467846393585
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.4857713580131531
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.4612315893173218
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#draft-fields": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 5.437
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.15384615384615385
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.1380952380952381
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.12916666666666665
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.11145510835913312
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.11011904761904762
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.10591133004926108
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.10555555555555556
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.10263157894736842
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.0988235294117647
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.09555555555555556
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.08391608391608392
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.08051529790660225
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.07738095238095238
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.07614942528735633
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.07417582417582418
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.07037037037037036
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.047619047619047616
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.045454545454545456
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.043478260869565216
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#draft-fields": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.615
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.9935777753512532
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.9146534943242555
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.6818933034232229
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.5716382809051821
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.5182998409778357
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.4648491339921942
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.43984259250008084
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.4389480038967495
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.39263584998433343
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.3588089624815119
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.349621406645511
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.32774439244556425
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.3022331397277188
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.29141040062154316
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.28401754197555396
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.27253984769427136
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.2330280487781115
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.213723729640888
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.20446628501018643
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.18193142177353425
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.12966262923423444
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.1272856541300486
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#draft-fields": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.927
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-02",
+      "question": "值班日志用 UTC 记时。我在 15:55 UTC 提的补发单，主管同一个 UTC 日期到 16:05 才来审批。这张单还能办吗？",
+      "answer": "原票据已过期，需要重新发起申请。两次操作换算到 UTC+08:00 分别是 23:55 和次日 00:05，已经跨了业务日。",
+      "annotation_note": "业务日期片段定义了 UTC+08:00 零点切日和跨日票据的处理。将题设两处 UTC 时间加八小时即可判断票据已过期。",
+      "gold_chunk_ids": [
+        "compensation@v1#business-day"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 20.16252656125687
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 19.79677898182895
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 17.080410082633065
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 16.52422597550104
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 15.67530367429333
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 15.103108599960342
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 14.75667255434574
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 14.40865272497467
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 13.886797458642935
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 12.885904604947964
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 12.010402284662486
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 11.90258301968278
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 10.961127393305913
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 10.232680663310825
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 10.053186015730176
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 10.006852964672337
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 9.994875401224235
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 9.646521527742467
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 8.867321099988821
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 7.527493003991636
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 7.158395917858618
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 6.264618943442929
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 6.160354468444693
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 5.520667411750433
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 5.479328051433726
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 4.931269326077057
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 2.605393352932353
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 2.2623144480682074
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#business-day": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 0.157
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.658561110496521
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.6304382085800171
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.6222381591796875
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.6202692985534668
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.6113071441650391
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.6073598861694336
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.605074405670166
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.5991274118423462
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.5957533121109009
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.5940077900886536
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.5916364192962646
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.5846163630485535
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.5701780319213867
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5646952986717224
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.5638320446014404
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.5626629590988159
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5595283508300781
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5541307330131531
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.5495039820671082
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.545612096786499
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.5419933795928955
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.5409044027328491
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.5384999513626099
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.5314479470252991
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.5264877676963806
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.5173789262771606
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5132376551628113
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.4802887439727783
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#business-day": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 4.406
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.18181818181818182
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.16025641025641024
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.1388888888888889
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.12916666666666665
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.12454212454212454
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.12406015037593984
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.11490683229813664
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.1125
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.10238095238095238
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.09728506787330317
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.09259259259259259
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.09090909090909091
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.08761904761904762
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.08711433756805807
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.07703703703703704
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.058823529411764705
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.05
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.043478260869565216
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.041666666666666664
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.041666666666666664
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.038461538461538464
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.03571428571428571
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.034482758620689655
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.03333333333333333
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#business-day": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 4.604
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 1.0
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.8066947583157089
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.7273404524308169
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.6981862307909542
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.6672560153162386
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.6530654113686565
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.6248532890558134
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.5903153976010963
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.5755665884571886
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5543767720775482
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.4945923958024824
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.4502967009748056
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.44124202025093806
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.4277854127822829
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.3829479570666689
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.3604993649874424
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.30613912940207555
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.30545727911396114
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.27077834590960703
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.26172431486867304
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.20102137357752162
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.15920789432209032
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.15334105623218375
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.12671618782247088
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.08587477765986397
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#business-day": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 4.786
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-03",
+      "question": "我有主管权限，补发单是我开的。原本打算让另一位主管批，但他的审批权限刚被管理员撤掉。接下来这单由他点通过或者由我自己点，哪种能成功？",
+      "answer": "两种都无法通过。他发起审批时会按撤权后的配置重新校验，你的个人账号与发起账号相同，触发异人审批限制。",
+      "annotation_note": "权限片段说明撤权后的下一次请求按服务端配置校验。异人审批片段说明按个人账号比对并要求审批人拥有审批权限。",
+      "gold_chunk_ids": [
+        "approval@v1#roles",
+        "approval@v1#separate-approver"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 39.96486607334988
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 34.117949528848975
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 19.56436233519565
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 17.694582197477374
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 16.85976155949222
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 16.840820176467037
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 14.631019548055658
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 14.383766948540316
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 14.305506061570858
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 13.164310762363002
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 12.732132975606444
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 12.444305785939374
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 12.388475894740662
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 12.22963211999235
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 12.077754597848722
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 11.948971904812046
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 11.655435642929126
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 10.366375536546835
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 9.807944085410323
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 8.202052931420479
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 7.980354833527488
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 7.62252061237768
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 6.357978371736868
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 5.938765240265677
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 5.516165651060556
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 3.6925241625445717
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 2.650725381575557
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 1.609938117358975
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#roles": 1,
+            "approval@v1#separate-approver": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 0.118
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.6832654476165771
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.673670768737793
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.6043531894683838
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.59880131483078
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.5985050201416016
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.5726996660232544
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5628743171691895
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.5606080293655396
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.5588208436965942
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.55278480052948
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.5469228029251099
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.5429272651672363
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.5386603474617004
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.5381073355674744
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5346969366073608
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.5342447757720947
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.5304571390151978
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.518750011920929
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.5167800188064575
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5135189294815063
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.51143878698349
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.5099528431892395
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.5004650354385376
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.49868932366371155
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.48594340682029724
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.47373688220977783
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.46469390392303467
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.4341755211353302
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#roles": 2,
+            "approval@v1#separate-approver": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.152
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.12454212454212454
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.11929824561403508
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.11858974358974358
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.11437908496732026
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.11142857142857143
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.10846560846560846
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.10833333333333334
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.10795454545454546
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.10597826086956522
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.1
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.09109311740890688
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.09003831417624521
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.08893280632411067
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.08465608465608465
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.07448275862068965
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.058823529411764705
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.038461538461538464
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.03571428571428571
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.03571428571428571
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.03333333333333333
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#roles": 1,
+            "approval@v1#separate-approver": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.292
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.9903702660578021
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.9028262603074365
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.46572640117715686
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.4566219286163069
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.4524883972678574
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.4519218624693823
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.44372242105720633
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.4428306423426702
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.427413795438003
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.4237645137135546
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.41354690825408447
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.4060105340626141
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.3571342504576287
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.3508120920285704
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.3492264246882267
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.3490412263441972
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.3313780450768519
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.3104221262240608
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.2914518393258172
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.2366251428142867
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.20323134540231713
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.1892705961686063
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.10338775075520025
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#roles": 1,
+            "approval@v1#separate-approver": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.413
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-04",
+      "question": "交接要写清这笔金币补发是谁开的单、谁点的同意。入账流水上那个账号算谁的？另一个人的账号到哪查？",
+      "answer": "入账事件上的账号是原发起人。通过关联的应用审批记录，可以查到批准这张票据的主管个人 ID。",
+      "annotation_note": "审批审计片段分别给出了入账事件主体和应用审批记录保存的主管个人 ID，并指明核对时应关联两份记录。",
+      "gold_chunk_ids": [
+        "approval@v1#audit"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 32.508773367811195
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 24.839198815773788
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 22.26537954369971
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 21.336184179367017
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 20.925672764160367
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 18.08441496819476
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 16.742559423565886
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 12.942033887025417
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 12.467122241288134
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 12.217336063650567
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 10.899549209689244
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 9.720882736142597
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 9.605526995094419
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 9.303897598166964
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 8.50282772877879
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 8.241894710633748
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 8.14884013400401
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 7.539164121718532
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 7.2251706644531
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 7.103790372397555
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 7.024393746832009
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 6.6049425722988095
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 5.464410550672999
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 4.29113478187117
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 3.2845772297842406
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 2.449171966343326
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 1.1768562156484597
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 1.0514790560740404
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#audit": 5
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.2,
+          "latency_ms": 0.097
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.6509782671928406
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.6159735321998596
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.6011478900909424
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.6006686687469482
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.5810368061065674
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.5266258716583252
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.5249462723731995
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5235293507575989
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5223903656005859
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5219753384590149
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.5131728649139404
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5109391808509827
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.5060373544692993
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.5037186741828918
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.49688541889190674
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.4939247667789459
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.4920969009399414
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.48664116859436035
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.4834328293800354
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.46868929266929626
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.4635341465473175
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.4614257216453552
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.45184606313705444
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.44611021876335144
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.4383124113082886
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.42631471157073975
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.4219377636909485
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.4124998450279236
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#audit": 5
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.2,
+          "latency_ms": 4.187
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.16783216783216784
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.15476190476190477
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.13942307692307693
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.13333333333333333
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.13025210084033612
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.09953703703703703
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.09722222222222221
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.09347826086956522
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.09259259259259259
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.08712121212121213
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.08711433756805807
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.08347826086956522
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.08333333333333333
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.08095238095238094
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.07846153846153847
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.07019704433497537
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.058823529411764705
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.05263157894736842
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.05
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.045454545454545456
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.038461538461538464
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#audit": 5
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.2,
+          "latency_ms": 4.316
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.8753845520667443
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.8687804017634271
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.6752315500436508
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.6737521587910336
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.6118935266306431
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.5157929142893576
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.4210778529571184
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.40485943248173417
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.3971685199962331
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.32214945725880506
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.3116413576192405
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.3048082603103338
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.3006301836576764
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.265927313530493
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.2613530058665169
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.24392506907510797
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.23647923897590686
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.22760593999257453
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.2080538011975231
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.19428133805272207
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.16361937717125297
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.13422249659312344
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.1323802906630261
+            }
+          ],
+          "gold_ranks": {
+            "approval@v1#audit": 3
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.3333333333333333,
+          "latency_ms": 4.478
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-05",
+      "question": "同一个玩家今天实际收了两笔补发，一笔 950 金币，一笔 850 金币。后来 950 那笔冲正成功了。现在再给他补 300 能过额度检查吗？今天还剩多少额度？",
+      "answer": "300 金币会超额。冲正后原来的 950 金币仍计入当天额度，已用 1800，按 2000 的上限计算，剩余 200 金币。",
+      "annotation_note": "每日累计片段给出每位玩家每个业务日的 2000 金币上限。冲正额度片段说明被冲正的补发仍计入原业务日，因此两笔入账都计入。",
+      "gold_chunk_ids": [
+        "compensation@v1#daily-limit",
+        "reversal@v1#quota"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 39.89855210100651
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 38.0979488403961
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 26.606476242551366
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 24.017323938171618
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 22.823943464868414
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 16.163610725286137
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 15.40180589102056
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 15.283150323273226
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 14.491967786755467
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 13.618528910827884
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 13.589383590662765
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 13.520452528396133
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 13.33114244368493
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 12.914696216685284
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 12.293628729507338
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 12.169423978467288
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 10.473829303571002
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 9.957573539243349
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 9.91072178785511
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 9.332145293170207
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 8.641288109190077
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 8.183972018282637
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 7.535692998297837
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 7.263392230495861
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 4.800600814840213
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 4.407068644816462
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 3.3098784755815385
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.7647601851326234
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#daily-limit": 1,
+            "reversal@v1#quota": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 0.13
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.7276974320411682
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.7162145972251892
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.6835702657699585
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.6657599210739136
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.6466264724731445
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5865696668624878
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.5836952328681946
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5114222168922424
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.502830982208252
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.49877700209617615
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.48593419790267944
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.48039326071739197
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.47756344079971313
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.47748416662216187
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.47041189670562744
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.4536329209804535
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.45273059606552124
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.4515819549560547
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.45140179991722107
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.44404691457748413
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.4328044354915619
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.4308089017868042
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.422849178314209
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.41773146390914917
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.41582614183425903
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.4089641869068146
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.40832382440567017
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.3864268958568573
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#daily-limit": 1,
+            "reversal@v1#quota": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 4.878
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.18181818181818182
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.16666666666666666
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.14358974358974358
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.13392857142857142
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.13025210084033612
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.12955465587044535
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.12916666666666665
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.1111111111111111
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.10644257703081232
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.10025062656641603
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.08703703703703704
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.08347826086956522
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.07681159420289854
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.0757142857142857
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.07417582417582418
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.06896551724137931
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.05
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.045454545454545456
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.045454545454545456
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.041666666666666664
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.041666666666666664
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.038461538461538464
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.037037037037037035
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#daily-limit": 1,
+            "reversal@v1#quota": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.029
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 1.0
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.9596638550364968
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.718261064579845
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.6247981051374845
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.6028815651969814
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.5950665722413722
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.5698550108610089
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.39850920962967007
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.3661327706319607
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.35516134977001246
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.29437339314390554
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.28163426761529053
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.2721890654643738
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.27107091315915405
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.2690752071225586
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.24585881032715454
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.24557411924583217
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.2377064018981013
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.23419923488090855
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.21335555426696412
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.18073835304401153
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.1684148578846051
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.16149785574884742
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.07823015605486154
+            }
+          ],
+          "gold_ranks": {
+            "compensation@v1#daily-limit": 1,
+            "reversal@v1#quota": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.157
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-06",
+      "question": "之前多给了一笔 480 金币，主管要冲正时发现玩家账上只剩 475。系统会先扣掉这 475 吗？",
+      "answer": "系统会拒绝这次冲正。冲正必须按原补发金额全额扣除，当前余额 475 低于应扣的 480。",
+      "annotation_note": "余额片段以原补偿金额为扣减额，并规定当前余额低于该金额时拒绝。",
+      "gold_chunk_ids": [
+        "reversal@v1#balance"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 24.606942758078052
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 22.47267613384254
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 21.93890458699108
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 21.70168461971753
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 18.263917840436804
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 17.693395457989563
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 17.27269979796109
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 16.4283295783719
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 15.314730610121481
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 14.54431035546466
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 13.505966592021592
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 12.63639230697356
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 12.072926084478972
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 11.58410529349022
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 10.206491545452053
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 9.764772999893509
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 7.394554434561997
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 7.210486246564162
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 6.524649292739431
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 6.294963628629819
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 6.288747499182143
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 6.06092001128702
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 5.514115444101261
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 4.335276293356294
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 4.038026435784733
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 4.021458759291441
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 3.089032083272021
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.4770136039503633
+            }
+          ],
+          "gold_ranks": {
+            "reversal@v1#balance": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 0.086
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.6654937267303467
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.6590566635131836
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.608618974685669
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.6056407690048218
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.5795321464538574
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.5719462633132935
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5634761452674866
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5606703758239746
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5148313045501709
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.511066198348999
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.4918974041938782
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.4783627390861511
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.4721403121948242
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.46195492148399353
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.45774132013320923
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.45580732822418213
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.45100855827331543
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.4503231346607208
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.4475235342979431
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.44212648272514343
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.4319579601287842
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.42183881998062134
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.42007243633270264
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.40123701095581055
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.39989960193634033
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.39861464500427246
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.39291054010391235
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.34478306770324707
+            }
+          ],
+          "gold_ranks": {
+            "reversal@v1#balance": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 3.927
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.15384615384615385
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.1380952380952381
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.12222222222222222
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.12142857142857143
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.11764705882352941
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.10795454545454546
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.10555555555555556
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.09808612440191387
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.09429824561403508
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.08761904761904762
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.07796101949025487
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.07692307692307693
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.07614942528735633
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.07275132275132275
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.0625
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.047619047619047616
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.043478260869565216
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.04
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.037037037037037035
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.03571428571428571
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.03333333333333333
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "reversal@v1#balance": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 4.035
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.9949821879660233
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.9507013127417852
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.8577058049042272
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.7978682443815697
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.7441725256975824
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.6888214077721027
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.6832336067803133
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.6364851577471651
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.5977302715897559
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5249564528467832
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5217132580066002
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.47609974405411365
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.44382911724627677
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.4136059895351005
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.3481629639672319
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.33854188547670644
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.31780303992004344
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.2966176199022569
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.2881749497106907
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.26997495319712705
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.24488544932327222
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.2129335141427371
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.21096811791136455
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.1300555586119992
+            }
+          ],
+          "gold_ranks": {
+            "reversal@v1#balance": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 4.159
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-07",
+      "question": "补发提交时客户端超时，事后一查金币已经加上了，审批单却还没结束。重启后系统拿什么找回那条流水，原请求重试能拿到什么？",
+      "answer": "用 event.admission.proposal_id 定位日志记录，核对类型和业务意图后补齐票据与应用的终态。重试会取回首次提交的结果和事件 ID。",
+      "annotation_note": "事件提交片段描述了入账完成但应用未更新的故障窗口，给出日志检索字段、核对依据、状态修复和重试返回值。",
+      "gold_chunk_ids": [
+        "recovery@v1#event-posted"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 26.267327592339637
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 23.421767179545284
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 22.638325314416427
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 21.961880137831464
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 21.853475787286314
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 20.531441335212392
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 20.326884457723896
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 19.972861497324885
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 19.594346872238035
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 19.224264106790955
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 19.171744816529717
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 17.423809934545076
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 15.410718100763404
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 15.391154561627452
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 14.44314223278414
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 12.553495346650115
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 12.367233047967988
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 11.407136318369144
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 11.34195561117867
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 11.178409361600973
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 10.559194573112062
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 10.25477077462295
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 9.486748618687477
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 9.256297490414175
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 8.96940781015489
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 6.0183851077709845
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 5.091028904842636
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 3.580100985642199
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#event-posted": 7
+          },
+          "recall_at_5": 0.0,
+          "all_gold_at_5": false,
+          "reciprocal_rank_at_10": 0.14285714285714285,
+          "latency_ms": 0.119
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.6978362798690796
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.6971619129180908
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.663428783416748
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.662906289100647
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.6346704959869385
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.6293456554412842
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.6278510689735413
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.6270409226417542
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.6234768033027649
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.6125013828277588
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.6056076288223267
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.6022921800613403
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.5933043360710144
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.5815596580505371
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5751960277557373
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.5727322697639465
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5692589282989502
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.5662888288497925
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.564956784248352
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.564525842666626
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.5425009727478027
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.5392454862594604
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.5291697978973389
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.5275095701217651
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.5264206528663635
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.5143512487411499
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.48218122124671936
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.4695044159889221
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#event-posted": 7
+          },
+          "recall_at_5": 0.0,
+          "all_gold_at_5": false,
+          "reciprocal_rank_at_10": 0.14285714285714285,
+          "latency_ms": 4.572
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.14646464646464646
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.14583333333333331
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.13247863247863248
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.11858974358974358
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.11764705882352941
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.11666666666666667
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.11490683229813664
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.10591133004926108
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.1
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.09263157894736843
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.09109311740890688
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.08514492753623187
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.08465608465608465
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.08116883116883117
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.07993730407523511
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.0757142857142857
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.0625
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.05
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.047619047619047616
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.038461538461538464
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.037037037037037035
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#event-posted": 6
+          },
+          "recall_at_5": 0.0,
+          "all_gold_at_5": false,
+          "reciprocal_rank_at_10": 0.16666666666666666,
+          "latency_ms": 4.714
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.9591338424218124
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.8503372283359715
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.838236129203249
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.7783803668368252
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.7085050709852114
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.6660479517883449
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.6510059591803207
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5959339294215203
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.5949834359264702
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5811641464538434
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5552176016057451
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.5370538447394932
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.5294357159474063
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.5010403375924545
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.43127932871773106
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.41551330324682156
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.37482088025788046
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.3448080257471342
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.32479127536617447
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.31651488764235364
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.28081056738168264
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.23317265063788395
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.14048939953441386
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#event-posted": 5
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.2,
+          "latency_ms": 4.834
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-08",
+      "question": "服务刚重启，应用里的操作记录、内核里的票据和提交日志对不上。这单应显示什么状态？账本满足什么条件才恢复接收写入？",
+      "answer": "该操作标记为待人工核对，调查用的记录会保留。账本须在启动时验证初始状态指纹，并做完恢复检查后才开放写入。",
+      "annotation_note": "不一致核对片段定义了三类记录无法互证时的标记和留痕，也规定了账本启动时的指纹校验及恢复检查。",
+      "gold_chunk_ids": [
+        "recovery@v1#reconciliation"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 68.26815069645497
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 40.21735937717462
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 33.16140603407538
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 27.28442537432087
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 26.043090079870872
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 24.697578120750297
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 23.687745941114425
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 22.34545368425784
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 21.506274346603007
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 17.32509004276326
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 16.998447821898324
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 16.03415274924098
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 15.96764686049876
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 15.61153518359995
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 15.510456415168457
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 12.722279123722805
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 10.721335330794366
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 10.455240277158701
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 10.417184754678555
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 10.330369631942148
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 10.286484802512927
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 10.261821394271669
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 8.584878837287295
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 7.559433984018895
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 5.60590411258808
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 4.836042817745664
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 2.9376290035248003
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 1.4592364724939624
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#reconciliation": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 0.118
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.7368753552436829
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.7068443298339844
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.6916183233261108
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.6890388131141663
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.676222026348114
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.6671841144561768
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.6608161330223083
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.6359960436820984
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.6232640147209167
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.6229932308197021
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.601861834526062
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5986893177032471
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.595974862575531
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.5926158428192139
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.5879566669464111
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.5748438835144043
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.5745235085487366
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.5537570714950562
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5529877543449402
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.5517520308494568
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.5477573275566101
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.5413925051689148
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5405073165893555
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.5397158265113831
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.5207886695861816
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.5107488632202148
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.4900120198726654
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.48427897691726685
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#reconciliation": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 4.715
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.15384615384615385
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.1380952380952381
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.13392857142857142
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.12222222222222222
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.1213235294117647
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.10644257703081232
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.09545454545454546
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.09429824561403508
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.09259259259259259
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.08347826086956522
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.08166666666666667
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.07796101949025487
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.07294429708222812
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.07179487179487179
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.07142857142857142
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.05263157894736842
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.05
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.047619047619047616
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.045454545454545456
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.037037037037037035
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#reconciliation": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 4.857
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.9667984220458103
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.7448544635969042
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.6600234730381673
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.5605218981856493
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.49810871501641196
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.471218056996809
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.4597567438614173
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.45248955812755554
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.37262841064555574
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.32699447049097086
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.3051780163431925
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.27298849572858674
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.2530390103040972
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.23069326594665493
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.21768180195397419
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.21014615471736298
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.2003011704614477
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.18910815732023994
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.18326798146936799
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.15505953254457894
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.1541966213302945
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.10461050663679147
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.050982409082524764
+            }
+          ],
+          "gold_ranks": {
+            "recovery@v1#reconciliation": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 4.991
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-09",
+      "question": "这一轮的日志显示某段规范已经装进模型请求，接着模型超时了。这段留下的是什么记录？把它的 ID 填进本轮补发草稿的引用里能过校验吗？",
+      "answer": "会被拒绝。超时留下的是装入记录，补发草稿引用的片段必须在当前决策请求中已确认投递。",
+      "annotation_note": "投递片段区分装入记录和响应后的投递确认。引用校验片段要求草稿的每个引用都来自当前请求已确认投递的集合。",
+      "gold_chunk_ids": [
+        "evidence@v1#delivery",
+        "evidence@v1#citations"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 39.78517526428225
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 37.469774711523335
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 29.217944117739336
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 28.96533233182111
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 26.816416604531014
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 26.671985447502546
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 23.110616512854037
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 19.771249213306444
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 17.577659868735733
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 17.263807052068984
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 16.287353026296813
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 15.269954117750832
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 14.512547246094453
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 13.439770572126438
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 13.343676710169579
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 12.343982504441048
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 11.988712933004575
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 11.140358648816857
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 11.103116673124191
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 10.653585312493544
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 10.292875016604771
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 9.852777041466116
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 8.911750730254935
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 8.640071610893527
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 6.408420557833562
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 6.25487362962781
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 4.752352443671492
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 3.873355297977379
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#delivery": 4,
+            "evidence@v1#citations": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 0.132
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.6522303819656372
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.6175124645233154
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.611394464969635
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.6108797192573547
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.5942778587341309
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.5912449359893799
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.5868510007858276
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.532784640789032
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.5324094295501709
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.5284915566444397
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.5277836322784424
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.5232402682304382
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.5219143033027649
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.520397424697876
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.5133564472198486
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5130709409713745
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.49624913930892944
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.49006399512290955
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.47203266620635986
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.4610137641429901
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.4587421119213104
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.45701509714126587
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.45167744159698486
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.4428851902484894
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.4406183362007141
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.43465566635131836
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.42968782782554626
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.42919373512268066
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#delivery": 2,
+            "evidence@v1#citations": 3
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 5.458
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.16783216783216784
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.16233766233766234
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.16025641025641024
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.15476190476190477
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.12916666666666665
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.12916666666666665
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.11764705882352941
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.10025062656641603
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.1
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.09722222222222221
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.09263157894736843
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.09090909090909091
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.08333333333333333
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.08166666666666667
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.07151979565772669
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.05555555555555555
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.043478260869565216
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.043478260869565216
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.038461538461538464
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.038461538461538464
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.037037037037037035
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.03571428571428571
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.034482758620689655
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.03333333333333333
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#delivery": 4,
+            "evidence@v1#citations": 3
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.3333333333333333,
+          "latency_ms": 5.615
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.9195987342265048
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.9102428880159751
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.8351573207397717
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.7933071309029096
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.7103925899063595
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.6618533284855124
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.5913391739184899
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.44323229161845645
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.422050321085256
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.39939621913670786
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.3894201084188861
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.3465621949931386
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.32519897732012504
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.27705133462011317
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.27084145159207
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.22056983083324752
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.20381558606011088
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.20004982099428825
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.17962439962377122
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.15904521615777303
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.15308530429000577
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.1466843562171668
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.13662097533864437
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.09801809389301172
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.035190950825661094
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#delivery": 4,
+            "evidence@v1#citations": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 5.755
+        }
+      }
+    },
+    {
+      "id": "ops-holdout-10",
+      "question": "我接班后要审批同事发起的一笔补发。我用自己的账号，能看到审批需要的摘要吗？同事会话里的完整 Trace 也能打开吗？",
+      "answer": "审批人可以查看审批所需的摘要。完整 Trace 只有该会话所有者可以查看。",
+      "annotation_note": "可见性片段允许审批人查看所需摘要，将完整 Trace 的访问范围限定为会话所有者。",
+      "gold_chunk_ids": [
+        "evidence@v1#read-scope"
+      ],
+      "variants": {
+        "bm25": {
+          "ranked": [
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 41.26983400283493
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 31.98332936782085
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 24.18762013894809
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 13.660005246664214
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 13.526056248584226
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 13.374608795907195
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 12.951016036455865
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 12.710690127676113
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 12.69722704090559
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 11.898875089540825
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 11.676569285803918
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 11.436716513943086
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 11.40908112782613
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 11.16138028912617
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 10.989534762269143
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 10.972483560778477
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 10.382764517377922
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 10.158369593918625
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 10.038260211582916
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 9.197855422016824
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 8.536860779616193
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 7.522456731911958
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 7.235534238232789
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 5.790769618800193
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 5.56373854995317
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 4.859509704146363
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 3.171370233629465
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 1.9229431368915484
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#read-scope": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 0.122
+        },
+        "dense": {
+          "ranked": [
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.6234406232833862
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.6204928755760193
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.6055496335029602
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.6010002493858337
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.590480625629425
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.5872641205787659
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.5838083624839783
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5689680576324463
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.5659737586975098
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.561326265335083
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.5521326661109924
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.5511833429336548
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.5410913825035095
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.5313625335693359
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.5220193862915039
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.5180602073669434
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.5178446769714355
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.5175574421882629
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.5151777267456055
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.5115532279014587
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.5110118389129639
+            },
+            {
+              "chunk_id": "recovery@v1#event-posted",
+              "score": 0.5074189901351929
+            },
+            {
+              "chunk_id": "compensation@v1#daily-limit",
+              "score": 0.4934772849082947
+            },
+            {
+              "chunk_id": "evidence@v1#chunk-version",
+              "score": 0.4930201768875122
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.4830408990383148
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.4744528532028198
+            },
+            {
+              "chunk_id": "reversal@v1#events",
+              "score": 0.4733361601829529
+            },
+            {
+              "chunk_id": "reversal@v1#balance",
+              "score": 0.41091474890708923
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#read-scope": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 4.444
+        },
+        "hybrid": {
+          "ranked": [
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.17424242424242425
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.13333333333333333
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.13247863247863248
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.11805555555555555
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.11764705882352941
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.11538461538461539
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.11513157894736842
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.11490683229813664
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.10846560846560846
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.09429824561403508
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.08893280632411067
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.08761904761904762
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.08703703703703704
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.07738095238095238
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.07294429708222812
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.067816091954023
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.05
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.047619047619047616
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.045454545454545456
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.04
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.03571428571428571
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.03333333333333333
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#read-scope": 2
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 0.5,
+          "latency_ms": 4.587
+        },
+        "hybrid_rerank": {
+          "ranked": [
+            {
+              "chunk_id": "evidence@v1#read-scope",
+              "score": 0.9950537085933749
+            },
+            {
+              "chunk_id": "approval@v1#separate-approver",
+              "score": 0.7742482246768461
+            },
+            {
+              "chunk_id": "approval@v1#roles",
+              "score": 0.5544864535628926
+            },
+            {
+              "chunk_id": "recovery@v1#missing-ticket",
+              "score": 0.49330196682196215
+            },
+            {
+              "chunk_id": "approval@v1#audit",
+              "score": 0.4648507765006082
+            },
+            {
+              "chunk_id": "approval@v1#pending",
+              "score": 0.46236925000787304
+            },
+            {
+              "chunk_id": "evidence@v1#channels",
+              "score": 0.44573049507604406
+            },
+            {
+              "chunk_id": "evidence@v1#citations",
+              "score": 0.3752051857076277
+            },
+            {
+              "chunk_id": "compensation@v1#business-day",
+              "score": 0.37293200144928684
+            },
+            {
+              "chunk_id": "recovery@v1#reconciliation",
+              "score": 0.31809446125484
+            },
+            {
+              "chunk_id": "approval@v1#deny",
+              "score": 0.2889525744955874
+            },
+            {
+              "chunk_id": "compensation@v1#draft-fields",
+              "score": 0.2762095823247947
+            },
+            {
+              "chunk_id": "recovery@v1#conflict",
+              "score": 0.27590967225659263
+            },
+            {
+              "chunk_id": "recovery@v1#approval-saved",
+              "score": 0.2564211933422821
+            },
+            {
+              "chunk_id": "reversal@v1#replay",
+              "score": 0.25305316804945177
+            },
+            {
+              "chunk_id": "evidence@v1#carry-forward",
+              "score": 0.24423262753390204
+            },
+            {
+              "chunk_id": "reversal@v1#eligibility",
+              "score": 0.19196331174564413
+            },
+            {
+              "chunk_id": "approval@v1#stale",
+              "score": 0.18672619965392748
+            },
+            {
+              "chunk_id": "recovery@v1#duplicate",
+              "score": 0.18129926169260596
+            },
+            {
+              "chunk_id": "compensation@v1#single-player",
+              "score": 0.17844826257846208
+            },
+            {
+              "chunk_id": "compensation@v1#amount",
+              "score": 0.16688949613718546
+            },
+            {
+              "chunk_id": "evidence@v1#delivery",
+              "score": 0.10312291140292919
+            },
+            {
+              "chunk_id": "reversal@v1#quota",
+              "score": 0.07498395268049599
+            }
+          ],
+          "gold_ranks": {
+            "evidence@v1#read-scope": 1
+          },
+          "recall_at_5": 1.0,
+          "all_gold_at_5": true,
+          "reciprocal_rank_at_10": 1.0,
+          "latency_ms": 4.709
+        }
+      }
+    }
+  ]
+}

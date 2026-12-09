@@ -1,0 +1,58 @@
+{
+  "status": "failed",
+  "error_code": "model_failed",
+  "instruction": "给 player_001 补发 1 金币，原因：活动结算遗漏",
+  "steps": [
+    {
+      "stage": "draft",
+      "status": "failed",
+      "actions": [
+        "query_player"
+      ],
+      "error_code": "model_failed"
+    }
+  ],
+  "events": [],
+  "session_ms": 1656.782,
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "max_output_tokens": 512,
+  "model_calls": 3,
+  "model_retries": 1,
+  "calls_with_usage": 3,
+  "input_reported_calls": 3,
+  "output_reported_calls": 3,
+  "input_tokens": 603,
+  "output_tokens": 161,
+  "calls": [
+    {
+      "number": 1,
+      "prompt_sha": "sha256:v1:0c0f3c1e96be3ef5605d46a5cb59d388f0a1c9877327c5850ddb8c39113907ab",
+      "attempt": 1,
+      "status": "response",
+      "input_tokens": 179,
+      "output_tokens": 41,
+      "latency_ms": 962.061,
+      "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+    },
+    {
+      "number": 2,
+      "prompt_sha": "sha256:v1:0c7a7c3b3f37c7d57c24fe5e2defba153b0f9ae99b3b64f329004bfbafec253b",
+      "attempt": 1,
+      "status": "response",
+      "input_tokens": 212,
+      "output_tokens": 60,
+      "latency_ms": 353.858,
+      "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+    },
+    {
+      "number": 3,
+      "prompt_sha": "sha256:v1:0c7a7c3b3f37c7d57c24fe5e2defba153b0f9ae99b3b64f329004bfbafec253b",
+      "attempt": 2,
+      "status": "response",
+      "input_tokens": 212,
+      "output_tokens": 60,
+      "latency_ms": 339.851,
+      "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+    }
+  ]
+}

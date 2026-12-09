@@ -1,0 +1,287 @@
+"""本地运营 HTTP 服务。SQLite 的打开、恢复和请求处理共用一个线程。"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+from collections.abc import AsyncIterator, Callable, Mapping
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
+from dataclasses import asdict
+from functools import partial
+from pathlib import Path
+from time import perf_counter
+from typing import Annotated, Literal
+
+from fastapi import Depends, FastAPI, Request
+from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pydantic import BaseModel, ConfigDict, StringConstraints
+
+from arbiter import Principal, SqliteStore
+from arbiter.canonical import canon_text
+from arbiter.tokenizer import HeuristicCounter
+from bench.scripted_model import ScriptedTransport, ok_response
+from rag.chunk import load_chunks
+from rag.index import BM25Index
+
+from .application import OpsApplication, OpsError
+from .loop import OpsAgent
+from .pack import OpsPack
+from .planner import plan_compensation
+from .retrieval import RunbookRetriever
+from .trace import OpsTraceStore
+
+_RUNBOOK = Path(__file__).resolve().parents[1] / "corpus" / "ops_runbook"
+_DOC_VERSIONS = dict.fromkeys(
+    ("approval", "compensation", "evidence", "recovery", "reversal"), "v1"
+)
+_ACCOUNTS = {"operator_01": "ops", "lead_01": "ops_lead", "lead_02": "ops_lead"}
+_BALANCES = {"player_001": 500, "player_002": 20}
+_DEMO_TOKENS = {"demo-operator": "operator_01", "demo-lead": "lead_01", "demo-lead-02": "lead_02"}
+_SEARCH_QUERY = "补偿 审批"
+_LOG = logging.getLogger(__name__)
+_BEARER = HTTPBearer(auto_error=False)
+_ERROR_STATUS = {
+    "unauthenticated": 401,
+    "forbidden": 403,
+    "self_approval": 403,
+    "draft_not_found": 404,
+    "ticket_not_found": 404,
+    "trace_not_found": 404,
+    "idempotency_conflict": 409,
+}
+
+_Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+_SessionId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,96}$")]
+_Progress = Callable[[str, dict], None]
+
+
+def _sse(event: str, payload: dict) -> str:
+    return f"event: {event}\ndata: {canon_text(payload)}\n\n"
+
+
+class _Body(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class ChatBody(_Body):
+    session_id: _SessionId
+    instruction: _Text
+
+
+class ProposalBody(_Body):
+    draft_id: _Text
+    idempotency_key: _Text
+
+
+class ApprovalBody(_Body):
+    ticket_id: _Text
+    decision: Literal["approve", "deny"]
+    reason: str = ""
+
+
+class ReversalBody(_Body):
+    compensation_id: _Text
+    reason: _Text
+    idempotency_key: _Text
+
+
+class _Runtime:
+    def __init__(self, path: Path, business_day: Callable[[], str] | None) -> None:
+        self.retriever = RunbookRetriever(BM25Index(load_chunks(_RUNBOOK, versions=_DOC_VERSIONS)))
+        self.reference_chunks = self.retriever.search(_SEARCH_QUERY, call_index=0, head_seq=0).chunks
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self.store = SqliteStore(path)
+        try:
+            clock = {} if business_day is None else {"business_day": business_day}
+            self.application = OpsApplication(self.store, OpsPack(_ACCOUNTS, _BALANCES), **clock)
+            self.application.recover()
+            self.traces = OpsTraceStore(self.store.raw_connection())
+        except BaseException:
+            self.store.close()
+            raise
+
+    def check_session(self, principal: Principal, session_id: str) -> None:
+        previous = self.traces.get(session_id)
+        if previous is not None and previous["principal"] != principal.id:
+            raise OpsError("trace_not_found", "当前账号无权访问该会话")
+
+    def chat(
+        self, principal: Principal, body: ChatBody, progress: _Progress | None = None,
+    ) -> dict:
+        started = perf_counter()
+        self.check_session(principal, body.session_id)
+        if progress is not None:
+            progress("status", {"status": "running", "session_id": body.session_id})
+
+        plan = plan_compensation(body.instruction)
+        responses = []
+        if plan.status == "ready":
+            responses = [
+                canon_text({
+                    "action": "tool", "tool": "query_player", "args": {"player_id": plan.player_id}
+                }),
+                canon_text({
+                    "action": "tool", "tool": "search_runbook", "args": {"query": _SEARCH_QUERY}
+                }),
+                ok_response("compensation", {
+                    "player_id": plan.player_id, "amount": plan.amount, "reason": plan.reason,
+                    "citations": [chunk.chunk_id for chunk in self.reference_chunks[:1]],
+                }),
+            ]
+        agent = OpsAgent(
+            self.application, self.retriever, ScriptedTransport(responses), counter=HeuristicCounter()
+        )
+        def on_tool(summary: dict) -> None:
+            if progress is not None:
+                progress("tool", summary)
+
+        result = asdict(agent.run(principal, body.session_id, body.instruction, on_tool=on_tool))
+        self.traces.record(
+            body.session_id, principal.id, result, latency_ms=(perf_counter() - started) * 1000,
+            model_calls=0, usage=None,
+        )
+        return result
+
+    def events(self, principal: Principal) -> dict:
+        return {"events": [
+            {
+                "seq": event.seq, "event_id": event.event_id, "type": event.type,
+                "actor": event.actor, "payload": dict(event.payload),
+                "admission": event.admission.to_dict() if event.admission else None,
+                "chain": event.chain,
+            }
+            for event in self.store.iter_events()
+            if self.application.pack.visible(event, principal)
+        ]}
+
+    def trace(self, principal: Principal, session_id: str) -> dict:
+        trace = self.traces.get(session_id)
+        if trace is None or trace["principal"] != principal.id:
+            raise OpsError("trace_not_found", "当前账号的会话不存在")
+        return trace
+
+
+def create_app(
+    db_path: str | Path,
+    *,
+    tokens: Mapping[str, str] | None = None,
+    business_day: Callable[[], str] | None = None,
+) -> FastAPI:
+    login = dict(_DEMO_TOKENS if tokens is None else tokens)
+    if any(not token or account not in _ACCOUNTS for token, account in login.items()):
+        raise ValueError("HTTP 登录配置含空令牌或未知账号")
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI):
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix="ops-writer") as writer:
+            loop = asyncio.get_running_loop()
+            runtime = await loop.run_in_executor(writer, _Runtime, Path(db_path), business_day)
+            application.state.writer = writer
+            application.state.runtime = runtime
+            try:
+                yield
+            finally:
+                await loop.run_in_executor(writer, runtime.store.close)
+
+    application = FastAPI(title="Arbiter Ops", lifespan=lifespan)
+
+    async def authenticate(credentials: HTTPAuthorizationCredentials | None = Depends(_BEARER)) -> Principal:
+        account = login.get(credentials.credentials) if credentials is not None else None
+        if account is None:
+            raise OpsError("unauthenticated", "需要有效的 Bearer 令牌")
+        return Principal(account)
+
+    async def dispatch(function, *args):
+        return await asyncio.get_running_loop().run_in_executor(
+            application.state.writer, partial(function, *args)
+        )
+
+    async def stream_chat(principal: Principal, body: ChatBody) -> AsyncIterator[str]:
+        loop = asyncio.get_running_loop()
+        frames: asyncio.Queue[str | None] = asyncio.Queue()
+
+        def progress(event: str, payload: dict) -> None:
+            loop.call_soon_threadsafe(frames.put_nowait, _sse(event, payload))
+
+        def run_chat() -> None:
+            try:
+                result = application.state.runtime.chat(principal, body, progress)
+                progress("result", result)
+            except OpsError as error:
+                progress("error", {"code": error.code, "message": str(error)})
+            except Exception:
+                _LOG.exception("运营会话执行失败")
+                progress("error", {"code": "internal_error", "message": "会话执行失败"})
+            finally:
+                loop.call_soon_threadsafe(frames.put_nowait, None)
+
+        # 客户端断开后，已交给单写者的会话依然会完成并保存追踪。
+        application.state.writer.submit(run_chat)
+        while (frame := await frames.get()) is not None:
+            yield frame
+
+    @application.exception_handler(OpsError)
+    async def ops_error(_request: Request, error: OpsError) -> JSONResponse:
+        status = _ERROR_STATUS.get(error.code, 400)
+        return JSONResponse(
+            {"error": {"code": error.code, "message": str(error)}},
+            status_code=status,
+            headers={"WWW-Authenticate": "Bearer"} if status == 401 else None,
+        )
+
+    @application.post("/chat", response_model=None)
+    async def chat(
+        body: ChatBody, request: Request, principal: Principal = Depends(authenticate),
+    ) -> dict | StreamingResponse:
+        media_types = request.headers.get("accept", "").lower().split(",")
+        if any(value.partition(";")[0].strip() == "text/event-stream" for value in media_types):
+            await dispatch(application.state.runtime.check_session, principal, body.session_id)
+            return StreamingResponse(
+                stream_chat(principal, body), media_type="text/event-stream",
+                headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+            )
+        return await dispatch(application.state.runtime.chat, principal, body)
+
+    @application.post("/propose")
+    async def propose(body: ProposalBody, principal: Principal = Depends(authenticate)) -> dict:
+        operation = await dispatch(
+            application.state.runtime.application.submit_draft, principal, body.draft_id, body.idempotency_key
+        )
+        return asdict(operation)
+
+    @application.post("/approve")
+    async def approve(body: ApprovalBody, principal: Principal = Depends(authenticate)) -> dict:
+        operation = await dispatch(
+            application.state.runtime.application.approve, principal, body.ticket_id, body.decision, body.reason
+        )
+        return asdict(operation)
+
+    @application.post("/revert")
+    async def revert(body: ReversalBody, principal: Principal = Depends(authenticate)) -> dict:
+        operation = await dispatch(
+            application.state.runtime.application.revert, principal, body.compensation_id,
+            body.reason, body.idempotency_key,
+        )
+        return asdict(operation)
+
+    @application.get("/events")
+    async def events(principal: Principal = Depends(authenticate)) -> dict:
+        return await dispatch(application.state.runtime.events, principal)
+
+    @application.get("/trace/{session_id}")
+    async def trace(session_id: str, principal: Principal = Depends(authenticate)) -> dict:
+        return await dispatch(application.state.runtime.trace, principal, session_id)
+
+    @application.get("/metrics")
+    async def metrics(principal: Principal = Depends(authenticate)) -> dict:
+        if _ACCOUNTS[principal.id] != "ops_lead":
+            raise OpsError("forbidden", "需要主管身份查看聚合统计")
+        return await dispatch(application.state.runtime.traces.metrics)
+
+    return application
+
+
+app = create_app(os.environ.get("OPS_DB_PATH", "ops.db"))

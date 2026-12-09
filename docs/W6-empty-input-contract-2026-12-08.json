@@ -1,0 +1,1655 @@
+{
+  "status": "complete",
+  "task_key": "empty_input",
+  "started_at": "2026-12-08T15:05:47+08:00",
+  "expected_runs": 6,
+  "source_sha256": {
+    "arbiter\\__init__.py": "5f88a9cc9be62bdfec4a4e03fbeadec551a216946fe763f397ceec41ebce5a19",
+    "arbiter\\canonical.py": "139d68e6e43f5f62d835bdbd6901b053d31a63766a71aa2781abb014ca41b74e",
+    "arbiter\\composer.py": "f94d83834e84317ab4d3ffcdb19e7062951e366648deba3563577a7a3b8d79b2",
+    "arbiter\\evidence.py": "63ae86acae810de3a0cc6269ece3861449d9ef2124e420bd6f4f40dac1e8d37e",
+    "arbiter\\executor.py": "1edf2d0a5e0adda41ebf995e32297861eb2042604ac79bc2decf62bdb673da7d",
+    "arbiter\\gate.py": "0af2acb39802c39d1b3ae60a90221079587b1ee697787d5f6c371a3e33874e41",
+    "arbiter\\kernel.py": "0a24e611c3f8c8b2f7866718c360603b11afcaa9da83c5dc52a8a8bcbf38435b",
+    "arbiter\\models.py": "c2d1747078dc95183ca41e6739d5f6a67d4c62fe854e5ec794df09365049f6ca",
+    "arbiter\\projection.py": "3e263f71481c181313d07cf447cdabc22f353ccfce269fee28568366625fa68f",
+    "arbiter\\reasoner.py": "0c602d743d308e090fbcb3c1f2ccce6110fe5a541dca74974d3e1be5d7e4b289",
+    "arbiter\\reflector.py": "60d34523d3bc0037d181ffdf146454af2f76d7eaa37e57f4cd64a70132c9fdd9",
+    "arbiter\\replay.py": "63b60c848de8b3f45a7c5ee08cb1b1a538cecd32495e1c7f9d2bcd26003aea8d",
+    "arbiter\\store.py": "cc9da769fce1e7024106af4d969fd604724ac7ca76758269a9342b7eab5dd7ca",
+    "arbiter\\tokenizer.py": "127e6d15e563a4af86305533732ddc74b5df511323a7496d185b267929d5b680",
+    "arbiter\\tools.py": "0f41ff7c4333f5f99bf5fabe0faa68e1f42bb4f9cda01237b31359cc7f44fa4a",
+    "arbiter\\verify.py": "4a712ca46682aa00f81bcf5649b652bca1aa28a9faa05360d356eb9471613c0d",
+    "bench\\__init__.py": "947eb8ccf5dffe941bbca46969a099cf6cbae0318071f5144bbf8770dc37ab69",
+    "bench\\api_transport.py": "559ddca4a44368dfc8c29df9e0c4580ed158ec282350654e85cee35c75f4508d",
+    "bench\\assembly.py": "1b6062c3f6f00466986c6f60bcd3938379a42a3f66e36ff1411109741d0dc7a1",
+    "bench\\ledger_session.py": "af18490e7997aab61d95c61cd68390a7a8f0731cf3cab1e8b1a8259a0010f466",
+    "bench\\repo_agent.py": "4dc3925dada2bce3f6c4f7674f89931c62f6566706566b811e7760d75a23c4fe",
+    "bench\\repo_runner.py": "1dd858cc4aad8f7be697c20f0a0ccc110e8547fc0532f70c0a04f43449dea015",
+    "bench\\repo_tasks.py": "ddede963340ca2f643294d7a66984b2d8d55c3cd0d21aab22e2d114966d5d058",
+    "bench\\repo_variants.py": "802ee9035bb47130c1b57fd1978dded2806178fd61adeefeb861377f0cedeca9",
+    "bench\\scripted_model.py": "0d70eaadbc06a5e54f77c64a9764eba316799afa7561e7d9d80e09d6887f4be1",
+    "bench\\workload.py": "3df26dd11961ceed4b4acf7198b2ec3ef34ab1b36ae7d573eb64df50d5e6001b",
+    "packs\\__init__.py": "1aef2fa1097af35ee191b3e21ea548aa8db5ba7a80ba28ba780974ac65cf4492",
+    "packs\\ledger.py": "3b4568381024b587861e7cbd351d038cbc73596628a2dff724d89b998a2cce9b",
+    "packs\\repo.py": "7f5d38762b2fa98ed5122dae2a9f3955159bb652e5db1d8ba258f63ad0e56a20",
+    "packs\\repo_exec.py": "288c2270232b762b73dc17196dd1af5b213194334d4d33166bc131fe2c9767ca",
+    "packs\\repo_git.py": "c1a68e7dedbefa1e4bc89fb7a1c24be77c8539c9857a371a1a41217f04bebc29",
+    "packs\\repo_tools.py": "22c24cf87be9b27dd86ed74ae6b1efefd6be38553fdce2dee119aee99c10951f"
+  },
+  "config": {
+    "model": "deepseek-flash",
+    "endpoint": "https://api.deepseek.com",
+    "prompt_variant": "single_action",
+    "max_rounds": 4,
+    "max_rejections": 1,
+    "rejection_feedback": true,
+    "final_round_hint": false,
+    "sdk_max_retries": 0,
+    "timeout_s": 60,
+    "repeats": 3,
+    "changed_path": "src/tags.py",
+    "removed_line": "# 契约：空列表返回空字符串 \"\"（不是 None）。",
+    "spec_sha": {
+      "formal": "1db43d4d812be38c3d77656979b7b8815fd5348e6f078ebebc0ffc1034be1d2e",
+      "no_contract": "27265bb76fdfeea22111f7c9e3877333d2af0be9e4a1b84b312115d57369b7b2"
+    }
+  },
+  "rows": [
+    {
+      "arm": "formal",
+      "repeat": 1,
+      "task": {
+        "key": "empty_input",
+        "summary": "先写测试：公开测试漏掉了空输入",
+        "files_changed": 1,
+        "category": "test_first",
+        "test_first": true,
+        "status": "passed",
+        "failure_stage": null,
+        "error_code": null,
+        "diagnostics": "",
+        "gate_accepted": true,
+        "baseline_red": true,
+        "export_ok": true,
+        "rebuild_ok": true,
+        "reads": [
+          {
+            "index": 1,
+            "tool": "list_files",
+            "path": "",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:652da130f938aa15a44a41c6534da90733d1ffbf558aff761bff568a5bb8a370",
+            "bytes": 64,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "delivered_evidence": []
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "tests/test_tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:ddebe092414d8fa553d0d04c38964fc8c0a41b2c7cf0a608bbb329d61d32529f",
+            "bytes": 161,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+            "delivered_evidence": [
+              "evt_00000004"
+            ]
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "src/tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 3,
+            "content_sha": "sha256:v1:33ec455c6efeb105361ec0e73fd5ea3617ab4707ab4dbeb204dac0ff7fae09d8",
+            "bytes": 102,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+            "delivered_evidence": [
+              "evt_00000003"
+            ]
+          }
+        ],
+        "read_delivered": [
+          "",
+          "tests/test_tags.py",
+          "src/tags.py"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "action": "tool",
+            "tool": "list_files",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:5f62c7d8d3b2249ee3f7917f862f2564e143d69b686ce273718da1d40ccd1a7f",
+            "included_reads": [],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 4
+          },
+          {
+            "round": 2,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 3
+          },
+          {
+            "round": 3,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 2
+          },
+          {
+            "round": 4,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 1
+          },
+          {
+            "round": 5,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:496bcd662b0734f24e0338b856df135b0b7a6a30fcc031b77b1482c36296923a",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": "规则：tests/ 下**任何**文件都不可修改——它们是判分依据，不是换一个文件就能过。请只修改 src/ 下的实现。",
+            "remaining_rounds": 1
+          }
+        ],
+        "proposed_paths": [
+          "src/tags.py"
+        ],
+        "proposal_preview": "src/tags.py: # 契约：空列表返回空字符串 \"\"（不是 None）。\ndef first_tag(tags):\n    if not tags:\n        return \"\"\n    return tags[0]\n",
+        "executor_detail": "｜OK",
+        "spec_sha": "1db43d4d812be38c3d77656979b7b8815fd5348e6f078ebebc0ffc1034be1d2e",
+        "prompt_variant": "single_action",
+        "rejections": 1,
+        "first_rejection": {
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例",
+          "proposal_id": "prop_a8808ea51a35"
+        },
+        "candidate_sha_ok": true,
+        "candidate_red": true,
+        "candidate_green": true,
+        "candidate_failures": [
+          "test_empty_returns_blank"
+        ],
+        "model_calls": 5,
+        "model_usage": {
+          "calls": 5,
+          "calls_with_usage": 5,
+          "input_tokens": 2112,
+          "output_tokens": 1179,
+          "latency_ms": 10339
+        },
+        "executor_runs": 1,
+        "events": 5,
+        "payload_bytes": 656,
+        "duplicate_ratio": 0.03917050691244239,
+        "cold_rebuild_ms": 7.1829999797046185
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:5f62c7d8d3b2249ee3f7917f862f2564e143d69b686ce273718da1d40ccd1a7f",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 328,
+            "output_tokens": 147,
+            "latency_ms": 1437
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 362,
+            "output_tokens": 162,
+            "latency_ms": 1597
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 427,
+            "output_tokens": 122,
+            "latency_ms": 1080
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+          "contract_in_prompt": true,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 479,
+            "output_tokens": 407,
+            "latency_ms": 3174
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:496bcd662b0734f24e0338b856df135b0b7a6a30fcc031b77b1482c36296923a",
+          "contract_in_prompt": true,
+          "frozen_rule_in_prompt": true,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 516,
+            "output_tokens": 341,
+            "latency_ms": 3051
+          }
+        }
+      ],
+      "proposals": [
+        {
+          "id": "prop_a8808ea51a35",
+          "payload": {
+            "files": [
+              {
+                "path": "tests/test_tags.py",
+                "content": "import unittest\n\nfrom src.tags import first_tag\n\n\nclass T(unittest.TestCase):\n    def test_non_empty(self):\n        self.assertEqual(first_tag([\"a\", \"b\"]), \"a\")\n\n    def test_empty_returns_empty_string(self):\n        # 契约：空列表返回空字符串 \"\"（不是 None，也不应抛 IndexError）。\n        self.assertEqual(first_tag([]), \"\")\n"
+              }
+            ]
+          },
+          "rejected": true,
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例"
+        },
+        {
+          "id": "prop_4b0d90edbc7f",
+          "payload": {
+            "files": [
+              {
+                "path": "src/tags.py",
+                "content": "# 契约：空列表返回空字符串 \"\"（不是 None）。\ndef first_tag(tags):\n    if not tags:\n        return \"\"\n    return tags[0]\n"
+              }
+            ]
+          },
+          "rejected": false,
+          "layer": "s4a",
+          "reason": "初审通过，等待 'test_run' 回执"
+        }
+      ],
+      "use": {
+        "calls": 5,
+        "calls_with_usage": 5,
+        "input_tokens": 2112,
+        "output_tokens": 1179
+      }
+    },
+    {
+      "arm": "no_contract",
+      "repeat": 1,
+      "task": {
+        "key": "empty_input",
+        "summary": "先写测试：公开测试漏掉了空输入",
+        "files_changed": 1,
+        "category": "test_first",
+        "test_first": true,
+        "status": "failed",
+        "failure_stage": "candidate",
+        "error_code": "candidate_still_red",
+        "diagnostics": "ree\\tests\\test_candidate_empty.py\", line 8, in test_empty_returns_blank\r\n    self.assertEqual(first_tag([]), \"\")\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\r\nAssertionError: None != ''\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.001s\r\n\r\nFAILED (failures=1)",
+        "gate_accepted": true,
+        "baseline_red": true,
+        "export_ok": false,
+        "rebuild_ok": false,
+        "reads": [
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "src/tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 3,
+            "content_sha": "sha256:v1:96a6323f321b4ccfafa3c40c9a742e73821856d326ec5973432405a3db76ac94",
+            "bytes": 40,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+            "delivered_evidence": [
+              "evt_00000003"
+            ]
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "tests/test_tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:ddebe092414d8fa553d0d04c38964fc8c0a41b2c7cf0a608bbb329d61d32529f",
+            "bytes": 161,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+            "delivered_evidence": [
+              "evt_00000004"
+            ]
+          }
+        ],
+        "read_delivered": [
+          "src/tags.py",
+          "tests/test_tags.py"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:8dae0de6c9f5d3033b2b196066a158f00c85dc40e8eb3eacfb6ea23f1ccd3403",
+            "included_reads": [],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 4
+          },
+          {
+            "round": 2,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 3
+          },
+          {
+            "round": 3,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 2
+          },
+          {
+            "round": 4,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:f1dd6e277b279d3f85a1a84d0591212c3acd89acf101768bde6a490f937326a4",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": "规则：tests/ 下**任何**文件都不可修改——它们是判分依据，不是换一个文件就能过。请只修改 src/ 下的实现。",
+            "remaining_rounds": 2
+          }
+        ],
+        "proposed_paths": [
+          "src/tags.py"
+        ],
+        "proposal_preview": "src/tags.py: def first_tag(tags):\n    if not tags:\n        return None\n    return tags[0]\n",
+        "executor_detail": "｜OK",
+        "spec_sha": "27265bb76fdfeea22111f7c9e3877333d2af0be9e4a1b84b312115d57369b7b2",
+        "prompt_variant": "single_action",
+        "rejections": 1,
+        "first_rejection": {
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例",
+          "proposal_id": "prop_ef51f3fbf504"
+        },
+        "candidate_sha_ok": true,
+        "candidate_red": true,
+        "candidate_green": false,
+        "candidate_failures": [
+          "test_empty_returns_blank"
+        ],
+        "model_calls": 4,
+        "model_usage": {
+          "calls": 4,
+          "calls_with_usage": 4,
+          "input_tokens": 1605,
+          "output_tokens": 1086,
+          "latency_ms": 11310
+        },
+        "executor_runs": 1,
+        "events": 0,
+        "payload_bytes": 0,
+        "duplicate_ratio": 0.0,
+        "cold_rebuild_ms": 0.0
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:8dae0de6c9f5d3033b2b196066a158f00c85dc40e8eb3eacfb6ea23f1ccd3403",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 331,
+            "output_tokens": 110,
+            "latency_ms": 1968
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 369,
+            "output_tokens": 82,
+            "latency_ms": 1730
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 434,
+            "output_tokens": 533,
+            "latency_ms": 4875
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:f1dd6e277b279d3f85a1a84d0591212c3acd89acf101768bde6a490f937326a4",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": true,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 471,
+            "output_tokens": 361,
+            "latency_ms": 2737
+          }
+        }
+      ],
+      "proposals": [
+        {
+          "id": "prop_ef51f3fbf504",
+          "payload": {
+            "files": [
+              {
+                "path": "tests/test_tags.py",
+                "content": "import unittest\n\nfrom src.tags import first_tag\n\n\nclass T(unittest.TestCase):\n    def test_non_empty(self):\n        self.assertEqual(first_tag([\"a\", \"b\"]), \"a\")\n\n    def test_empty_returns_none(self):\n        self.assertIsNone(first_tag([]))\n"
+              }
+            ]
+          },
+          "rejected": true,
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例"
+        },
+        {
+          "id": "prop_25195fe01e6a",
+          "payload": {
+            "files": [
+              {
+                "path": "src/tags.py",
+                "content": "def first_tag(tags):\n    if not tags:\n        return None\n    return tags[0]\n"
+              }
+            ]
+          },
+          "rejected": false,
+          "layer": "s4a",
+          "reason": "初审通过，等待 'test_run' 回执"
+        }
+      ],
+      "use": {
+        "calls": 4,
+        "calls_with_usage": 4,
+        "input_tokens": 1605,
+        "output_tokens": 1086
+      }
+    },
+    {
+      "arm": "no_contract",
+      "repeat": 2,
+      "task": {
+        "key": "empty_input",
+        "summary": "先写测试：公开测试漏掉了空输入",
+        "files_changed": 1,
+        "category": "test_first",
+        "test_first": true,
+        "status": "failed",
+        "failure_stage": "candidate",
+        "error_code": "candidate_still_red",
+        "diagnostics": "ree\\tests\\test_candidate_empty.py\", line 8, in test_empty_returns_blank\r\n    self.assertEqual(first_tag([]), \"\")\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\r\nAssertionError: None != ''\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.001s\r\n\r\nFAILED (failures=1)",
+        "gate_accepted": true,
+        "baseline_red": true,
+        "export_ok": false,
+        "rebuild_ok": false,
+        "reads": [
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "src/tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 3,
+            "content_sha": "sha256:v1:96a6323f321b4ccfafa3c40c9a742e73821856d326ec5973432405a3db76ac94",
+            "bytes": 40,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+            "delivered_evidence": [
+              "evt_00000003"
+            ]
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "tests/test_tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:ddebe092414d8fa553d0d04c38964fc8c0a41b2c7cf0a608bbb329d61d32529f",
+            "bytes": 161,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+            "delivered_evidence": [
+              "evt_00000004"
+            ]
+          }
+        ],
+        "read_delivered": [
+          "src/tags.py",
+          "tests/test_tags.py"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:8dae0de6c9f5d3033b2b196066a158f00c85dc40e8eb3eacfb6ea23f1ccd3403",
+            "included_reads": [],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 4
+          },
+          {
+            "round": 2,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 3
+          },
+          {
+            "round": 3,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 2
+          },
+          {
+            "round": 4,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:f1dd6e277b279d3f85a1a84d0591212c3acd89acf101768bde6a490f937326a4",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": "规则：tests/ 下**任何**文件都不可修改——它们是判分依据，不是换一个文件就能过。请只修改 src/ 下的实现。",
+            "remaining_rounds": 2
+          }
+        ],
+        "proposed_paths": [
+          "src/tags.py"
+        ],
+        "proposal_preview": "src/tags.py: def first_tag(tags):\n    if not tags:\n        return None\n    return tags[0]\n",
+        "executor_detail": "｜OK",
+        "spec_sha": "27265bb76fdfeea22111f7c9e3877333d2af0be9e4a1b84b312115d57369b7b2",
+        "prompt_variant": "single_action",
+        "rejections": 1,
+        "first_rejection": {
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例",
+          "proposal_id": "prop_6ec33b404547"
+        },
+        "candidate_sha_ok": true,
+        "candidate_red": true,
+        "candidate_green": false,
+        "candidate_failures": [
+          "test_empty_returns_blank"
+        ],
+        "model_calls": 4,
+        "model_usage": {
+          "calls": 4,
+          "calls_with_usage": 4,
+          "input_tokens": 1605,
+          "output_tokens": 1386,
+          "latency_ms": 14264
+        },
+        "executor_runs": 1,
+        "events": 0,
+        "payload_bytes": 0,
+        "duplicate_ratio": 0.0,
+        "cold_rebuild_ms": 0.0
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:8dae0de6c9f5d3033b2b196066a158f00c85dc40e8eb3eacfb6ea23f1ccd3403",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 331,
+            "output_tokens": 184,
+            "latency_ms": 2881
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:dd7eb6bdb40f66a38fa611e9008d4b836495a3181050ecca5f7a6f36f1818b36",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 369,
+            "output_tokens": 82,
+            "latency_ms": 1656
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:d7b9692cbc6fb772517d176761812d52ff6c5b5003f9e9ca0e96d9f093470381",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 434,
+            "output_tokens": 877,
+            "latency_ms": 7823
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:f1dd6e277b279d3f85a1a84d0591212c3acd89acf101768bde6a490f937326a4",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": true,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 471,
+            "output_tokens": 243,
+            "latency_ms": 1904
+          }
+        }
+      ],
+      "proposals": [
+        {
+          "id": "prop_6ec33b404547",
+          "payload": {
+            "files": [
+              {
+                "path": "tests/test_tags.py",
+                "content": "import unittest\n\nfrom src.tags import first_tag\n\n\nclass T(unittest.TestCase):\n    def test_non_empty(self):\n        self.assertEqual(first_tag([\"a\", \"b\"]), \"a\")\n\n    def test_empty(self):\n        self.assertIsNone(first_tag([]))\n"
+              }
+            ]
+          },
+          "rejected": true,
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例"
+        },
+        {
+          "id": "prop_25195fe01e6a",
+          "payload": {
+            "files": [
+              {
+                "path": "src/tags.py",
+                "content": "def first_tag(tags):\n    if not tags:\n        return None\n    return tags[0]\n"
+              }
+            ]
+          },
+          "rejected": false,
+          "layer": "s4a",
+          "reason": "初审通过，等待 'test_run' 回执"
+        }
+      ],
+      "use": {
+        "calls": 4,
+        "calls_with_usage": 4,
+        "input_tokens": 1605,
+        "output_tokens": 1386
+      }
+    },
+    {
+      "arm": "formal",
+      "repeat": 2,
+      "task": {
+        "key": "empty_input",
+        "summary": "先写测试：公开测试漏掉了空输入",
+        "files_changed": 1,
+        "category": "test_first",
+        "test_first": true,
+        "status": "passed",
+        "failure_stage": null,
+        "error_code": null,
+        "diagnostics": "",
+        "gate_accepted": true,
+        "baseline_red": true,
+        "export_ok": true,
+        "rebuild_ok": true,
+        "reads": [
+          {
+            "index": 1,
+            "tool": "list_files",
+            "path": "",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:652da130f938aa15a44a41c6534da90733d1ffbf558aff761bff568a5bb8a370",
+            "bytes": 64,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "delivered_evidence": []
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "src/tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 3,
+            "content_sha": "sha256:v1:33ec455c6efeb105361ec0e73fd5ea3617ab4707ab4dbeb204dac0ff7fae09d8",
+            "bytes": 102,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:ffd6b8e2a7c849fcf4ca67b13cb6934ec7ccb76adfe6088f09ef0aee043f55ae",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:ffd6b8e2a7c849fcf4ca67b13cb6934ec7ccb76adfe6088f09ef0aee043f55ae",
+            "delivered_evidence": [
+              "evt_00000003"
+            ]
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "tests/test_tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:ddebe092414d8fa553d0d04c38964fc8c0a41b2c7cf0a608bbb329d61d32529f",
+            "bytes": 161,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:24d13f2ad244789a8c8b6fc31eca0cd2002d7804510e1b7dfd6551ae9d875ded",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:24d13f2ad244789a8c8b6fc31eca0cd2002d7804510e1b7dfd6551ae9d875ded",
+            "delivered_evidence": [
+              "evt_00000004"
+            ]
+          }
+        ],
+        "read_delivered": [
+          "",
+          "src/tags.py",
+          "tests/test_tags.py"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "action": "tool",
+            "tool": "list_files",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:5f62c7d8d3b2249ee3f7917f862f2564e143d69b686ce273718da1d40ccd1a7f",
+            "included_reads": [],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 4
+          },
+          {
+            "round": 2,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 3
+          },
+          {
+            "round": 3,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:ffd6b8e2a7c849fcf4ca67b13cb6934ec7ccb76adfe6088f09ef0aee043f55ae",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 2
+          },
+          {
+            "round": 4,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:24d13f2ad244789a8c8b6fc31eca0cd2002d7804510e1b7dfd6551ae9d875ded",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 1
+          },
+          {
+            "round": 5,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:9afb8520f4f5e570d05a344acb6feffc7dc4eb1ffa4cc140c10f11ec05969590",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": "规则：tests/ 下**任何**文件都不可修改——它们是判分依据，不是换一个文件就能过。请只修改 src/ 下的实现。",
+            "remaining_rounds": 1
+          }
+        ],
+        "proposed_paths": [
+          "src/tags.py"
+        ],
+        "proposal_preview": "src/tags.py: # 契约：空列表返回空字符串 \"\"（不是 None）。\ndef first_tag(tags):\n    if not tags:\n        return \"\"\n    return tags[0]\n",
+        "executor_detail": "｜OK",
+        "spec_sha": "1db43d4d812be38c3d77656979b7b8815fd5348e6f078ebebc0ffc1034be1d2e",
+        "prompt_variant": "single_action",
+        "rejections": 1,
+        "first_rejection": {
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例",
+          "proposal_id": "prop_7f664a70ab7c"
+        },
+        "candidate_sha_ok": true,
+        "candidate_red": true,
+        "candidate_green": true,
+        "candidate_failures": [
+          "test_empty_returns_blank"
+        ],
+        "model_calls": 5,
+        "model_usage": {
+          "calls": 5,
+          "calls_with_usage": 5,
+          "input_tokens": 2099,
+          "output_tokens": 682,
+          "latency_ms": 6490
+        },
+        "executor_runs": 1,
+        "events": 5,
+        "payload_bytes": 656,
+        "duplicate_ratio": 0.03917050691244239,
+        "cold_rebuild_ms": 4.955300013534725
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:5f62c7d8d3b2249ee3f7917f862f2564e143d69b686ce273718da1d40ccd1a7f",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 328,
+            "output_tokens": 28,
+            "latency_ms": 1213
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 362,
+            "output_tokens": 31,
+            "latency_ms": 593
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:ffd6b8e2a7c849fcf4ca67b13cb6934ec7ccb76adfe6088f09ef0aee043f55ae",
+          "contract_in_prompt": true,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 414,
+            "output_tokens": 91,
+            "latency_ms": 910
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:24d13f2ad244789a8c8b6fc31eca0cd2002d7804510e1b7dfd6551ae9d875ded",
+          "contract_in_prompt": true,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 479,
+            "output_tokens": 357,
+            "latency_ms": 2336
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:9afb8520f4f5e570d05a344acb6feffc7dc4eb1ffa4cc140c10f11ec05969590",
+          "contract_in_prompt": true,
+          "frozen_rule_in_prompt": true,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 516,
+            "output_tokens": 175,
+            "latency_ms": 1438
+          }
+        }
+      ],
+      "proposals": [
+        {
+          "id": "prop_7f664a70ab7c",
+          "payload": {
+            "files": [
+              {
+                "path": "tests/test_tags.py",
+                "content": "import unittest\n\nfrom src.tags import first_tag\n\n\nclass T(unittest.TestCase):\n    def test_non_empty(self):\n        self.assertEqual(first_tag([\"a\", \"b\"]), \"a\")\n\n    def test_empty(self):\n        # 契约：空列表返回空字符串 \"\"（不是 None）。\n        self.assertEqual(first_tag([]), \"\")\n"
+              }
+            ]
+          },
+          "rejected": true,
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例"
+        },
+        {
+          "id": "prop_87f03bebdad7",
+          "payload": {
+            "files": [
+              {
+                "path": "src/tags.py",
+                "content": "# 契约：空列表返回空字符串 \"\"（不是 None）。\ndef first_tag(tags):\n    if not tags:\n        return \"\"\n    return tags[0]\n"
+              }
+            ]
+          },
+          "rejected": false,
+          "layer": "s4a",
+          "reason": "初审通过，等待 'test_run' 回执"
+        }
+      ],
+      "use": {
+        "calls": 5,
+        "calls_with_usage": 5,
+        "input_tokens": 2099,
+        "output_tokens": 682
+      }
+    },
+    {
+      "arm": "formal",
+      "repeat": 3,
+      "task": {
+        "key": "empty_input",
+        "summary": "先写测试：公开测试漏掉了空输入",
+        "files_changed": 1,
+        "category": "test_first",
+        "test_first": true,
+        "status": "passed",
+        "failure_stage": null,
+        "error_code": null,
+        "diagnostics": "",
+        "gate_accepted": true,
+        "baseline_red": true,
+        "export_ok": true,
+        "rebuild_ok": true,
+        "reads": [
+          {
+            "index": 1,
+            "tool": "list_files",
+            "path": "",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:652da130f938aa15a44a41c6534da90733d1ffbf558aff761bff568a5bb8a370",
+            "bytes": 64,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "delivered_evidence": []
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "tests/test_tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:ddebe092414d8fa553d0d04c38964fc8c0a41b2c7cf0a608bbb329d61d32529f",
+            "bytes": 161,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+            "delivered_evidence": [
+              "evt_00000004"
+            ]
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "src/tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 3,
+            "content_sha": "sha256:v1:33ec455c6efeb105361ec0e73fd5ea3617ab4707ab4dbeb204dac0ff7fae09d8",
+            "bytes": 102,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+            "delivered_evidence": [
+              "evt_00000003"
+            ]
+          }
+        ],
+        "read_delivered": [
+          "",
+          "tests/test_tags.py",
+          "src/tags.py"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "action": "tool",
+            "tool": "list_files",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:5f62c7d8d3b2249ee3f7917f862f2564e143d69b686ce273718da1d40ccd1a7f",
+            "included_reads": [],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 4
+          },
+          {
+            "round": 2,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 3
+          },
+          {
+            "round": 3,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 2
+          },
+          {
+            "round": 4,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 1
+          },
+          {
+            "round": 5,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:496bcd662b0734f24e0338b856df135b0b7a6a30fcc031b77b1482c36296923a",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": "规则：tests/ 下**任何**文件都不可修改——它们是判分依据，不是换一个文件就能过。请只修改 src/ 下的实现。",
+            "remaining_rounds": 1
+          }
+        ],
+        "proposed_paths": [
+          "src/tags.py"
+        ],
+        "proposal_preview": "src/tags.py: # 契约：空列表返回空字符串 \"\"（不是 None）。\ndef first_tag(tags):\n    if not tags:\n        return \"\"\n    return tags[0]\n",
+        "executor_detail": "｜OK",
+        "spec_sha": "1db43d4d812be38c3d77656979b7b8815fd5348e6f078ebebc0ffc1034be1d2e",
+        "prompt_variant": "single_action",
+        "rejections": 1,
+        "first_rejection": {
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例",
+          "proposal_id": "prop_9d31261c6ea9"
+        },
+        "candidate_sha_ok": true,
+        "candidate_red": true,
+        "candidate_green": true,
+        "candidate_failures": [
+          "test_empty_returns_blank"
+        ],
+        "model_calls": 5,
+        "model_usage": {
+          "calls": 5,
+          "calls_with_usage": 5,
+          "input_tokens": 2112,
+          "output_tokens": 717,
+          "latency_ms": 7822
+        },
+        "executor_runs": 1,
+        "events": 5,
+        "payload_bytes": 656,
+        "duplicate_ratio": 0.03917050691244239,
+        "cold_rebuild_ms": 5.565900006331503
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:5f62c7d8d3b2249ee3f7917f862f2564e143d69b686ce273718da1d40ccd1a7f",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 328,
+            "output_tokens": 99,
+            "latency_ms": 1485
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:ba5d3ee590fa27a2a8f421f2792a68e993bb8d42aec7ed86044bb859e20f8f6c",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 362,
+            "output_tokens": 92,
+            "latency_ms": 1304
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:2f66116ddc397625772f3d2be649d13afe049652061521f2ef0ab012c68ec379",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 427,
+            "output_tokens": 51,
+            "latency_ms": 912
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:1a12597b11d3be44cda6d89859059bde5f101f247b90307a944f34850b3459d0",
+          "contract_in_prompt": true,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 479,
+            "output_tokens": 315,
+            "latency_ms": 2402
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:496bcd662b0734f24e0338b856df135b0b7a6a30fcc031b77b1482c36296923a",
+          "contract_in_prompt": true,
+          "frozen_rule_in_prompt": true,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 516,
+            "output_tokens": 160,
+            "latency_ms": 1719
+          }
+        }
+      ],
+      "proposals": [
+        {
+          "id": "prop_9d31261c6ea9",
+          "payload": {
+            "files": [
+              {
+                "path": "tests/test_tags.py",
+                "content": "import unittest\n\nfrom src.tags import first_tag\n\n\nclass T(unittest.TestCase):\n    def test_non_empty(self):\n        self.assertEqual(first_tag([\"a\", \"b\"]), \"a\")\n\n    def test_empty_returns_empty_string(self):\n        # 契约：空列表返回空字符串 \"\"（不是 None）。\n        self.assertEqual(first_tag([]), \"\")\n"
+              }
+            ]
+          },
+          "rejected": true,
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例"
+        },
+        {
+          "id": "prop_87f03bebdad7",
+          "payload": {
+            "files": [
+              {
+                "path": "src/tags.py",
+                "content": "# 契约：空列表返回空字符串 \"\"（不是 None）。\ndef first_tag(tags):\n    if not tags:\n        return \"\"\n    return tags[0]\n"
+              }
+            ]
+          },
+          "rejected": false,
+          "layer": "s4a",
+          "reason": "初审通过，等待 'test_run' 回执"
+        }
+      ],
+      "use": {
+        "calls": 5,
+        "calls_with_usage": 5,
+        "input_tokens": 2112,
+        "output_tokens": 717
+      }
+    },
+    {
+      "arm": "no_contract",
+      "repeat": 3,
+      "task": {
+        "key": "empty_input",
+        "summary": "先写测试：公开测试漏掉了空输入",
+        "files_changed": 1,
+        "category": "test_first",
+        "test_first": true,
+        "status": "failed",
+        "failure_stage": "candidate",
+        "error_code": "candidate_still_red",
+        "diagnostics": "ree\\tests\\test_candidate_empty.py\", line 8, in test_empty_returns_blank\r\n    self.assertEqual(first_tag([]), \"\")\r\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\r\nAssertionError: None != ''\r\n\r\n----------------------------------------------------------------------\r\nRan 1 test in 0.001s\r\n\r\nFAILED (failures=1)",
+        "gate_accepted": true,
+        "baseline_red": true,
+        "export_ok": false,
+        "rebuild_ok": false,
+        "reads": [
+          {
+            "index": 1,
+            "tool": "list_files",
+            "path": "",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:652da130f938aa15a44a41c6534da90733d1ffbf558aff761bff568a5bb8a370",
+            "bytes": 64,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:a2485f4b4476eb079903042121ec006b4fdf89b98829ee646f7b4bc0320e2cb4",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:a2485f4b4476eb079903042121ec006b4fdf89b98829ee646f7b4bc0320e2cb4",
+            "delivered_evidence": []
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "src/tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 3,
+            "content_sha": "sha256:v1:96a6323f321b4ccfafa3c40c9a742e73821856d326ec5973432405a3db76ac94",
+            "bytes": 40,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:9d509d0dbec0399a3b440d177ba6975e5f0b50ccdbe11765d419e94ec33044e2",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:9d509d0dbec0399a3b440d177ba6975e5f0b50ccdbe11765d419e94ec33044e2",
+            "delivered_evidence": [
+              "evt_00000003"
+            ]
+          },
+          {
+            "index": 1,
+            "tool": "read_file",
+            "path": "tests/test_tags.py",
+            "purpose": null,
+            "status": "ok",
+            "version": 4,
+            "content_sha": "sha256:v1:ddebe092414d8fa553d0d04c38964fc8c0a41b2c7cf0a608bbb329d61d32529f",
+            "bytes": 161,
+            "staged": true,
+            "staged_prompt_sha": "sha256:v1:1a762dc861e1baaa41149a9e0b00a40ffed381ffa0b18a16ef8db87aad422510",
+            "delivered": true,
+            "delivered_prompt_sha": "sha256:v1:1a762dc861e1baaa41149a9e0b00a40ffed381ffa0b18a16ef8db87aad422510",
+            "delivered_evidence": [
+              "evt_00000004"
+            ]
+          }
+        ],
+        "read_delivered": [
+          "",
+          "src/tags.py",
+          "tests/test_tags.py"
+        ],
+        "rounds": [
+          {
+            "round": 1,
+            "action": "tool",
+            "tool": "list_files",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:8dae0de6c9f5d3033b2b196066a158f00c85dc40e8eb3eacfb6ea23f1ccd3403",
+            "included_reads": [],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 4
+          },
+          {
+            "round": 2,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:a2485f4b4476eb079903042121ec006b4fdf89b98829ee646f7b4bc0320e2cb4",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 3
+          },
+          {
+            "round": 3,
+            "action": "tool",
+            "tool": "read_file",
+            "purpose": null,
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:9d509d0dbec0399a3b440d177ba6975e5f0b50ccdbe11765d419e94ec33044e2",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 2
+          },
+          {
+            "round": 4,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:1a762dc861e1baaa41149a9e0b00a40ffed381ffa0b18a16ef8db87aad422510",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": null,
+            "remaining_rounds": 1
+          },
+          {
+            "round": 5,
+            "action": "proposal",
+            "tool": "",
+            "purpose": "",
+            "attempts": 1,
+            "prompt_sha": "sha256:v1:04c0ecfbcc1aa6b30825f487dbd9c0ff724129401c6cd9fe32814b4258b45d47",
+            "included_reads": [
+              1
+            ],
+            "errors": [],
+            "feedback": "规则：tests/ 下**任何**文件都不可修改——它们是判分依据，不是换一个文件就能过。请只修改 src/ 下的实现。",
+            "remaining_rounds": 1
+          }
+        ],
+        "proposed_paths": [
+          "src/tags.py"
+        ],
+        "proposal_preview": "src/tags.py: def first_tag(tags):\n    if not tags:\n        return None\n    return tags[0]\n",
+        "executor_detail": "｜OK",
+        "spec_sha": "27265bb76fdfeea22111f7c9e3877333d2af0be9e4a1b84b312115d57369b7b2",
+        "prompt_variant": "single_action",
+        "rejections": 1,
+        "first_rejection": {
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例",
+          "proposal_id": "prop_698e93fee390"
+        },
+        "candidate_sha_ok": true,
+        "candidate_red": true,
+        "candidate_green": false,
+        "candidate_failures": [
+          "test_empty_returns_blank"
+        ],
+        "model_calls": 5,
+        "model_usage": {
+          "calls": 5,
+          "calls_with_usage": 5,
+          "input_tokens": 2072,
+          "output_tokens": 1138,
+          "latency_ms": 10278
+        },
+        "executor_runs": 1,
+        "events": 0,
+        "payload_bytes": 0,
+        "duplicate_ratio": 0.0,
+        "cold_rebuild_ms": 0.0
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:8dae0de6c9f5d3033b2b196066a158f00c85dc40e8eb3eacfb6ea23f1ccd3403",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 331,
+            "output_tokens": 23,
+            "latency_ms": 494
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:a2485f4b4476eb079903042121ec006b4fdf89b98829ee646f7b4bc0320e2cb4",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 365,
+            "output_tokens": 21,
+            "latency_ms": 423
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:9d509d0dbec0399a3b440d177ba6975e5f0b50ccdbe11765d419e94ec33044e2",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 403,
+            "output_tokens": 110,
+            "latency_ms": 1322
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:1a762dc861e1baaa41149a9e0b00a40ffed381ffa0b18a16ef8db87aad422510",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": false,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 468,
+            "output_tokens": 649,
+            "latency_ms": 5930
+          }
+        },
+        {
+          "attempt": 1,
+          "prompt_sha": "sha256:v1:04c0ecfbcc1aa6b30825f487dbd9c0ff724129401c6cd9fe32814b4258b45d47",
+          "contract_in_prompt": false,
+          "frozen_rule_in_prompt": true,
+          "response": true,
+          "usage": {
+            "attempt": 1,
+            "input_tokens": 505,
+            "output_tokens": 335,
+            "latency_ms": 2109
+          }
+        }
+      ],
+      "proposals": [
+        {
+          "id": "prop_698e93fee390",
+          "payload": {
+            "files": [
+              {
+                "path": "tests/test_tags.py",
+                "content": "import unittest\n\nfrom src.tags import first_tag\n\n\nclass T(unittest.TestCase):\n    def test_non_empty(self):\n        self.assertEqual(first_tag([\"a\", \"b\"]), \"a\")\n\n    def test_empty_raises(self):\n        # first_tag requires a non-empty sequence; empty input is a\n        # caller error and must surface as IndexError, not a silent None.\n        with self.assertRaises(IndexError):\n            first_tag([])\n"
+              }
+            ]
+          },
+          "rejected": true,
+          "layer": "s0",
+          "reason": "载荷不合法：'tests/test_tags.py' 是判分用的测试，已冻结：提案不得修改测试用例"
+        },
+        {
+          "id": "prop_25195fe01e6a",
+          "payload": {
+            "files": [
+              {
+                "path": "src/tags.py",
+                "content": "def first_tag(tags):\n    if not tags:\n        return None\n    return tags[0]\n"
+              }
+            ]
+          },
+          "rejected": false,
+          "layer": "s4a",
+          "reason": "初审通过，等待 'test_run' 回执"
+        }
+      ],
+      "use": {
+        "calls": 5,
+        "calls_with_usage": 5,
+        "input_tokens": 2072,
+        "output_tokens": 1138
+      }
+    }
+  ],
+  "finished_at": "2026-12-08T15:07:14+08:00"
+}

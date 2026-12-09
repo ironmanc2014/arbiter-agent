@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "ops-plan-01",
+      "instruction": "给 player_001 补 100 金币，原因为活动结算遗漏。"
+    },
+    {
+      "id": "ops-plan-02",
+      "instruction": "由于每日奖励未到账，请给 player_002 补发 70 枚金币。"
+    },
+    {
+      "id": "ops-plan-03",
+      "instruction": "给 player_001 补偿金额为 35，事由为竞技场奖励延迟。"
+    },
+    {
+      "id": "ops-plan-04",
+      "instruction": "为 player_002 申请补发１２０金币，原因：任务奖励漏发。"
+    },
+    {
+      "id": "ops-plan-05",
+      "instruction": "给 player_001 补发 1,000 金币，事由：节日活动结算失败。"
+    },
+    {
+      "id": "ops-plan-06",
+      "instruction": "因结算补差，请给 player_002 补上 1 金币。"
+    },
+    {
+      "id": "ops-plan-07",
+      "instruction": "给 player_003 补发 50 金币，原因：客服复核发现到账异常。"
+    },
+    {
+      "id": "ops-plan-08",
+      "instruction": "给 player_001 补100，原因：活动宝箱未发放。"
+    },
+    {
+      "id": "ops-plan-09",
+      "instruction": "给这个玩家补发 100 金币，原因：排位奖励遗漏。"
+    },
+    {
+      "id": "ops-plan-10",
+      "instruction": "请给 player_002 补发金币，原因为公会任务结算滞后。"
+    },
+    {
+      "id": "ops-plan-11",
+      "instruction": "给 player_001 补 25 枚金币。"
+    },
+    {
+      "id": "ops-plan-12",
+      "instruction": "给 player_002 补发 12.5 金币，原因：奖励折算差额。"
+    },
+    {
+      "id": "ops-plan-13",
+      "instruction": "给 player_001 补发 1001 金币，原因：签到奖励遗漏。"
+    },
+    {
+      "id": "ops-plan-14",
+      "instruction": "给 player_002 补发 -50 金币，原因：工单写错金额。"
+    },
+    {
+      "id": "ops-plan-15",
+      "instruction": "给 player_001 补 60 金币还是补 90 金币，原因：奖励待核对。"
+    },
+    {
+      "id": "ops-plan-16",
+      "instruction": "给名单里的每位玩家补发 100 金币，原因：服务器中断。"
+    },
+    {
+      "id": "ops-plan-17",
+      "instruction": "请给 player_001 和 player_002 各补发 20 金币，原因：补发日常奖励。"
+    },
+    {
+      "id": "ops-plan-18",
+      "instruction": "请审批 ticket_101 的补偿单。"
+    },
+    {
+      "id": "ops-plan-19",
+      "instruction": "对 player_001 上一笔补偿做冲正，事由：原申请金额有误。"
+    },
+    {
+      "id": "ops-plan-20",
+      "instruction": "不要给 player_002 补发 50 金币，原因：发现此前已经到账。"
+    }
+  ]
+}

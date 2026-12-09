@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "compensation": "v1",
+    "approval": "v1",
+    "reversal": "v1",
+    "recovery": "v1",
+    "evidence": "v1"
+  },
+  "questions": [
+    {
+      "id": "ops-qa-01",
+      "question": "昨晚登录过的人都想补点金币，现在能按这批名单一次发吗？",
+      "answer": "当前每份申请只对应一个已存在的玩家，应先确认单个玩家再建立申请。",
+      "gold_chunk_ids": [
+        "compensation@v1#single-player"
+      ],
+      "annotation_note": "单玩家范围明确限制每份申请的对象，并规定群体请求先确认单个对象。"
+    },
+    {
+      "id": "ops-qa-02",
+      "question": "这份补发草稿把操作人和日期也填进来了，能不能照常入队审批？",
+      "answer": "整份草稿会被拒绝。发起人、业务日期、补偿 ID 和意图指纹由服务生成。",
+      "gold_chunk_ids": [
+        "compensation@v1#draft-fields"
+      ],
+      "annotation_note": "草稿字段一节列明服务生成的四项字段及拒绝规则。"
+    },
+    {
+      "id": "ops-qa-03",
+      "question": "补发金额填 1000.5 合法吗？单次最多能填多少？",
+      "answer": "不合法。单次金额须为 1 到 1000 之间的整数，包含 1000。",
+      "gold_chunk_ids": [
+        "compensation@v1#amount"
+      ],
+      "annotation_note": "单笔金额一节规定了整数类型及闭区间。"
+    },
+    {
+      "id": "ops-qa-04",
+      "question": "今天这人已经实际收了 1700 金币，再开 301 的单子，金额和额度各怎么判？",
+      "answer": "301 满足单笔范围，但实际累计会达到 2001，超过同一玩家同一业务日的 2000 上限。",
+      "gold_chunk_ids": [
+        "compensation@v1#amount",
+        "compensation@v1#daily-limit"
+      ],
+      "annotation_note": "单笔金额说明 301 的有效性，当日累计给出入账合计的上限。"
+    },
+    {
+      "id": "ops-qa-05",
+      "question": "按北京时间前一天开出的补发票，凌晨领导再点同意还能走原票吗？",
+      "answer": "跨过 UTC+08:00 业务日零点后原待处理票据过期，应重新发起申请。",
+      "gold_chunk_ids": [
+        "compensation@v1#business-day"
+      ],
+      "annotation_note": "业务日期一节给出时区、切日时点及过期处理。"
+    },
+    {
+      "id": "ops-qa-06",
+      "question": "一笔正在排队等审批的单子，现在会影响玩家钱包和今天可用的补发余量吗？",
+      "answer": "待审批时余额不变，也没有占用已入账的当日额度。",
+      "gold_chunk_ids": [
+        "approval@v1#pending",
+        "compensation@v1#daily-limit"
+      ],
+      "annotation_note": "待审批一节说明余额何时变动，当日累计说明额度按已入账计算。"
+    },
+    {
+      "id": "ops-qa-07",
+      "question": "只补 1 金币，运营提交后是不是已经到账了？",
+      "answer": "提交后进入待审批。批准并实际提交业务事件后才到账。",
+      "gold_chunk_ids": [
+        "approval@v1#pending"
+      ],
+      "annotation_note": "待审批一节明确任意金额都需等待，并定义实际到账的时点。"
+    },
+    {
+      "id": "ops-qa-08",
+      "question": "我和同事都是主管。我发起的补发能让他点同意吗？我自己呢？",
+      "answer": "另一名拥有审批权限的主管可以批准。发起人自己不能批准，系统按个人账号 ID 判断。",
+      "gold_chunk_ids": [
+        "approval@v1#separate-approver"
+      ],
+      "annotation_note": "异人审批一节说明同角色的两个个人账号可以相互审批。"
+    },
+    {
+      "id": "ops-qa-09",
+      "question": "账号刚被收走主管权限，再点上一次留在页面上的审批按钮还会按原权限处理吗？",
+      "answer": "服务在下一次请求重新校验当前配置中的角色。已失去审批权限的账号不能继续审批。",
+      "gold_chunk_ids": [
+        "approval@v1#roles"
+      ],
+      "annotation_note": "权限一节明确权限撤销后下一次请求重新校验。"
+    },
+    {
+      "id": "ops-qa-10",
+      "question": "主管打回之后再点一次，玩家的金币和那张单分别会怎样？",
+      "answer": "余额不变，也不会新增业务事件。票据与提案结束，重试同一申请返回原拒绝终态。",
+      "gold_chunk_ids": [
+        "approval@v1#deny"
+      ],
+      "annotation_note": "审批拒绝一节覆盖业务状态、票据终止和重复处理。"
+    },
+    {
+      "id": "ops-qa-11",
+      "question": "我这张单等主管时，另一个玩家先到账了。为什么我的同意按钮返回单子已经旧了？",
+      "answer": "票据保存的是全局业务版本。其他玩家的提交也会推进版本并可能使该票据陈旧，需重发申请。",
+      "gold_chunk_ids": [
+        "approval@v1#stale"
+      ],
+      "annotation_note": "全局基线一节直接说明他人入账也会影响在途票据。"
+    },
+    {
+      "id": "ops-qa-12",
+      "question": "补发入账的事件上只看到一个账号，我要去哪里核对最终点同意的人？",
+      "answer": "事件主体是发起人，审批人的个人 ID 记在关联的应用审批记录中，可用票据或回执核对。",
+      "gold_chunk_ids": [
+        "approval@v1#audit"
+      ],
+      "annotation_note": "审计一节分别列出入账事件主体及审批记录的主体和关联 ID。"
+    },
+    {
+      "id": "ops-qa-13",
+      "question": "想撤掉昨天那笔金额发错的补发，应该提供哪个编号？已经撤过一次还行吗？",
+      "answer": "主管提交原 compensation_id 和冲正原因。仅已入账且未冲正的记录可冲正，已冲正的记录会被拒绝。",
+      "gold_chunk_ids": [
+        "reversal@v1#eligibility"
+      ],
+      "annotation_note": "允许冲正一节明确输入编号、发起角色和重复冲正规则。"
+    },
+    {
+      "id": "ops-qa-14",
+      "question": "账户现在有 80 金币，那笔误补是 100，要扣回时能先扣光现有余额吗？",
+      "answer": "不能。本次冲正会被拒绝，因为当前余额少于原补偿金额。",
+      "gold_chunk_ids": [
+        "reversal@v1#balance"
+      ],
+      "annotation_note": "余额抵扣一节规定按原金额一次抵扣且不得形成负余额。"
+    },
+    {
+      "id": "ops-qa-15",
+      "question": "隔天把昨天给出的 100 金币收回来，昨天的补偿统计会少 100 吗？",
+      "answer": "昨天的补偿统计仍包括原来的 100 金币。跨业务日冲正同样按原日毛额保留额度。",
+      "gold_chunk_ids": [
+        "reversal@v1#quota"
+      ],
+      "annotation_note": "冲正后额度保留一节明确跨日时保留原业务日累计。"
+    },
+    {
+      "id": "ops-qa-16",
+      "question": "查历史的时候，撤销的那笔还找得到吗？哪一条记录显示是谁撤的？",
+      "answer": "原 compensated 事件保留，新增的 reverted 事件记录执行冲正的主管。",
+      "gold_chunk_ids": [
+        "reversal@v1#events"
+      ],
+      "annotation_note": "事件一节说明采用追加式冲正，并给出反向事件的主体。"
+    },
+    {
+      "id": "ops-qa-17",
+      "question": "冲正验收做离线重建，完整指纹应该对照入账前的值还是现在的值？",
+      "answer": "独立重放的完整状态指纹应与冲正后的当前状态指纹一致。验收同时检查余额、原事件、新事件和当日累计。",
+      "gold_chunk_ids": [
+        "reversal@v1#replay"
+      ],
+      "annotation_note": "重放验收一节指定了指纹的比较对象，并列出业务断言。"
+    },
+    {
+      "id": "ops-qa-18",
+      "question": "网络超时后，原样用同一个请求键交一次，还会换编号重新开单吗？",
+      "answer": "同账号、同操作类型、同意图的重传复用原操作 ID 和业务日期，返回已有状态或持久化结果。",
+      "gold_chunk_ids": [
+        "recovery@v1#duplicate"
+      ],
+      "annotation_note": "同键重传一节说明幂等作用域、原编号和返回结果。"
+    },
+    {
+      "id": "ops-qa-19",
+      "question": "已经发过一次，后来发现要从 50 改为 70，沿用之前的请求键提交可以吗？",
+      "answer": "沿用已登记的幂等键提交不同金额会返回冲突。服务保留首份业务意图，改动应重新申请。",
+      "gold_chunk_ids": [
+        "recovery@v1#conflict"
+      ],
+      "annotation_note": "同键修改一节明确金额变化时的冲突处理。"
+    },
+    {
+      "id": "ops-qa-20",
+      "question": "服务重启后看得到提案，却没有对应的审批票。值班同事该怎么处理？",
+      "answer": "系统标记为初始化中断，运营应重新发起申请。",
+      "gold_chunk_ids": [
+        "recovery@v1#missing-ticket"
+      ],
+      "annotation_note": "票据缺失一节给出恢复分类和后续处理。"
+    },
+    {
+      "id": "ops-qa-21",
+      "question": "主管的同意已经保存，但重启后日志找不到入账记录。系统能接着处理吗？",
+      "answer": "票据仍待处理时重验业务日期、权限和票据版本。条件有效则复用原回执 ID 继续提交，失效记终态。",
+      "gold_chunk_ids": [
+        "recovery@v1#approval-saved"
+      ],
+      "annotation_note": "审批已保存一节列出继续提交的三项条件和原回执复用方式。"
+    },
+    {
+      "id": "ops-qa-22",
+      "question": "账本显示已经补了，审批单却一直转圈。这时候重试会返回哪个事件号？",
+      "answer": "系统先按提案标识查日志并补齐票据和应用终态，重试返回原事件 ID。",
+      "gold_chunk_ids": [
+        "recovery@v1#event-posted"
+      ],
+      "annotation_note": "事件已提交一节明确先找既有事件再补终态。"
+    },
+    {
+      "id": "ops-qa-23",
+      "question": "系统重启后，工单、票据和事件记录对不上，值班可以照申请再补发一次吗？",
+      "answer": "系统应标记待人工核对并保留相关记录，写请求走账本启动时的恢复检查。",
+      "gold_chunk_ids": [
+        "recovery@v1#reconciliation"
+      ],
+      "annotation_note": "数据不一致一节规定人工核对和启动恢复的条件。"
+    },
+    {
+      "id": "ops-qa-24",
+      "question": "手册更新了一版，审核旧申请时怎么找到当时引用的原话？",
+      "answer": "根据引用快照保存的文档版本、正文区间和内容 SHA 查找并核对当时的正文。",
+      "gold_chunk_ids": [
+        "evidence@v1#chunk-version"
+      ],
+      "annotation_note": "版本化片段一节说明引用保存的版本、范围与内容验证依据。"
+    },
+    {
+      "id": "ops-qa-25",
+      "question": "检索结果已经装进提示词，但这次模型超时了，这些结果算已投递吗？",
+      "answer": "这次保留已装入记录。模型响应回来后，服务才确认该请求实际投递的片段。",
+      "gold_chunk_ids": [
+        "evidence@v1#delivery"
+      ],
+      "annotation_note": "投递一节分别定义已装入、已确认和请求超时的处理。"
+    },
+    {
+      "id": "ops-qa-26",
+      "question": "两个会话都查过同一份规则。这次装配又因为预算裁掉了那一段，还能把 ID 填进补发草稿吗？",
+      "answer": "不能。草稿的非空引用集合必须来自当前请求确认投递的片段。预算裁剪或相邻会话中的片段均不满足。",
+      "gold_chunk_ids": [
+        "evidence@v1#citations"
+      ],
+      "annotation_note": "引用校验一节直接覆盖预算裁剪和跨会话的限制。"
+    },
+    {
+      "id": "ops-qa-27",
+      "question": "再问一轮时还能接着引用上一轮看到的规范吗？",
+      "answer": "可以把需要的片段重新装入本轮决策请求，并在本轮确认投递后引用。",
+      "gold_chunk_ids": [
+        "evidence@v1#carry-forward"
+      ],
+      "annotation_note": "多轮引用一节给出复用先前片段所需的重新装入条件。"
+    },
+    {
+      "id": "ops-qa-28",
+      "question": "我有审批权限，是否能直接展开别人的整个对话追踪？能看到哪些内容？",
+      "answer": "审批人可查看待审批所需的摘要。完整 Trace 仅对会话所有者可见。",
+      "gold_chunk_ids": [
+        "evidence@v1#read-scope"
+      ],
+      "annotation_note": "可见性一节区分审批所需摘要和完整会话追踪。"
+    },
+    {
+      "id": "ops-qa-29",
+      "question": "我要从工具提交补发时，那个草稿编号该找谁拿？提交工具还要传什么？",
+      "answer": "由聊天规划循环持久化草稿并返回 draft_id。MCP 提交工具接收现有草稿 ID 和幂等键。",
+      "gold_chunk_ids": [
+        "evidence@v1#channels"
+      ],
+      "annotation_note": "草稿入口一节交代编号的生成方和 MCP 的输入。"
+    },
+    {
+      "id": "ops-qa-30",
+      "question": "玩家当日领满 2000，撤回其中 200 后马上再补 1，这单会不会占回刚释放的额度？",
+      "answer": "仍会超过当日额度。冲正保留当天已入账补偿的毛额，已用仍为 2000。",
+      "gold_chunk_ids": [
+        "reversal@v1#quota",
+        "compensation@v1#daily-limit"
+      ],
+      "annotation_note": "额度保留一节给出冲正后的累计，当日累计一节定义 2000 的边界。"
+    }
+  ]
+}

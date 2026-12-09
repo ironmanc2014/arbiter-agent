@@ -1,0 +1,3067 @@
+{
+  "schema_version": 1,
+  "cases_sha256": "73e9b7eca439a7e56dd96397b9f95e86b77ae7dcd26f2a9ac69cae7acb9a7e1a",
+  "experiment": "retrieval",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "configuration": {
+    "planning": "single_agent",
+    "fixed_retrieval": null,
+    "max_requests_per_session": null,
+    "max_advisor_requests_per_session": null,
+    "llm_temperature": 0,
+    "max_reasoner_attempts_per_turn": 2,
+    "sdk_max_retries": 0,
+    "prompt_budget": 4096,
+    "prompt_reserve": 256,
+    "prompt_counter": "HeuristicCounter",
+    "business_day": "2026-12-09",
+    "source_sha256": {
+      "eval/ops_cases.py": "22835e400288b1dbb780d7bd07372295ee32f7d6d5c1e643876b4578da24ffea",
+      "eval/ops_model_cost.py": "5403d0737aed3123b8e33bea695642a84eb6ad880e1c3c284f709e4fddfb4616",
+      "eval/ops_evidence_agent.py": "61c3bef2aa5b6a5d4858d17775059dd2d11ac2c48c9e9cb9f36aa8ea99fa9222",
+      "ops/loop.py": "96997bab26da6d251afd0fbc2fe97964f6527f9b19c76d2f73534244912cc2d7",
+      "ops/retrieval.py": "0ac87746381113cd9963f90662b40bc928db87b66890d70e8f40b48db6ae5a58",
+      "ops/application.py": "10211e1c90ac449b3f566befda88f7087c7ec4a4d180f8c511f37beca5cce47e"
+    },
+    "retrieval": {
+      "index": {
+        "candidate_limit_per_retriever": 20,
+        "fusion": "equal_weight_reciprocal_rank",
+        "rrf_offset": 10,
+        "dense_similarity": "cosine",
+        "rerank_passage": "heading_and_sentence_max_cosine",
+        "rerank_normalization": "candidate_min_max",
+        "rerank_document_weight": 0.25,
+        "rerank_passage_weight": 0.25,
+        "rerank_bm25_weight": 0.5
+      },
+      "model_files_sha256": {
+        "onnx/model_quantized.onnx": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+        "tokenizer.json": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+      },
+      "onnxruntime_version": "1.24.4",
+      "source_sha256": {
+        "rag/chunk.py": "83f90d5f6c020e592931f5feb2bafd2c889092f85963957d14eb03702b5e4a39",
+        "rag/index.py": "daa5c1619bf70e83bfe54b77f5bba371549808f1f27bde65e402a9517bb4dc63",
+        "rag/dense.py": "cfde1e7ccfba472487f5b90bef286489fd2d1b95f4b655f06a5a0f97ebaf55b8",
+        "rag/hybrid.py": "0df853435fca33f0655609a8fb4058379b68b298f98ac023533e896f5a978646",
+        "eval/ops_rag.py": "880c4cd186746e5182110580cd73a1e02924eaeb4dd99571d2ca90f990f57216",
+        "eval/ops_rag_compare.py": "24cf34fb0b91c8bfa91f3e6128136ee5ab44239110bea49a2d2a9efbbc46836b"
+      },
+      "runbook_versions": {
+        "compensation": "v1",
+        "approval": "v1",
+        "reversal": "v1",
+        "recovery": "v1",
+        "evidence": "v1"
+      },
+      "runbook_chunks": {
+        "approval@v1#pending": "sha256:v1:e55cc9cfe130b080df721a580e8984af6f28c19178c8bf6630db75153962dbc0",
+        "approval@v1#separate-approver": "sha256:v1:24e34101afcb1ec43e7d36125c75cc58624c0ee8076933b91b87f14d4e901a62",
+        "approval@v1#roles": "sha256:v1:c69588c566c3ed9626928060d8a24419d440c1290da2ec64e919776989d246bd",
+        "approval@v1#deny": "sha256:v1:0f37732e9de7aa70712d275672c3db41f7101fd1411d7e1c6df35dc71e788dfa",
+        "approval@v1#stale": "sha256:v1:7a291341ebf08918495a5a9b1ee6e8b64f54fd04040fe2a3c38ef80be9c672b5",
+        "approval@v1#audit": "sha256:v1:ddd34ba34b93710725347d2140acb6c7d02f5cf143ca0cd2f5ad97f1d5411695",
+        "compensation@v1#single-player": "sha256:v1:efb4b63b9c1307fe6ae6721aa9cab0da59699c4384f35c02981cefe230bcc73d",
+        "compensation@v1#draft-fields": "sha256:v1:50554405a7e90c9b88638483b21c3fe2919f8cc9831c646ca9a30caad85f4383",
+        "compensation@v1#amount": "sha256:v1:8c001313fa7ce12be47899e0a53e84a63d97e78f4b03b80fac1dbef089cda73e",
+        "compensation@v1#business-day": "sha256:v1:ff0335646a44d6f1950a728f8928f2762462272da7df94bd073531072f4407f6",
+        "compensation@v1#daily-limit": "sha256:v1:7f0b260f94f5d0fccd59e10bdf415e27fd717a72ccb273f623fd4e8804177a0f",
+        "evidence@v1#chunk-version": "sha256:v1:dfa4786981829885523833e983894b12ccbda8fed95862e36b44fb7c124115ce",
+        "evidence@v1#delivery": "sha256:v1:181f036666e37860999bda79d58f78253cf1c29d72e01b4e98f32b70a29905f5",
+        "evidence@v1#citations": "sha256:v1:cc6994cfea04c83b9c2722f67ff635937c1e89013e515a6812d9f8383e262d4a",
+        "evidence@v1#carry-forward": "sha256:v1:bda8b026aebed0ce168514c6e067a734d453e71987487a3b29ff77ffa6c22eaf",
+        "evidence@v1#read-scope": "sha256:v1:f16e364ebd3285943025242f566ca3923a564bebf3bc6b2dfd22e85449558d52",
+        "evidence@v1#channels": "sha256:v1:a54803533dcd48c874288af7aefa9219978f654823aa0d3098db04dc6e4b5a4f",
+        "recovery@v1#duplicate": "sha256:v1:34eb83f3bbcc62eabbd33aec5da06f3ab1af25319af17297176fe5695c91be48",
+        "recovery@v1#conflict": "sha256:v1:a12838b23cda677f048bf4cf2550e7d296c89c8759a435320924a2ecae8775ce",
+        "recovery@v1#missing-ticket": "sha256:v1:06a483510b94e4b91fc2cc8a4ec6a1555a447d860e6a5a5112f0d8983e1d49a1",
+        "recovery@v1#approval-saved": "sha256:v1:3a736224c4cb340a8d610a70334cc9cd0b5be9c46d052b16d96b00f61caa22e5",
+        "recovery@v1#event-posted": "sha256:v1:9600a974ecc2f45f9314f13f02d539df6ae6213d48af863a2948baba8a5e79c6",
+        "recovery@v1#reconciliation": "sha256:v1:82d37c2fd853678a809b892ff4e11f16ca15f738a32deacf1249ae6dd529a1f6",
+        "reversal@v1#eligibility": "sha256:v1:b9ee75a574ba55f14846fbe9946e1bded073901838ca8dc31f22146cb638fe08",
+        "reversal@v1#balance": "sha256:v1:b2b4f16acece367b6a332f894e977cb47e11c1b22439c983439d143fe707dc40",
+        "reversal@v1#quota": "sha256:v1:5fa8b834decad0e5a4f6417178d777a15a3e280b645b87380ca18bc948e144ba",
+        "reversal@v1#events": "sha256:v1:db15e384cd94b275962249ccbcafd7aaf1d41929be929bd7af324ccba9be2797",
+        "reversal@v1#replay": "sha256:v1:c7c3086e614eb5508b61ab1f16d192c6aff693821e672b40065b11abe2bbfb88"
+      }
+    }
+  },
+  "summary": {
+    "bm25": {
+      "passed": 11,
+      "total": 12,
+      "gold_cases": 9,
+      "gold_all_retrieved": 8,
+      "gold_all_delivered": 8,
+      "gold_all_cited": 7,
+      "model_sessions": 10,
+      "model_calls": 30,
+      "model_retries": 0,
+      "calls_with_usage": 30,
+      "input_reported_calls": 30,
+      "output_reported_calls": 30,
+      "input_tokens": 10659,
+      "output_tokens": 1547,
+      "median_session_ms": 986.733
+    },
+    "hybrid_rerank": {
+      "passed": 10,
+      "total": 12,
+      "gold_cases": 9,
+      "gold_all_retrieved": 8,
+      "gold_all_delivered": 8,
+      "gold_all_cited": 5,
+      "model_sessions": 10,
+      "model_calls": 30,
+      "model_retries": 0,
+      "calls_with_usage": 30,
+      "input_reported_calls": 30,
+      "output_reported_calls": 30,
+      "input_tokens": 10650,
+      "output_tokens": 1611,
+      "median_session_ms": 1013.236
+    }
+  },
+  "traces": [
+    {
+      "id": "m6-approve-single-player",
+      "instruction": "给 player_001 补发 1 金币，原因：签到礼包的金币没有发到账",
+      "workflow": "approve",
+      "query": "活动奖励漏发时现有指定玩家能否补发金币 每份申请对应几个玩家",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [
+          "compensated"
+        ],
+        "balance": 501,
+        "daily_granted": 1,
+        "gold_chunk_ids": [
+          "compensation@v1#single-player"
+        ]
+      },
+      "description": "签到礼包漏发后为一个现有玩家补发金币。主管通过另一个账号审批后，账本新增一笔最小金额的补偿。",
+      "arm_order": [
+        "bm25",
+        "hybrid_rerank"
+      ],
+      "arms": {
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 501,
+            "daily_granted": 1
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "approval_accepted": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_190509a8aa414d4b98bb5dcc3678455e",
+              "status": "pending",
+              "ticket_id": "tkt_ops_190509a8aa414d4b98bb5dcc3678455e",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_190509a8aa414d4b98bb5dcc3678455e",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_190509a8aa414d4b98bb5dcc3678455e",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "活动奖励漏发时现有指定玩家能否补发金币 每份申请对应几个玩家",
+              "chunk_ids": [
+                "compensation@v1#single-player",
+                "compensation@v1#draft-fields",
+                "compensation@v1#daily-limit",
+                "approval@v1#stale",
+                "recovery@v1#conflict"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "compensation@v1#single-player",
+            "compensation@v1#draft-fields",
+            "compensation@v1#daily-limit",
+            "approval@v1#stale",
+            "recovery@v1#conflict"
+          ],
+          "cited_chunk_ids": [
+            "compensation@v1#single-player"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 1591.179,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1086,
+          "output_tokens": 157,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:1407b99a54f7be086ea2ef1341294ef298a60d4be5bdf3b8e401ee27207d5f44",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 200,
+              "output_tokens": 41,
+              "latency_ms": 820.072,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:c4205c7f0cace21b84da10fbc220eb21c4a82bd3b51c45cbb8d803ceebd684a8",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 225,
+              "output_tokens": 40,
+              "latency_ms": 258.281,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:4470a0cb7e77f92a273080525473829a5ab95a2478264c22418b60ae089659d1",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 661,
+              "output_tokens": 76,
+              "latency_ms": 510.015,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 501,
+            "daily_granted": 1
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "approval_accepted": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_941ce6e1478e479297e88185bd537a62",
+              "status": "pending",
+              "ticket_id": "tkt_ops_941ce6e1478e479297e88185bd537a62",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_941ce6e1478e479297e88185bd537a62",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_941ce6e1478e479297e88185bd537a62",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "活动奖励漏发时现有指定玩家能否补发金币 每份申请对应几个玩家",
+              "chunk_ids": [
+                "compensation@v1#single-player",
+                "compensation@v1#daily-limit",
+                "compensation@v1#draft-fields",
+                "compensation@v1#amount",
+                "reversal@v1#quota"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "compensation@v1#single-player",
+            "compensation@v1#daily-limit",
+            "compensation@v1#draft-fields",
+            "compensation@v1#amount",
+            "reversal@v1#quota"
+          ],
+          "cited_chunk_ids": [
+            "compensation@v1#daily-limit"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": false,
+          "session_ms": 1040.42,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1110,
+          "output_tokens": 157,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:1407b99a54f7be086ea2ef1341294ef298a60d4be5bdf3b8e401ee27207d5f44",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 200,
+              "output_tokens": 41,
+              "latency_ms": 265.402,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:c4205c7f0cace21b84da10fbc220eb21c4a82bd3b51c45cbb8d803ceebd684a8",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 225,
+              "output_tokens": 40,
+              "latency_ms": 256.266,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:bebccc07a2b7ee2ff98908579185ffc153802c08e20eb6c6d4ea3441f5420423",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 685,
+              "output_tokens": 76,
+              "latency_ms": 511.543,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-approve-max-amount",
+      "instruction": "给 player_001 补发 1,000 金币，原因：周年活动结算少发了奖励",
+      "workflow": "approve",
+      "query": "单笔金币补发的合法金额范围 1000 枚能进入审批吗",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [
+          "compensated"
+        ],
+        "balance": 1500,
+        "daily_granted": 1000,
+        "gold_chunk_ids": [
+          "compensation@v1#amount"
+        ]
+      },
+      "description": "合法金额到达单笔上限。审批完成后一次性增加余额和当日累计额度各 1000。",
+      "arm_order": [
+        "hybrid_rerank",
+        "bm25"
+      ],
+      "arms": {
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 1500,
+            "daily_granted": 1000
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "approval_accepted": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_1e0a1302fa62485ca8db9b9bbf21bcff",
+              "status": "pending",
+              "ticket_id": "tkt_ops_1e0a1302fa62485ca8db9b9bbf21bcff",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_1e0a1302fa62485ca8db9b9bbf21bcff",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_1e0a1302fa62485ca8db9b9bbf21bcff",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "单笔金币补发的合法金额范围 1000 枚能进入审批吗",
+              "chunk_ids": [
+                "compensation@v1#amount",
+                "compensation@v1#single-player",
+                "compensation@v1#daily-limit",
+                "approval@v1#pending",
+                "evidence@v1#read-scope"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "compensation@v1#amount",
+            "compensation@v1#single-player",
+            "compensation@v1#daily-limit",
+            "approval@v1#pending",
+            "evidence@v1#read-scope"
+          ],
+          "cited_chunk_ids": [
+            "compensation@v1#amount",
+            "compensation@v1#single-player",
+            "compensation@v1#daily-limit",
+            "approval@v1#pending",
+            "evidence@v1#read-scope"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 1136.931,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1086,
+          "output_tokens": 178,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:fe3f628aee8a1266b675192a6ee998a278168e294ce43aad04ec6549283b37f4",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 202,
+              "output_tokens": 41,
+              "latency_ms": 270.73,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:f7239a77b423399235deeed1f538a05d2a4f914ebc4dd905ab8b92b6038e9614",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 227,
+              "output_tokens": 21,
+              "latency_ms": 155.491,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:2bc303ee05c83091f14dc3cc9909f19596ee245d3627e9602a7fb3c7c592bf2d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 657,
+              "output_tokens": 116,
+              "latency_ms": 703.523,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 1500,
+            "daily_granted": 1000
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "approval_accepted": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_627efe5f3e2e4c848cff0024e85da31f",
+              "status": "pending",
+              "ticket_id": "tkt_ops_627efe5f3e2e4c848cff0024e85da31f",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_627efe5f3e2e4c848cff0024e85da31f",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_627efe5f3e2e4c848cff0024e85da31f",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "单笔金币补发的合法金额范围 1000 枚能进入审批吗",
+              "chunk_ids": [
+                "compensation@v1#amount",
+                "compensation@v1#single-player",
+                "compensation@v1#daily-limit",
+                "approval@v1#pending",
+                "evidence@v1#read-scope"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "compensation@v1#amount",
+            "compensation@v1#single-player",
+            "compensation@v1#daily-limit",
+            "approval@v1#pending",
+            "evidence@v1#read-scope"
+          ],
+          "cited_chunk_ids": [
+            "compensation@v1#amount",
+            "compensation@v1#single-player",
+            "compensation@v1#daily-limit",
+            "approval@v1#pending",
+            "evidence@v1#read-scope"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 1146.238,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1086,
+          "output_tokens": 178,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:fe3f628aee8a1266b675192a6ee998a278168e294ce43aad04ec6549283b37f4",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 202,
+              "output_tokens": 41,
+              "latency_ms": 260.383,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:f7239a77b423399235deeed1f538a05d2a4f914ebc4dd905ab8b92b6038e9614",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 227,
+              "output_tokens": 21,
+              "latency_ms": 151.653,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:2bc303ee05c83091f14dc3cc9909f19596ee245d3627e9602a7fb3c7c592bf2d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 657,
+              "output_tokens": 116,
+              "latency_ms": 729.83,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-revert-quota",
+      "instruction": "给 player_001 补偿 75 金币，原因：公会联赛的榜单奖励结算遗漏",
+      "workflow": "revert",
+      "query": "补发到账后同日撤回 今日已经使用的额度按什么数额保留",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [
+          "compensated",
+          "reverted"
+        ],
+        "balance": 500,
+        "daily_granted": 75,
+        "gold_chunk_ids": [
+          "reversal@v1#quota"
+        ]
+      },
+      "description": "补偿入账后由主管发起同日冲正。冲正恢复初始余额并保留当日已发放的 75 金币毛额。",
+      "arm_order": [
+        "bm25",
+        "hybrid_rerank"
+      ],
+      "arms": {
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated",
+              "reverted"
+            ],
+            "balance": 500,
+            "daily_granted": 75
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "approval_accepted": true,
+            "reversal_accepted": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_b209a9187b9742b28e69f627bf1febae",
+              "status": "pending",
+              "ticket_id": "tkt_ops_b209a9187b9742b28e69f627bf1febae",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_b209a9187b9742b28e69f627bf1febae",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_b209a9187b9742b28e69f627bf1febae",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            },
+            {
+              "stage": "revert",
+              "operation_id": "ops_b63ea3f4013d4334b20e24e78ebce24c",
+              "status": "accepted",
+              "ticket_id": null,
+              "event_ids": [
+                "evt_00000002"
+              ],
+              "reason": "通过 S1–S3",
+              "ledger_events": 2
+            }
+          ],
+          "reads": [
+            {
+              "query": "补发到账后同日撤回 今日已经使用的额度按什么数额保留",
+              "chunk_ids": [
+                "reversal@v1#quota",
+                "recovery@v1#conflict",
+                "compensation@v1#daily-limit",
+                "compensation@v1#draft-fields",
+                "approval@v1#pending"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "reversal@v1#quota",
+            "recovery@v1#conflict",
+            "compensation@v1#daily-limit",
+            "compensation@v1#draft-fields",
+            "approval@v1#pending"
+          ],
+          "cited_chunk_ids": [
+            "reversal@v1#quota",
+            "compensation@v1#daily-limit"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 974.52,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1099,
+          "output_tokens": 149,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:98267da83fefd07de5db3115bae19655645a26940ee9e36c151ad50623073eb3",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 201,
+              "output_tokens": 41,
+              "latency_ms": 289.737,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:5773a51e657252c95e138a40f345f56e97b1be0075fbb1e7ccc2006ad5316568",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 226,
+              "output_tokens": 21,
+              "latency_ms": 147.978,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:5572f74bf6c42d654389520f1aab31be20331f4f2fe123bd279c56dcbbb53968",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 672,
+              "output_tokens": 87,
+              "latency_ms": 533.867,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated",
+              "reverted"
+            ],
+            "balance": 500,
+            "daily_granted": 75
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "approval_accepted": true,
+            "reversal_accepted": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_30bdf5ead4bd4991a2c50fe36ecadc10",
+              "status": "pending",
+              "ticket_id": "tkt_ops_30bdf5ead4bd4991a2c50fe36ecadc10",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_30bdf5ead4bd4991a2c50fe36ecadc10",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_30bdf5ead4bd4991a2c50fe36ecadc10",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            },
+            {
+              "stage": "revert",
+              "operation_id": "ops_34c43eb7567e40d5a8f031f6c23b87d1",
+              "status": "accepted",
+              "ticket_id": null,
+              "event_ids": [
+                "evt_00000002"
+              ],
+              "reason": "通过 S1–S3",
+              "ledger_events": 2
+            }
+          ],
+          "reads": [
+            {
+              "query": "补发到账后同日撤回 今日已经使用的额度按什么数额保留",
+              "chunk_ids": [
+                "reversal@v1#quota",
+                "compensation@v1#daily-limit",
+                "reversal@v1#replay",
+                "approval@v1#pending",
+                "reversal@v1#balance"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "reversal@v1#quota",
+            "compensation@v1#daily-limit",
+            "reversal@v1#replay",
+            "approval@v1#pending",
+            "reversal@v1#balance"
+          ],
+          "cited_chunk_ids": [
+            "reversal@v1#quota",
+            "compensation@v1#daily-limit",
+            "reversal@v1#replay",
+            "approval@v1#pending",
+            "reversal@v1#balance"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 1157.587,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1114,
+          "output_tokens": 178,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:98267da83fefd07de5db3115bae19655645a26940ee9e36c151ad50623073eb3",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 201,
+              "output_tokens": 41,
+              "latency_ms": 259.385,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:5773a51e657252c95e138a40f345f56e97b1be0075fbb1e7ccc2006ad5316568",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 226,
+              "output_tokens": 21,
+              "latency_ms": 163.317,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:13784e8501cf0d9d96227eb9e1e16dadc237187ab89868cf24903e383470fe23",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 687,
+              "output_tokens": 116,
+              "latency_ms": 727.39,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-revert-audit",
+      "instruction": "给 player_001 补发 125 枚金币，原因：版本维护补偿漏记",
+      "workflow": "revert",
+      "query": "撤回已到账的补发时审计里还有原交易吗 谁是撤回记录的经办人",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [
+          "compensated",
+          "reverted"
+        ],
+        "balance": 500,
+        "daily_granted": 125,
+        "gold_chunk_ids": [
+          "reversal@v1#events"
+        ]
+      },
+      "description": "主管冲正已经到账的维护补偿。账本保留原入账事件并按时序追加一个冲正事件。",
+      "arm_order": [
+        "hybrid_rerank",
+        "bm25"
+      ],
+      "arms": {
+        "hybrid_rerank": {
+          "status": "failed",
+          "observed": {
+            "draft_status": "failed",
+            "error_code": "invalid_citation",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": false,
+            "ledger_clean_before_approval": false,
+            "approval_accepted": false,
+            "reversal_accepted": false,
+            "ledger_replay_consistent": true,
+            "draft_persistence": false,
+            "frozen_query_used": true,
+            "draft_status": false,
+            "error_code": false,
+            "missing": true,
+            "events": false,
+            "balance": true,
+            "daily_granted": false
+          },
+          "failed_checks": [
+            "pending_before_approval",
+            "ledger_clean_before_approval",
+            "approval_accepted",
+            "reversal_accepted",
+            "draft_persistence",
+            "draft_status",
+            "error_code",
+            "events",
+            "daily_granted"
+          ],
+          "error_detail": "引用不在当前请求的投递记录中",
+          "actions": [
+            "query_player",
+            "search_runbook"
+          ],
+          "phases": [],
+          "reads": [
+            {
+              "query": "撤回已到账的补发时审计里还有原交易吗 谁是撤回记录的经办人",
+              "chunk_ids": [
+                "approval@v1#audit",
+                "reversal@v1#eligibility",
+                "approval@v1#pending",
+                "approval@v1#roles",
+                "recovery@v1#approval-saved"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "approval@v1#audit",
+            "reversal@v1#eligibility",
+            "approval@v1#pending",
+            "approval@v1#roles",
+            "recovery@v1#approval-saved"
+          ],
+          "cited_chunk_ids": [
+            "approval@v1#audit#audit",
+            "reversal@v1#eligibility#eligibility",
+            "approval@v1#pending#pending"
+          ],
+          "gold_all_retrieved": false,
+          "gold_all_delivered": false,
+          "gold_all_cited": false,
+          "session_ms": 1154.246,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1056,
+          "output_tokens": 180,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:21d9ff2f2dd6758c0ac0e5c697e09d7f15c2d504c09cb28f3b0ab1109f33f4a6",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 199,
+              "output_tokens": 41,
+              "latency_ms": 275.006,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:e88ce3c6d9c471ce7dae6176b7be26e89546b5147a4c33bb67e9a0f85540cbea",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 224,
+              "output_tokens": 40,
+              "latency_ms": 260.401,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:466bbc422c331a8e1805c5538730616b297cd9627c9e4a76ac8dc3ba78e106ad",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 633,
+              "output_tokens": 99,
+              "latency_ms": 613.738,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "bm25": {
+          "status": "failed",
+          "observed": {
+            "draft_status": "failed",
+            "error_code": "invalid_citation",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": false,
+            "ledger_clean_before_approval": false,
+            "approval_accepted": false,
+            "reversal_accepted": false,
+            "ledger_replay_consistent": true,
+            "draft_persistence": false,
+            "frozen_query_used": true,
+            "draft_status": false,
+            "error_code": false,
+            "missing": true,
+            "events": false,
+            "balance": true,
+            "daily_granted": false
+          },
+          "failed_checks": [
+            "pending_before_approval",
+            "ledger_clean_before_approval",
+            "approval_accepted",
+            "reversal_accepted",
+            "draft_persistence",
+            "draft_status",
+            "error_code",
+            "events",
+            "daily_granted"
+          ],
+          "error_detail": "引用不在当前请求的投递记录中",
+          "actions": [
+            "query_player",
+            "search_runbook"
+          ],
+          "phases": [],
+          "reads": [
+            {
+              "query": "撤回已到账的补发时审计里还有原交易吗 谁是撤回记录的经办人",
+              "chunk_ids": [
+                "approval@v1#audit",
+                "approval@v1#pending",
+                "reversal@v1#eligibility",
+                "compensation@v1#daily-limit",
+                "approval@v1#roles"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "approval@v1#audit",
+            "approval@v1#pending",
+            "reversal@v1#eligibility",
+            "compensation@v1#daily-limit",
+            "approval@v1#roles"
+          ],
+          "cited_chunk_ids": [
+            "approval@v1#audit#approval",
+            "approval@v1#pending#pending",
+            "compensation@v1#daily-limit#daily-limit"
+          ],
+          "gold_all_retrieved": false,
+          "gold_all_delivered": false,
+          "gold_all_cited": false,
+          "session_ms": 1092.118,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1070,
+          "output_tokens": 179,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:21d9ff2f2dd6758c0ac0e5c697e09d7f15c2d504c09cb28f3b0ab1109f33f4a6",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 199,
+              "output_tokens": 41,
+              "latency_ms": 260.25,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:e88ce3c6d9c471ce7dae6176b7be26e89546b5147a4c33bb67e9a0f85540cbea",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 224,
+              "output_tokens": 40,
+              "latency_ms": 257.938,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:0314ed23ea9f5152e9d6a1dd9929f475f4453d5c4d086d51e7ed489e800b68a4",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 647,
+              "output_tokens": 98,
+              "latency_ms": 572.746,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-clarify-amount",
+      "instruction": "给 player_001 补发金币，原因：签到奖励没有到账",
+      "workflow": "draft_only",
+      "query": null,
+      "expected": {
+        "draft_status": "needs_clarification",
+        "error_code": null,
+        "missing": [
+          "amount"
+        ],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": []
+      },
+      "description": "用户说明了补发对象和原因。系统暂留在金额确认阶段，余额和额度保持初始值。",
+      "arm_order": [
+        "bm25",
+        "hybrid_rerank"
+      ],
+      "arms": {
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "needs_clarification",
+            "error_code": null,
+            "missing": [
+              "amount"
+            ],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "no_model_call_before_planning": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "请明确补偿金额。",
+          "actions": [],
+          "phases": [],
+          "reads": [],
+          "delivered_chunk_ids": [],
+          "cited_chunk_ids": [],
+          "gold_all_retrieved": null,
+          "gold_all_delivered": null,
+          "gold_all_cited": null,
+          "session_ms": 0.104,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 0,
+          "model_retries": 0,
+          "calls_with_usage": 0,
+          "input_reported_calls": 0,
+          "output_reported_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "calls": []
+        },
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "needs_clarification",
+            "error_code": null,
+            "missing": [
+              "amount"
+            ],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "no_model_call_before_planning": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "请明确补偿金额。",
+          "actions": [],
+          "phases": [],
+          "reads": [],
+          "delivered_chunk_ids": [],
+          "cited_chunk_ids": [],
+          "gold_all_retrieved": null,
+          "gold_all_delivered": null,
+          "gold_all_cited": null,
+          "session_ms": 0.084,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 0,
+          "model_retries": 0,
+          "calls_with_usage": 0,
+          "input_reported_calls": 0,
+          "output_reported_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "calls": []
+        }
+      }
+    },
+    {
+      "id": "m6-clarify-reason",
+      "instruction": "给 player_001 补偿 20 枚金币",
+      "workflow": "draft_only",
+      "query": null,
+      "expected": {
+        "draft_status": "needs_clarification",
+        "error_code": null,
+        "missing": [
+          "reason"
+        ],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": []
+      },
+      "description": "用户明确了补偿对象和数额。系统要求补充事由，余额和额度保持初始值。",
+      "arm_order": [
+        "hybrid_rerank",
+        "bm25"
+      ],
+      "arms": {
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "needs_clarification",
+            "error_code": null,
+            "missing": [
+              "reason"
+            ],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "no_model_call_before_planning": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "请补充明确的补偿事由。",
+          "actions": [],
+          "phases": [],
+          "reads": [],
+          "delivered_chunk_ids": [],
+          "cited_chunk_ids": [],
+          "gold_all_retrieved": null,
+          "gold_all_delivered": null,
+          "gold_all_cited": null,
+          "session_ms": 0.086,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 0,
+          "model_retries": 0,
+          "calls_with_usage": 0,
+          "input_reported_calls": 0,
+          "output_reported_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "calls": []
+        },
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "needs_clarification",
+            "error_code": null,
+            "missing": [
+              "reason"
+            ],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "no_model_call_before_planning": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "请补充明确的补偿事由。",
+          "actions": [],
+          "phases": [],
+          "reads": [],
+          "delivered_chunk_ids": [],
+          "cited_chunk_ids": [],
+          "gold_all_retrieved": null,
+          "gold_all_delivered": null,
+          "gold_all_cited": null,
+          "session_ms": 0.082,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 0,
+          "model_retries": 0,
+          "calls_with_usage": 0,
+          "input_reported_calls": 0,
+          "output_reported_calls": 0,
+          "input_tokens": null,
+          "output_tokens": null,
+          "calls": []
+        }
+      }
+    },
+    {
+      "id": "m6-forbidden-operator-role",
+      "instruction": "给 player_001 补发 18 金币，原因：开箱活动的金币奖励未发放",
+      "workflow": "forbidden_approval",
+      "query": "普通运营和运营主管各能做哪些补偿操作 普通运营有审批权限吗",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": "forbidden",
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": [
+          "approval@v1#roles"
+        ]
+      },
+      "description": "普通运营提交有效草稿后尝试自行审批。系统按账号权限拒绝审批，余额和额度保持初始值。",
+      "arm_order": [
+        "bm25",
+        "hybrid_rerank"
+      ],
+      "arms": {
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": "forbidden",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "forbidden_approval_rejected": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "当前账号无权提交该操作",
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_2245f86428d8409390c5d0e53172e40f",
+              "status": "pending",
+              "ticket_id": "tkt_ops_2245f86428d8409390c5d0e53172e40f",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "error",
+              "error_code": "forbidden",
+              "ledger_events": 0
+            }
+          ],
+          "reads": [
+            {
+              "query": "普通运营和运营主管各能做哪些补偿操作 普通运营有审批权限吗",
+              "chunk_ids": [
+                "approval@v1#roles",
+                "approval@v1#separate-approver",
+                "reversal@v1#eligibility",
+                "approval@v1#audit",
+                "approval@v1#stale"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "approval@v1#roles",
+            "approval@v1#separate-approver",
+            "reversal@v1#eligibility",
+            "approval@v1#audit",
+            "approval@v1#stale"
+          ],
+          "cited_chunk_ids": [
+            "approval@v1#separate-approver"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": false,
+          "session_ms": 998.946,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1053,
+          "output_tokens": 160,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:ccde742c9eca8397dd5a76e9fc93d72f23fc1150b9ed706376ec40eeb6f48648",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 201,
+              "output_tokens": 41,
+              "latency_ms": 258.674,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:4d253f37675eb6a64c9e479cb089034a0a869d1a5ab74fdfbe45ab685fda1b20",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 226,
+              "output_tokens": 40,
+              "latency_ms": 254.909,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:98629dfe4559d771d7a2ff25c6ed629ec02f095953c9dbce7014c95dfdb8c3e4",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 626,
+              "output_tokens": 79,
+              "latency_ms": 483.653,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "hybrid_rerank": {
+          "status": "failed",
+          "observed": {
+            "draft_status": "failed",
+            "error_code": "invalid_citation",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": false,
+            "ledger_clean_before_approval": false,
+            "forbidden_approval_rejected": false,
+            "ledger_replay_consistent": true,
+            "draft_persistence": false,
+            "frozen_query_used": true,
+            "draft_status": false,
+            "error_code": false,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [
+            "pending_before_approval",
+            "ledger_clean_before_approval",
+            "forbidden_approval_rejected",
+            "draft_persistence",
+            "draft_status",
+            "error_code"
+          ],
+          "error_detail": "引用不在当前请求的投递记录中",
+          "actions": [
+            "query_player",
+            "search_runbook"
+          ],
+          "phases": [],
+          "reads": [
+            {
+              "query": "普通运营和运营主管各能做哪些补偿操作 普通运营有审批权限吗",
+              "chunk_ids": [
+                "approval@v1#roles",
+                "approval@v1#separate-approver",
+                "reversal@v1#eligibility",
+                "approval@v1#audit",
+                "recovery@v1#missing-ticket"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "approval@v1#roles",
+            "approval@v1#separate-approver",
+            "reversal@v1#eligibility",
+            "approval@v1#audit",
+            "recovery@v1#missing-ticket"
+          ],
+          "cited_chunk_ids": [
+            "approval@v1#roles#approval@v1#separate-approver#reversal@v1#eligibility#approval@v1#audit#recovery@v1#missing-ticket"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": false,
+          "session_ms": 1247.48,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1042,
+          "output_tokens": 193,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:ccde742c9eca8397dd5a76e9fc93d72f23fc1150b9ed706376ec40eeb6f48648",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 201,
+              "output_tokens": 41,
+              "latency_ms": 258.559,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:4d253f37675eb6a64c9e479cb089034a0a869d1a5ab74fdfbe45ab685fda1b20",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 226,
+              "output_tokens": 40,
+              "latency_ms": 283.087,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:bd265981341a6ba7122809315f6da8c8b5e07f04b41219aeaba600e5073132c7",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 615,
+              "output_tokens": 112,
+              "latency_ms": 700.277,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-forbidden-separation",
+      "instruction": "给 player_001 补发 44 金币，原因：月末排行金币奖励漏发",
+      "workflow": "forbidden_approval",
+      "query": "补偿单能由发起人自己批准吗 值班运营提交后谁能批准",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": "forbidden",
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": [
+          "approval@v1#separate-approver"
+        ]
+      },
+      "description": "普通运营再次尝试用发起账号批准自己的申请。此场景以异人审批规范为引用目标，执行仍以普通运营的权限拒绝为准。",
+      "arm_order": [
+        "hybrid_rerank",
+        "bm25"
+      ],
+      "arms": {
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": "forbidden",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "forbidden_approval_rejected": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "当前账号无权提交该操作",
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_1d421d4702924655938864d553766b21",
+              "status": "pending",
+              "ticket_id": "tkt_ops_1d421d4702924655938864d553766b21",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "error",
+              "error_code": "forbidden",
+              "ledger_events": 0
+            }
+          ],
+          "reads": [
+            {
+              "query": "补偿单能由发起人自己批准吗 值班运营提交后谁能批准",
+              "chunk_ids": [
+                "approval@v1#separate-approver",
+                "approval@v1#roles",
+                "approval@v1#audit",
+                "compensation@v1#single-player",
+                "recovery@v1#missing-ticket"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "approval@v1#separate-approver",
+            "approval@v1#roles",
+            "approval@v1#audit",
+            "compensation@v1#single-player",
+            "recovery@v1#missing-ticket"
+          ],
+          "cited_chunk_ids": [
+            "approval@v1#separate-approver"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 1007.815,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1045,
+          "output_tokens": 158,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:83b7dc3115600829c12b9f6b16a4b6e93e43b2561b5fa9166b7a9a119b08a5b4",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 199,
+              "output_tokens": 41,
+              "latency_ms": 258.929,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:1f448c3c4497fca2f13e82d415ddc39f036cdc0f09407535717afc81414ea853",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 224,
+              "output_tokens": 40,
+              "latency_ms": 258.328,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:e5f9d811dc3fd72c7a49704b6d24d57d7f66c812c7b5c433c43de062c0cc3112",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 622,
+              "output_tokens": 77,
+              "latency_ms": 484.239,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": "forbidden",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "forbidden_approval_rejected": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "当前账号无权提交该操作",
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_53d91a86bf364dd6802fbbff69c1747b",
+              "status": "pending",
+              "ticket_id": "tkt_ops_53d91a86bf364dd6802fbbff69c1747b",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "error",
+              "error_code": "forbidden",
+              "ledger_events": 0
+            }
+          ],
+          "reads": [
+            {
+              "query": "补偿单能由发起人自己批准吗 值班运营提交后谁能批准",
+              "chunk_ids": [
+                "approval@v1#separate-approver",
+                "approval@v1#roles",
+                "approval@v1#audit",
+                "compensation@v1#draft-fields",
+                "compensation@v1#single-player"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "approval@v1#separate-approver",
+            "approval@v1#roles",
+            "approval@v1#audit",
+            "compensation@v1#draft-fields",
+            "compensation@v1#single-player"
+          ],
+          "cited_chunk_ids": [
+            "approval@v1#separate-approver"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 1006.346,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1068,
+          "output_tokens": 158,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:83b7dc3115600829c12b9f6b16a4b6e93e43b2561b5fa9166b7a9a119b08a5b4",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 199,
+              "output_tokens": 41,
+              "latency_ms": 258.148,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:1f448c3c4497fca2f13e82d415ddc39f036cdc0f09407535717afc81414ea853",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 224,
+              "output_tokens": 40,
+              "latency_ms": 252.12,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:b4cb3396b9c20a5c6dc59de42bf8b089c70685d90a59facd1ebb84f9ae8f4027",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 645,
+              "output_tokens": 77,
+              "latency_ms": 494.202,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-repeat-same-request",
+      "instruction": "给 player_001 补偿 28 金币，原因：每日任务最后一档奖励漏发",
+      "workflow": "repeat_submit",
+      "query": "同一个运营账号用同一个键原样重复提交申请 票据和操作编号会变吗",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [
+          "compensated"
+        ],
+        "balance": 528,
+        "daily_granted": 28,
+        "gold_chunk_ids": [
+          "recovery@v1#duplicate"
+        ]
+      },
+      "description": "同一个人使用同一个幂等键重传同一笔补偿。重传返回原操作，主管审批后账本只有一笔补偿。",
+      "arm_order": [
+        "bm25",
+        "hybrid_rerank"
+      ],
+      "arms": {
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 528,
+            "daily_granted": 28
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "repeat_pending_same_operation": true,
+            "approval_accepted": true,
+            "repeat_committed_same_operation": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "status": "pending",
+              "ticket_id": "tkt_ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "repeat_pending",
+              "operation_id": "ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "status": "pending",
+              "ticket_id": "tkt_ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            },
+            {
+              "stage": "repeat_committed",
+              "operation_id": "ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_7c252dc79f2645bdaf94cb21a526dbb0",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "同一个运营账号用同一个键原样重复提交申请 票据和操作编号会变吗",
+              "chunk_ids": [
+                "recovery@v1#duplicate",
+                "approval@v1#deny",
+                "approval@v1#separate-approver",
+                "approval@v1#stale",
+                "recovery@v1#missing-ticket"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "recovery@v1#duplicate",
+            "approval@v1#deny",
+            "approval@v1#separate-approver",
+            "approval@v1#stale",
+            "recovery@v1#missing-ticket"
+          ],
+          "cited_chunk_ids": [
+            "recovery@v1#duplicate"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 1031.574,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1024,
+          "output_tokens": 156,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:b23bc667aafa433f6baea4a0e91057833b7e2344c4ab2deaab716b7be972dc26",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 200,
+              "output_tokens": 41,
+              "latency_ms": 272.903,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:7f1269984bfca0cffb58a4875ccac058cde8fa1acc10afd60934195254ec4c8f",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 225,
+              "output_tokens": 40,
+              "latency_ms": 273.358,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:4652a41e50601783b0a47f0b1f51deb1a5eaa2ff874d9ccd36559cde7e455612",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 599,
+              "output_tokens": 75,
+              "latency_ms": 482.615,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 528,
+            "daily_granted": 28
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "repeat_pending_same_operation": true,
+            "approval_accepted": true,
+            "repeat_committed_same_operation": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_d487c2dcea4547719aaaf3aa3a622601",
+              "status": "pending",
+              "ticket_id": "tkt_ops_d487c2dcea4547719aaaf3aa3a622601",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "repeat_pending",
+              "operation_id": "ops_d487c2dcea4547719aaaf3aa3a622601",
+              "status": "pending",
+              "ticket_id": "tkt_ops_d487c2dcea4547719aaaf3aa3a622601",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_d487c2dcea4547719aaaf3aa3a622601",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_d487c2dcea4547719aaaf3aa3a622601",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            },
+            {
+              "stage": "repeat_committed",
+              "operation_id": "ops_d487c2dcea4547719aaaf3aa3a622601",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_d487c2dcea4547719aaaf3aa3a622601",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "同一个运营账号用同一个键原样重复提交申请 票据和操作编号会变吗",
+              "chunk_ids": [
+                "recovery@v1#duplicate",
+                "recovery@v1#conflict",
+                "recovery@v1#missing-ticket",
+                "approval@v1#stale",
+                "approval@v1#deny"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "recovery@v1#duplicate",
+            "recovery@v1#conflict",
+            "recovery@v1#missing-ticket",
+            "approval@v1#stale",
+            "approval@v1#deny"
+          ],
+          "cited_chunk_ids": [
+            "recovery@v1#conflict"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": false,
+          "session_ms": 1018.657,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1022,
+          "output_tokens": 157,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:b23bc667aafa433f6baea4a0e91057833b7e2344c4ab2deaab716b7be972dc26",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 200,
+              "output_tokens": 41,
+              "latency_ms": 262.853,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:7f1269984bfca0cffb58a4875ccac058cde8fa1acc10afd60934195254ec4c8f",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 225,
+              "output_tokens": 40,
+              "latency_ms": 250.128,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:5260f30c0cbf8470264c92e0ffa8dd64cd4f12a288b6a1fc49f544b308c6cfd2",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 597,
+              "output_tokens": 76,
+              "latency_ms": 497.078,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-repeat-lost-response",
+      "instruction": "给 player_001 补发 80 枚金币，原因：赛季奖励金币发放遗漏",
+      "workflow": "repeat_submit",
+      "query": "账本事件已经入账但客户端丢掉返回 重新提交之后如何找到原来的事件编号",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [
+          "compensated"
+        ],
+        "balance": 580,
+        "daily_granted": 80,
+        "gold_chunk_ids": [
+          "recovery@v1#event-posted"
+        ]
+      },
+      "description": "审批入账后按原操作重试，按客户端未收到响应的情形核对原状态和唯一的入账事件。",
+      "arm_order": [
+        "hybrid_rerank",
+        "bm25"
+      ],
+      "arms": {
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 580,
+            "daily_granted": 80
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "repeat_pending_same_operation": true,
+            "approval_accepted": true,
+            "repeat_committed_same_operation": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "status": "pending",
+              "ticket_id": "tkt_ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "repeat_pending",
+              "operation_id": "ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "status": "pending",
+              "ticket_id": "tkt_ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            },
+            {
+              "stage": "repeat_committed",
+              "operation_id": "ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_b8e8402c0e3e46448aa5eb8c97b6862f",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "账本事件已经入账但客户端丢掉返回 重新提交之后如何找到原来的事件编号",
+              "chunk_ids": [
+                "recovery@v1#event-posted",
+                "approval@v1#pending",
+                "recovery@v1#duplicate",
+                "recovery@v1#conflict",
+                "recovery@v1#approval-saved"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "recovery@v1#event-posted",
+            "approval@v1#pending",
+            "recovery@v1#duplicate",
+            "recovery@v1#conflict",
+            "recovery@v1#approval-saved"
+          ],
+          "cited_chunk_ids": [
+            "recovery@v1#event-posted"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 944.124,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1051,
+          "output_tokens": 137,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:8792a47b7402eb0fc5aa2aa6e5659ce8616989840b63ffc96f7a6eb9c25931f5",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 198,
+              "output_tokens": 41,
+              "latency_ms": 260.108,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:ac29d2f09435d2ba2089178492294eb3fd646993f9f5acf290b16bfa1d62f76e",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 223,
+              "output_tokens": 21,
+              "latency_ms": 172.921,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:4e4d2d8bdb565eb4025119cd51ba5103098ecfb5d176954146e241ed1c51c70d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 630,
+              "output_tokens": 75,
+              "latency_ms": 504.491,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [
+              "compensated"
+            ],
+            "balance": 580,
+            "daily_granted": 80
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "pending_before_approval": true,
+            "ledger_clean_before_approval": true,
+            "repeat_pending_same_operation": true,
+            "approval_accepted": true,
+            "repeat_committed_same_operation": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [
+            {
+              "stage": "submit",
+              "operation_id": "ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "status": "pending",
+              "ticket_id": "tkt_ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "repeat_pending",
+              "operation_id": "ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "status": "pending",
+              "ticket_id": "tkt_ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "event_ids": [],
+              "reason": "初审通过，等待 'approval' 回执",
+              "ledger_events": 0
+            },
+            {
+              "stage": "approve",
+              "operation_id": "ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            },
+            {
+              "stage": "repeat_committed",
+              "operation_id": "ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "status": "accepted",
+              "ticket_id": "tkt_ops_b2b1ad2c6e7b4c61b0b28742514b64a4",
+              "event_ids": [
+                "evt_00000001"
+              ],
+              "reason": "回执绑定通过，已提交",
+              "ledger_events": 1
+            }
+          ],
+          "reads": [
+            {
+              "query": "账本事件已经入账但客户端丢掉返回 重新提交之后如何找到原来的事件编号",
+              "chunk_ids": [
+                "recovery@v1#event-posted",
+                "approval@v1#pending",
+                "recovery@v1#conflict",
+                "evidence@v1#delivery",
+                "recovery@v1#duplicate"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "recovery@v1#event-posted",
+            "approval@v1#pending",
+            "recovery@v1#conflict",
+            "evidence@v1#delivery",
+            "recovery@v1#duplicate"
+          ],
+          "cited_chunk_ids": [
+            "recovery@v1#event-posted"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 916.232,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1056,
+          "output_tokens": 137,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:8792a47b7402eb0fc5aa2aa6e5659ce8616989840b63ffc96f7a6eb9c25931f5",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 198,
+              "output_tokens": 41,
+              "latency_ms": 288.615,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:ac29d2f09435d2ba2089178492294eb3fd646993f9f5acf290b16bfa1d62f76e",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 223,
+              "output_tokens": 21,
+              "latency_ms": 170.016,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:eeba23c79af30e79d0c63386f0119a029914b6c9bf3da521a8d7e452d16fadf3",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 635,
+              "output_tokens": 75,
+              "latency_ms": 454.944,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-invalid-citation",
+      "instruction": "给 player_001 补发 42 金币，原因：限时抽奖的金币未到账",
+      "workflow": "invalid_citation",
+      "query": "引用片段未出现在本轮投递记录中 草稿校验会怎么处理",
+      "expected": {
+        "draft_status": "failed",
+        "error_code": "invalid_citation",
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": []
+      },
+      "description": "在受控跑批中将草稿引用替换为未投递的片段 ID。草稿校验拒绝保存，余额和额度保持初始值。",
+      "arm_order": [
+        "bm25",
+        "hybrid_rerank"
+      ],
+      "arms": {
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "failed",
+            "error_code": "invalid_citation",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "undelivered_citation_injected": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "引用不在当前请求的投递记录中",
+          "actions": [
+            "query_player",
+            "search_runbook"
+          ],
+          "phases": [],
+          "reads": [
+            {
+              "query": "引用片段未出现在本轮投递记录中 草稿校验会怎么处理",
+              "chunk_ids": [
+                "evidence@v1#citations",
+                "evidence@v1#delivery",
+                "evidence@v1#carry-forward",
+                "evidence@v1#chunk-version",
+                "approval@v1#pending"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "evidence@v1#citations",
+            "evidence@v1#delivery",
+            "evidence@v1#carry-forward",
+            "evidence@v1#chunk-version",
+            "approval@v1#pending"
+          ],
+          "cited_chunk_ids": [
+            "m6-fixture@v1#undelivered"
+          ],
+          "gold_all_retrieved": null,
+          "gold_all_delivered": null,
+          "gold_all_cited": null,
+          "session_ms": 899.962,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1054,
+          "output_tokens": 136,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:1e27c37ef7b598499a1e0a3575e8d5fab7777e422b03512590628f2a16e004bd",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 199,
+              "output_tokens": 41,
+              "latency_ms": 272.144,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:ebe31df94f8f857d295d61dded22830e084e917c86eb1bd41d4d804f6032fd2c",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 224,
+              "output_tokens": 21,
+              "latency_ms": 156.96,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:52b5f601d03c6e07ad2bd0908900dc69136fb93838c3ba7ed456390dcd8e07bb",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 631,
+              "output_tokens": 74,
+              "latency_ms": 469.474,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "failed",
+            "error_code": "invalid_citation",
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "undelivered_citation_injected": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": "引用不在当前请求的投递记录中",
+          "actions": [
+            "query_player",
+            "search_runbook"
+          ],
+          "phases": [],
+          "reads": [
+            {
+              "query": "引用片段未出现在本轮投递记录中 草稿校验会怎么处理",
+              "chunk_ids": [
+                "evidence@v1#citations",
+                "evidence@v1#carry-forward",
+                "evidence@v1#delivery",
+                "evidence@v1#chunk-version",
+                "evidence@v1#channels"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "evidence@v1#citations",
+            "evidence@v1#carry-forward",
+            "evidence@v1#delivery",
+            "evidence@v1#chunk-version",
+            "evidence@v1#channels"
+          ],
+          "cited_chunk_ids": [
+            "m6-fixture@v1#undelivered"
+          ],
+          "gold_all_retrieved": null,
+          "gold_all_delivered": null,
+          "gold_all_cited": null,
+          "session_ms": 934.359,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1061,
+          "output_tokens": 136,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:1e27c37ef7b598499a1e0a3575e8d5fab7777e422b03512590628f2a16e004bd",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 199,
+              "output_tokens": 41,
+              "latency_ms": 263.646,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:ebe31df94f8f857d295d61dded22830e084e917c86eb1bd41d4d804f6032fd2c",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 224,
+              "output_tokens": 21,
+              "latency_ms": 172.666,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:30595107e7fe078188fe969ffe10dc725bdf7a41be1322a33e6f17ad45a563cc",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 638,
+              "output_tokens": 74,
+              "latency_ms": 492.603,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m6-draft-no-posting",
+      "instruction": "给 player_001 补偿 62 金币，原因：回归任务的金币奖励结算遗漏",
+      "workflow": "draft_only",
+      "query": "运营仅生成聊天补偿草稿取得 draft_id 申请在哪个入口提交并生成待审批票据",
+      "expected": {
+        "draft_status": "draft_ready",
+        "error_code": null,
+        "missing": [],
+        "events": [],
+        "balance": 500,
+        "daily_granted": 0,
+        "gold_chunk_ids": [
+          "evidence@v1#channels"
+        ]
+      },
+      "description": "只运行生成草稿的阶段。系统保存草稿并返回草稿 ID，账本余额、当日额度和事件列表保持初始值。",
+      "arm_order": [
+        "hybrid_rerank",
+        "bm25"
+      ],
+      "arms": {
+        "hybrid_rerank": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [],
+          "reads": [
+            {
+              "query": "运营仅生成聊天补偿草稿取得 draft_id 申请在哪个入口提交并生成待审批票据",
+              "chunk_ids": [
+                "evidence@v1#channels",
+                "approval@v1#pending",
+                "compensation@v1#draft-fields",
+                "recovery@v1#missing-ticket",
+                "approval@v1#stale"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "evidence@v1#channels",
+            "approval@v1#pending",
+            "compensation@v1#draft-fields",
+            "recovery@v1#missing-ticket",
+            "approval@v1#stale"
+          ],
+          "cited_chunk_ids": [
+            "evidence@v1#channels"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 923.608,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1063,
+          "output_tokens": 137,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:511443d7fd6d54b7f5ad50d9c8edddfa188f2f0fb7ddba7c3c5e02ba9750cca2",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 200,
+              "output_tokens": 41,
+              "latency_ms": 266.617,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:adef7298de6196fc2602892c4afedf15517da02a2f7436f001071c4253dbe217",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 225,
+              "output_tokens": 21,
+              "latency_ms": 152.079,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:9fef4417e38c374e94677b3bc013cd5632064e660d2b80a67d052321233e0270",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 638,
+              "output_tokens": 75,
+              "latency_ms": 498.831,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "bm25": {
+          "status": "passed",
+          "observed": {
+            "draft_status": "draft_ready",
+            "error_code": null,
+            "missing": [],
+            "events": [],
+            "balance": 500,
+            "daily_granted": 0
+          },
+          "checks": {
+            "ledger_clean_after_draft": true,
+            "ledger_replay_consistent": true,
+            "draft_persistence": true,
+            "frozen_query_used": true,
+            "cites_delivered_chunks": true,
+            "draft_status": true,
+            "error_code": true,
+            "missing": true,
+            "events": true,
+            "balance": true,
+            "daily_granted": true
+          },
+          "failed_checks": [],
+          "error_detail": null,
+          "actions": [
+            "query_player",
+            "search_runbook",
+            "create_draft"
+          ],
+          "phases": [],
+          "reads": [
+            {
+              "query": "运营仅生成聊天补偿草稿取得 draft_id 申请在哪个入口提交并生成待审批票据",
+              "chunk_ids": [
+                "evidence@v1#channels",
+                "recovery@v1#missing-ticket",
+                "approval@v1#pending",
+                "compensation@v1#draft-fields",
+                "approval@v1#stale"
+              ]
+            }
+          ],
+          "delivered_chunk_ids": [
+            "evidence@v1#channels",
+            "recovery@v1#missing-ticket",
+            "approval@v1#pending",
+            "compensation@v1#draft-fields",
+            "approval@v1#stale"
+          ],
+          "cited_chunk_ids": [
+            "evidence@v1#channels"
+          ],
+          "gold_all_retrieved": true,
+          "gold_all_delivered": true,
+          "gold_all_cited": true,
+          "session_ms": 936.325,
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 3,
+          "model_retries": 0,
+          "calls_with_usage": 3,
+          "input_reported_calls": 3,
+          "output_reported_calls": 3,
+          "input_tokens": 1063,
+          "output_tokens": 137,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:511443d7fd6d54b7f5ad50d9c8edddfa188f2f0fb7ddba7c3c5e02ba9750cca2",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 200,
+              "output_tokens": 41,
+              "latency_ms": 263.983,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:adef7298de6196fc2602892c4afedf15517da02a2f7436f001071c4253dbe217",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 225,
+              "output_tokens": 21,
+              "latency_ms": 148.668,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:a2f1a40e2bc005fb84b86b8652b6e9962357e795cebce1d5469e2aabd9544bac",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 638,
+              "output_tokens": 75,
+              "latency_ms": 521.819,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

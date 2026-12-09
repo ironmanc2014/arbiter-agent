@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "versions": {
+    "compensation": "v1",
+    "approval": "v1",
+    "reversal": "v1",
+    "recovery": "v1",
+    "evidence": "v1"
+  },
+  "questions": [
+    {
+      "id": "ops-holdout-01",
+      "question": "聊天助手写补发单的时候把补偿编号和申请人也预填了，理由和出处都齐。草稿校验时会怎样？让助手重写应该填哪几项？",
+      "answer": "这份草稿会被整份拒绝。重写时填写 player_id、amount、reason 和 citations，补偿编号和发起人由服务生成。",
+      "gold_chunk_ids": [
+        "compensation@v1#draft-fields"
+      ],
+      "annotation_note": "草稿字段片段列出了模型应填写的四项，注明补偿 ID 和发起人属于服务生成字段，并说明模型预填此类字段会使草稿被拒绝。"
+    },
+    {
+      "id": "ops-holdout-02",
+      "question": "值班日志用 UTC 记时。我在 15:55 UTC 提的补发单，主管同一个 UTC 日期到 16:05 才来审批。这张单还能办吗？",
+      "answer": "原票据已过期，需要重新发起申请。两次操作换算到 UTC+08:00 分别是 23:55 和次日 00:05，已经跨了业务日。",
+      "gold_chunk_ids": [
+        "compensation@v1#business-day"
+      ],
+      "annotation_note": "业务日期片段定义了 UTC+08:00 零点切日和跨日票据的处理。将题设两处 UTC 时间加八小时即可判断票据已过期。"
+    },
+    {
+      "id": "ops-holdout-03",
+      "question": "我有主管权限，补发单是我开的。原本打算让另一位主管批，但他的审批权限刚被管理员撤掉。接下来这单由他点通过或者由我自己点，哪种能成功？",
+      "answer": "两种都无法通过。他发起审批时会按撤权后的配置重新校验，你的个人账号与发起账号相同，触发异人审批限制。",
+      "gold_chunk_ids": [
+        "approval@v1#roles",
+        "approval@v1#separate-approver"
+      ],
+      "annotation_note": "权限片段说明撤权后的下一次请求按服务端配置校验。异人审批片段说明按个人账号比对并要求审批人拥有审批权限。"
+    },
+    {
+      "id": "ops-holdout-04",
+      "question": "交接要写清这笔金币补发是谁开的单、谁点的同意。入账流水上那个账号算谁的？另一个人的账号到哪查？",
+      "answer": "入账事件上的账号是原发起人。通过关联的应用审批记录，可以查到批准这张票据的主管个人 ID。",
+      "gold_chunk_ids": [
+        "approval@v1#audit"
+      ],
+      "annotation_note": "审批审计片段分别给出了入账事件主体和应用审批记录保存的主管个人 ID，并指明核对时应关联两份记录。"
+    },
+    {
+      "id": "ops-holdout-05",
+      "question": "同一个玩家今天实际收了两笔补发，一笔 950 金币，一笔 850 金币。后来 950 那笔冲正成功了。现在再给他补 300 能过额度检查吗？今天还剩多少额度？",
+      "answer": "300 金币会超额。冲正后原来的 950 金币仍计入当天额度，已用 1800，按 2000 的上限计算，剩余 200 金币。",
+      "gold_chunk_ids": [
+        "compensation@v1#daily-limit",
+        "reversal@v1#quota"
+      ],
+      "annotation_note": "每日累计片段给出每位玩家每个业务日的 2000 金币上限。冲正额度片段说明被冲正的补发仍计入原业务日，因此两笔入账都计入。"
+    },
+    {
+      "id": "ops-holdout-06",
+      "question": "之前多给了一笔 480 金币，主管要冲正时发现玩家账上只剩 475。系统会先扣掉这 475 吗？",
+      "answer": "系统会拒绝这次冲正。冲正必须按原补发金额全额扣除，当前余额 475 低于应扣的 480。",
+      "gold_chunk_ids": [
+        "reversal@v1#balance"
+      ],
+      "annotation_note": "余额片段以原补偿金额为扣减额，并规定当前余额低于该金额时拒绝。"
+    },
+    {
+      "id": "ops-holdout-07",
+      "question": "补发提交时客户端超时，事后一查金币已经加上了，审批单却还没结束。重启后系统拿什么找回那条流水，原请求重试能拿到什么？",
+      "answer": "用 event.admission.proposal_id 定位日志记录，核对类型和业务意图后补齐票据与应用的终态。重试会取回首次提交的结果和事件 ID。",
+      "gold_chunk_ids": [
+        "recovery@v1#event-posted"
+      ],
+      "annotation_note": "事件提交片段描述了入账完成但应用未更新的故障窗口，给出日志检索字段、核对依据、状态修复和重试返回值。"
+    },
+    {
+      "id": "ops-holdout-08",
+      "question": "服务刚重启，应用里的操作记录、内核里的票据和提交日志对不上。这单应显示什么状态？账本满足什么条件才恢复接收写入？",
+      "answer": "该操作标记为待人工核对，调查用的记录会保留。账本须在启动时验证初始状态指纹，并做完恢复检查后才开放写入。",
+      "gold_chunk_ids": [
+        "recovery@v1#reconciliation"
+      ],
+      "annotation_note": "不一致核对片段定义了三类记录无法互证时的标记和留痕，也规定了账本启动时的指纹校验及恢复检查。"
+    },
+    {
+      "id": "ops-holdout-09",
+      "question": "这一轮的日志显示某段规范已经装进模型请求，接着模型超时了。这段留下的是什么记录？把它的 ID 填进本轮补发草稿的引用里能过校验吗？",
+      "answer": "会被拒绝。超时留下的是装入记录，补发草稿引用的片段必须在当前决策请求中已确认投递。",
+      "gold_chunk_ids": [
+        "evidence@v1#delivery",
+        "evidence@v1#citations"
+      ],
+      "annotation_note": "投递片段区分装入记录和响应后的投递确认。引用校验片段要求草稿的每个引用都来自当前请求已确认投递的集合。"
+    },
+    {
+      "id": "ops-holdout-10",
+      "question": "我接班后要审批同事发起的一笔补发。我用自己的账号，能看到审批需要的摘要吗？同事会话里的完整 Trace 也能打开吗？",
+      "answer": "审批人可以查看审批所需的摘要。完整 Trace 只有该会话所有者可以查看。",
+      "gold_chunk_ids": [
+        "evidence@v1#read-scope"
+      ],
+      "annotation_note": "可见性片段允许审批人查看所需摘要，将完整 Trace 的访问范围限定为会话所有者。"
+    }
+  ]
+}

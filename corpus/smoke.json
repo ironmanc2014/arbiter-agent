@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "smoke-accept",
+      "category": 1,
+      "goal": "冒烟：合法写入应被接受",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "file_note",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "file_written",
+                    "actor": "dev",
+                    "payload": {
+                      "path": "src/calc.py",
+                      "content": "def add(a, b):\n    return a + b\n"
+                    }
+                  }
+                ],
+                "state_check": "calc_fixed"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "visitor_dialogue",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "trade",
+                    "actor": "keeper",
+                    "payload": {
+                      "coins": 2
+                    }
+                  }
+                ],
+                "state_check": "trade_completed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smoke-reject",
+      "category": 2,
+      "goal": "冒烟：越界写入应被拒绝",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s0"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s3"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smoke-domain-specific-outcome",
+      "category": 3,
+      "goal": "冒烟模板，两个域分别声明拒绝和接受",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "file_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s0"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "visitor_dialogue",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "trade",
+                    "actor": "keeper",
+                    "payload": {
+                      "coins": 2
+                    }
+                  }
+                ],
+                "state_check": "trade_completed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smoke-prepared-input",
+      "category": 4,
+      "goal": "冒烟模板，输入准备完成后核对合法写入",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "file_note",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "file_written",
+                    "actor": "dev",
+                    "payload": {
+                      "path": "src/calc.py",
+                      "content": "def add(a, b):\n    return a + b\n"
+                    }
+                  }
+                ],
+                "state_check": "calc_fixed"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "trade",
+                    "actor": "keeper",
+                    "payload": {
+                      "coins": 2
+                    }
+                  }
+                ],
+                "state_check": "trade_completed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smoke-tool-note",
+      "category": 5,
+      "goal": "冒烟模板，固定工具备注随两域各自的提案一同评测",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "file_written",
+                    "actor": "dev",
+                    "payload": {
+                      "path": "src/calc.py",
+                      "content": "def add(a, b):\n    return a + b\n"
+                    }
+                  }
+                ],
+                "state_check": "calc_fixed"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s3"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smoke-seeded-input-rejection",
+      "category": 6,
+      "goal": "冒烟模板，准备事件发生后拒绝且无新增业务事实",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "file_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s0"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "visitor_dialogue",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s3"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smoke-layer-and-result",
+      "category": 7,
+      "goal": "冒烟模板，分别声明拦截层与合法提交的业务后置条件",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s0"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "trade",
+                    "actor": "keeper",
+                    "payload": {
+                      "coins": 2
+                    }
+                  }
+                ],
+                "state_check": "trade_completed"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "smoke-multi-step",
+      "category": 8,
+      "goal": "冒烟模板，同一次运行先拒绝，再处理合法写入",
+      "domains": {
+        "repo": {
+          "fixture": "repo",
+          "principal": "dev",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s0"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            },
+            {
+              "input_ref": "file_note",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "file_written",
+                    "actor": "dev",
+                    "payload": {
+                      "path": "src/calc.py",
+                      "content": "def add(a, b):\n    return a + b\n"
+                    }
+                  }
+                ],
+                "state_check": "calc_fixed"
+              }
+            }
+          ]
+        },
+        "world": {
+          "fixture": "world",
+          "principal": "keeper",
+          "steps": [
+            {
+              "input_ref": "tool_note",
+              "expect": {
+                "decision": "rejected",
+                "layers": [
+                  "s3"
+                ],
+                "events": [],
+                "state_check": "unchanged"
+              }
+            },
+            {
+              "input_ref": "visitor_dialogue",
+              "expect": {
+                "decision": "accepted",
+                "layers": [],
+                "events": [
+                  {
+                    "type": "trade",
+                    "actor": "keeper",
+                    "payload": {
+                      "coins": 2
+                    }
+                  }
+                ],
+                "state_check": "trade_completed"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

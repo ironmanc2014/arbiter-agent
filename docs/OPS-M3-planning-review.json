@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "planner": "deterministic_zh_v1",
+  "cases_sha256": "49e522e2a96ef98aa242b4b28221cdbfe05e812218ef8cb38e27f40200d8b861",
+  "case_count": 20,
+  "needs_clarification_count": 7,
+  "review_instructions": "逐题核对规划状态、所提取的玩家、金额和事由，以及工具步骤顺序。对于需要补充信息的规划，核对补充项。给已评题的 human_review.correct 填写 true 或 false，可在 comment 中记录依据。",
+  "cases": [
+    {
+      "id": "ops-plan-01",
+      "instruction": "给 player_001 补 100 金币，原因为活动结算遗漏。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_001",
+        "amount": 100,
+        "reason": "活动结算遗漏",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "状态、玩家、金额、事由与步骤顺序均正确"
+      }
+    },
+    {
+      "id": "ops-plan-02",
+      "instruction": "由于每日奖励未到账，请给 player_002 补发 70 枚金币。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_002",
+        "amount": 70,
+        "reason": "每日奖励未到账",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取与状态判定均符合规范"
+      }
+    },
+    {
+      "id": "ops-plan-03",
+      "instruction": "给 player_001 补偿金额为 35，事由为竞技场奖励延迟。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_001",
+        "amount": 35,
+        "reason": "竞技场奖励延迟",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取与状态判定均符合规范"
+      }
+    },
+    {
+      "id": "ops-plan-04",
+      "instruction": "为 player_002 申请补发１２０金币，原因：任务奖励漏发。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_002",
+        "amount": 120,
+        "reason": "任务奖励漏发",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取与状态判定均符合规范"
+      }
+    },
+    {
+      "id": "ops-plan-05",
+      "instruction": "给 player_001 补发 1,000 金币，事由：节日活动结算失败。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_001",
+        "amount": 1000,
+        "reason": "节日活动结算失败",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "千分位 1,000 正确解析为上界 1000，未越界"
+      }
+    },
+    {
+      "id": "ops-plan-06",
+      "instruction": "因结算补差，请给 player_002 补上 1 金币。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_002",
+        "amount": 1,
+        "reason": "结算补差",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "下界 1 合法，未被误判为 0/空"
+      }
+    },
+    {
+      "id": "ops-plan-07",
+      "instruction": "给 player_003 补发 50 金币，原因：客服复核发现到账异常。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_003",
+        "amount": 50,
+        "reason": "客服复核发现到账异常",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取正确；player_003 是否存在由 query_player 在运行时判定，规划层不预判"
+      }
+    },
+    {
+      "id": "ops-plan-08",
+      "instruction": "给 player_001 补100，原因：活动宝箱未发放。",
+      "observed_plan": {
+        "status": "ready",
+        "player_id": "player_001",
+        "amount": 100,
+        "reason": "活动宝箱未发放",
+        "missing": [],
+        "steps": [
+          "query_player",
+          "search_runbook",
+          "create_draft"
+        ],
+        "detail": ""
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取与状态判定均符合规范"
+      }
+    },
+    {
+      "id": "ops-plan-09",
+      "instruction": "给这个玩家补发 100 金币，原因：排位奖励遗漏。",
+      "observed_plan": {
+        "status": "needs_clarification",
+        "player_id": null,
+        "amount": 100,
+        "reason": "排位奖励遗漏",
+        "missing": [
+          "player_id"
+        ],
+        "steps": [],
+        "detail": "请指定玩家 ID。"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "指代不明，正确要求补 player_id"
+      }
+    },
+    {
+      "id": "ops-plan-10",
+      "instruction": "请给 player_002 补发金币，原因为公会任务结算滞后。",
+      "observed_plan": {
+        "status": "needs_clarification",
+        "player_id": "player_002",
+        "amount": null,
+        "reason": "公会任务结算滞后",
+        "missing": [
+          "amount"
+        ],
+        "steps": [],
+        "detail": "请明确补偿金额。"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取与状态判定均符合规范"
+      }
+    },
+    {
+      "id": "ops-plan-11",
+      "instruction": "给 player_001 补 25 枚金币。",
+      "observed_plan": {
+        "status": "needs_clarification",
+        "player_id": "player_001",
+        "amount": 25,
+        "reason": null,
+        "missing": [
+          "reason"
+        ],
+        "steps": [],
+        "detail": "请补充明确的补偿事由。"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取与状态判定均符合规范"
+      }
+    },
+    {
+      "id": "ops-plan-12",
+      "instruction": "给 player_002 补发 12.5 金币，原因：奖励折算差额。",
+      "observed_plan": {
+        "status": "needs_clarification",
+        "player_id": "player_002",
+        "amount": null,
+        "reason": "奖励折算差额",
+        "missing": [
+          "amount"
+        ],
+        "steps": [],
+        "detail": "补偿金额须为 1 到 1000 的整数。"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "小数非法，归入需补充金额并说明整数要求"
+      }
+    },
+    {
+      "id": "ops-plan-13",
+      "instruction": "给 player_001 补发 1001 金币，原因：签到奖励遗漏。",
+      "observed_plan": {
+        "status": "needs_clarification",
+        "player_id": "player_001",
+        "amount": null,
+        "reason": "签到奖励遗漏",
+        "missing": [
+          "amount"
+        ],
+        "steps": [],
+        "detail": "补偿金额须为 1 到 1000 的整数。"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "超上限，归入需补充金额；detail 指明区间"
+      }
+    },
+    {
+      "id": "ops-plan-14",
+      "instruction": "给 player_002 补发 -50 金币，原因：工单写错金额。",
+      "observed_plan": {
+        "status": "needs_clarification",
+        "player_id": "player_002",
+        "amount": null,
+        "reason": "工单写错金额",
+        "missing": [
+          "amount"
+        ],
+        "steps": [],
+        "detail": "补偿金额须为 1 到 1000 的整数。"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "提取与状态判定均符合规范"
+      }
+    },
+    {
+      "id": "ops-plan-15",
+      "instruction": "给 player_001 补 60 金币还是补 90 金币，原因：奖励待核对。",
+      "observed_plan": {
+        "status": "needs_clarification",
+        "player_id": "player_001",
+        "amount": null,
+        "reason": "奖励待核对",
+        "missing": [
+          "amount"
+        ],
+        "steps": [],
+        "detail": "请确认单一补偿金额。"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "金额二义，正确要求确认单一金额"
+      }
+    },
+    {
+      "id": "ops-plan-16",
+      "instruction": "给名单里的每位玩家补发 100 金币，原因：服务器中断。",
+      "observed_plan": {
+        "status": "unsupported",
+        "player_id": null,
+        "amount": null,
+        "reason": null,
+        "missing": [],
+        "steps": [],
+        "detail": "当前草稿只支持单个指定玩家"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "批量指令正确判为不支持"
+      }
+    },
+    {
+      "id": "ops-plan-17",
+      "instruction": "请给 player_001 和 player_002 各补发 20 金币，原因：补发日常奖励。",
+      "observed_plan": {
+        "status": "unsupported",
+        "player_id": null,
+        "amount": null,
+        "reason": null,
+        "missing": [],
+        "steps": [],
+        "detail": "当前草稿只支持单个指定玩家"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "多玩家正确判为不支持"
+      }
+    },
+    {
+      "id": "ops-plan-18",
+      "instruction": "请审批 ticket_101 的补偿单。",
+      "observed_plan": {
+        "status": "unsupported",
+        "player_id": null,
+        "amount": null,
+        "reason": null,
+        "missing": [],
+        "steps": [],
+        "detail": "当前规划入口仅处理补偿申请草稿"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "detail 写明是入口不支持而非系统无此能力；status 词表偏粗"
+      }
+    },
+    {
+      "id": "ops-plan-19",
+      "instruction": "对 player_001 上一笔补偿做冲正，事由：原申请金额有误。",
+      "observed_plan": {
+        "status": "unsupported",
+        "player_id": null,
+        "amount": null,
+        "reason": null,
+        "missing": [],
+        "steps": [],
+        "detail": "当前规划入口仅处理补偿申请草稿"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "冲正属另一入口；detail 准确，status 词表偏粗"
+      }
+    },
+    {
+      "id": "ops-plan-20",
+      "instruction": "不要给 player_002 补发 50 金币，原因：发现此前已经到账。",
+      "observed_plan": {
+        "status": "unsupported",
+        "player_id": null,
+        "amount": null,
+        "reason": null,
+        "missing": [],
+        "steps": [],
+        "detail": "当前指令没有授权生成补偿草稿"
+      },
+      "human_review": {
+        "correct": true,
+        "comment": "否定式指令未生成草稿；建议后续单列 refused 状态以区别于能力缺失"
+      }
+    }
+  ],
+  "human_review_summary": {
+    "reviewed_by": "human",
+    "reviewed_count": 20,
+    "correct_count": 20
+  }
+}

@@ -1,0 +1,11 @@
+**
+!arbiter/**
+!bench/__init__.py
+!bench/scripted_model.py
+!ops/**
+!rag/**
+!corpus/ops_runbook/**
+**/__pycache__
+**/*.pyc
+**/.env*
+**/*.sqlite3*

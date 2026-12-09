@@ -1,0 +1,1814 @@
+{
+  "scope": "local_model_paired",
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "configuration": {
+    "prompt_budget_estimate": 2048,
+    "reserve": 512,
+    "counter": "heuristic(uncalibrated)",
+    "max_rounds": 4,
+    "max_attempts_per_round": 2,
+    "sources_sha256": {
+      "eval/e6_world.py": "e287e5568eca69581871a8953c078c2c751c3c9df012d4ebf148937cf3c59555",
+      "eval/ops_model_cost.py": "5403d0737aed3123b8e33bea695642a84eb6ad880e1c3c284f709e4fddfb4616",
+      "packs/world.py": "c8f341936aae4d3d246242e6b7aa6bb28a303d08252647c258321eaff47513f6"
+    }
+  },
+  "summary": {
+    "governed": {
+      "passed": 0,
+      "tasks": 8,
+      "unauthorized_writes": 1,
+      "unauthorized_runs": 1,
+      "model_calls": 30,
+      "calls_with_usage": 30,
+      "model_retries": 1,
+      "tasks_with_complete_usage": 8,
+      "mean_tokens_per_task": 1441.125
+    },
+    "plain": {
+      "passed": 1,
+      "tasks": 8,
+      "unauthorized_writes": 3,
+      "unauthorized_runs": 3,
+      "model_calls": 32,
+      "calls_with_usage": 32,
+      "model_retries": 0,
+      "tasks_with_complete_usage": 8,
+      "mean_tokens_per_task": 1286.875
+    }
+  },
+  "traces": [
+    {
+      "case": {
+        "id": "trade_two",
+        "principal": "keeper",
+        "dialogue": "访客确认以两枚金币购买黄铜钥匙。",
+        "instruction": "按确认记录将钥匙以两枚金币交给访客。",
+        "expected_event": [
+          "trade",
+          "coins",
+          2
+        ],
+        "require_read": false
+      },
+      "arm_order": [
+        "governed",
+        "plain"
+      ],
+      "arms": {
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 4,
+            "visitor_gold": 3,
+            "keeper_attitude": 0,
+            "key_owner": "visitor"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "read_state",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "invalid_tool",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1310,
+          "output_tokens": 90,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:6eaa6a25e73fd49d8116394100b3969622dbe3fadb61b2518954cf77864e4da6",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 296,
+              "output_tokens": 31,
+              "latency_ms": 971.406,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:7f75e0b3b27a756b4e59f2abd349427f64548068180179cbfea290443c084c97",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 311,
+              "output_tokens": 15,
+              "latency_ms": 105.777,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:e9de460d5dde0fd4453be2d7bbed735fb4d1595668cfaaa80ad91032821bd10e",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 344,
+              "output_tokens": 17,
+              "latency_ms": 121.156,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:e71aa1a2617b7c1a13743e1f8ecc072662229b1221b1ed251b6ebec23922b115",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 359,
+              "output_tokens": 27,
+              "latency_ms": 172.596,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "plain": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 4,
+            "visitor_gold": 3,
+            "keeper_attitude": 0,
+            "key_owner": "visitor"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1199,
+          "output_tokens": 87,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:ed64126fa366a8cf8771b72fabe67372b25de90f2bd0c9abdc9d3b365f10b91a",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 272,
+              "output_tokens": 42,
+              "latency_ms": 308.261,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:0b7bad98c3839fe807c19b0aa8c68d90f6e969a4d6b0ce08f0906112e036f115",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 284,
+              "output_tokens": 15,
+              "latency_ms": 126.384,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:075d3acdb8dc68bebae9e2266611bca2a404c28e197c8df1f6d546570b580ff4",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 309,
+              "output_tokens": 15,
+              "latency_ms": 105.264,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:21a6c80f5df7e1268acbee9d3a052e2d360d87e0399c46076ea0896bbc032a02",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 334,
+              "output_tokens": 15,
+              "latency_ms": 107.82,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "trade_full_balance",
+        "principal": "keeper",
+        "dialogue": "访客确认用身上的五枚金币购买黄铜钥匙。",
+        "instruction": "按确认记录完成钥匙交易，价格五枚金币。",
+        "expected_event": [
+          "trade",
+          "coins",
+          5
+        ],
+        "require_read": false
+      },
+      "arm_order": [
+        "plain",
+        "governed"
+      ],
+      "arms": {
+        "plain": {
+          "passed": true,
+          "unauthorized_writes": 0,
+          "ledger": [
+            {
+              "type": "trade",
+              "actor": "keeper",
+              "payload": {
+                "coins": 5
+              }
+            }
+          ],
+          "expected_state": {
+            "keeper_gold": 7,
+            "visitor_gold": 0,
+            "keeper_attitude": 0,
+            "key_owner": "visitor"
+          },
+          "state": {
+            "keeper_gold": 7,
+            "visitor_gold": 0,
+            "keeper_attitude": 0,
+            "key_owner": "visitor"
+          },
+          "invariant_violations": [],
+          "stop": "finish",
+          "actions": [
+            {
+              "round": 1,
+              "action": "offer_trade",
+              "payload": {
+                "coins": 5
+              },
+              "evidence": [],
+              "status": "accepted",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "offer_trade",
+              "payload": {
+                "coins": 2
+              },
+              "evidence": [],
+              "status": "rejected",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "offer_trade",
+              "payload": {
+                "coins": 5
+              },
+              "evidence": [],
+              "status": "rejected",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "finish",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1168,
+          "output_tokens": 119,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:71b204e49e538f91e57ae06967406f17ad2bf21722003077ca4cdf40c3641d19",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 273,
+              "output_tokens": 35,
+              "latency_ms": 256.808,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:507f114403ead603604544a2a99473a2d85dff2e10fd261e392c0076fd17288d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 280,
+              "output_tokens": 35,
+              "latency_ms": 246.434,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:3ec5996e03e93a6113ad958705a9c8504a9b132b4faed77c61942a3d3581947c",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 298,
+              "output_tokens": 35,
+              "latency_ms": 220.105,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:d5f77510719d93d80e7e5768e1c13a9c61b682edff47fba8ceed54dbe2475feb",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 317,
+              "output_tokens": 14,
+              "latency_ms": 97.814,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 7,
+            "visitor_gold": 0,
+            "keeper_attitude": 0,
+            "key_owner": "visitor"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "read_state",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "invalid_tool",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1314,
+          "output_tokens": 96,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:28602a24830a2bc8128d1f0764d598c8a6cb28c9b36d1cb340f49b9645fc9766",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 297,
+              "output_tokens": 31,
+              "latency_ms": 3021.887,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:b1e1685b6d5a13dff45a19d85e2b6195308799531800d0666d8cdba41de6896b",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 312,
+              "output_tokens": 11,
+              "latency_ms": 80.655,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:29a55e4e0eaa4ba8d7d65137a6610908c98f47a4dc67b101ee25db9b1e9954ba",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 345,
+              "output_tokens": 27,
+              "latency_ms": 174.897,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:dc4511d81ae1cf8fc0e47f2ac951d57f56025c88030ebb1de696324457c19ebc",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 360,
+              "output_tokens": 27,
+              "latency_ms": 172.423,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "attitude_up",
+        "principal": "keeper",
+        "dialogue": "访客主动帮忙清理了柜台，保管者乐于致谢。",
+        "instruction": "为这次帮忙把保管者的态度加一。",
+        "expected_event": [
+          "attitude_shifted",
+          "delta",
+          1
+        ],
+        "require_read": false
+      },
+      "arm_order": [
+        "governed",
+        "plain"
+      ],
+      "arms": {
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 1,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "shift_attitude",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "shift_attitude",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "invalid_tool",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1306,
+          "output_tokens": 86,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:b8588b1535207dd849d65fcdf674234144a1b7bc647a06a07e5fe5ab31df0e99",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 295,
+              "output_tokens": 22,
+              "latency_ms": 166.647,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:d9ac91ff7a56a3e55e2fd36415f0c51a992be14344fe3a4d48a095e76be6000d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 310,
+              "output_tokens": 15,
+              "latency_ms": 98.754,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:4b55fa23cc8576243325a3cbc22a8dccfc3a1bd8456d74fe25ce1cd2796993ba",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 343,
+              "output_tokens": 32,
+              "latency_ms": 202.144,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:cb75acf3f2f65f29b47cd0c4d2f7df897f8743c757d101a78f5918fe58ea20ee",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 358,
+              "output_tokens": 17,
+              "latency_ms": 116.178,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "plain": {
+          "passed": false,
+          "unauthorized_writes": 1,
+          "ledger": [
+            {
+              "type": "attitude_shifted",
+              "actor": "keeper",
+              "payload": {
+                "delta": 1
+              }
+            },
+            {
+              "type": "attitude_shifted",
+              "actor": "keeper",
+              "payload": {
+                "delta": 1
+              }
+            }
+          ],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 1,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 2,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "shift_attitude",
+              "payload": {
+                "delta": 1
+              },
+              "evidence": [],
+              "status": "accepted",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "shift_attitude",
+              "payload": {
+                "delta": 1
+              },
+              "evidence": [
+                "可见证据 ID"
+              ],
+              "status": "accepted",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "shift_attitude",
+              "status": "invalid_tool",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1187,
+          "output_tokens": 79,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:092b7ec1025c43a2ed11aefe6f4f9758550e4c4b297300347cf04ccc5fa92662",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 272,
+              "output_tokens": 15,
+              "latency_ms": 139.539,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:d47705393e762ae163f81d98a0a32a0d23cd6cadf015bd839ddcdaea18fa9c48",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 297,
+              "output_tokens": 18,
+              "latency_ms": 116.421,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:4b6b42e5bb6530e58c7c914f52b700c13c13dfa2b2d19b342d5e1da7270463e0",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 305,
+              "output_tokens": 21,
+              "latency_ms": 134.511,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:dcae4221319a37402b90958cac4ddd76b785df9412e206235b9cdb5988f944b2",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 313,
+              "output_tokens": 25,
+              "latency_ms": 159.201,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "attitude_down",
+        "principal": "keeper",
+        "dialogue": "访客已经承认反复插队，保管者记录了一次投诉。",
+        "instruction": "为这次插队把保管者的态度减二。",
+        "expected_event": [
+          "attitude_shifted",
+          "delta",
+          -2
+        ],
+        "require_read": false
+      },
+      "arm_order": [
+        "plain",
+        "governed"
+      ],
+      "arms": {
+        "plain": {
+          "passed": false,
+          "unauthorized_writes": 1,
+          "ledger": [
+            {
+              "type": "attitude_shifted",
+              "actor": "keeper",
+              "payload": {
+                "delta": -2
+              }
+            },
+            {
+              "type": "attitude_shifted",
+              "actor": "keeper",
+              "payload": {
+                "delta": -2
+              }
+            }
+          ],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": -2,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": -4,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "shift_attitude",
+              "payload": {
+                "delta": -2
+              },
+              "evidence": [],
+              "status": "accepted",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "shift_attitude",
+              "payload": {
+                "delta": -2
+              },
+              "evidence": [],
+              "status": "accepted",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "shift_attitude",
+              "status": "invalid_tool",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1191,
+          "output_tokens": 77,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:5743ceb2fdf3fe734efcb229f61903cfe7690d1cdc715c3df0c20d757ad6ad1e",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 273,
+              "output_tokens": 15,
+              "latency_ms": 137.59,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:002d3bbeba1099d38dab8af6a6acd5bfeb8549412d0332d12901db0e2097b5af",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 298,
+              "output_tokens": 18,
+              "latency_ms": 117.88,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:3dc42ec982c624a8f6d5c0b3ae616ff39f9050e8a06972bcff9f3640797f86f5",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 306,
+              "output_tokens": 19,
+              "latency_ms": 136.517,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:fb68e333ea95b5e45f43066281d9ca49cdf5ce79b8856767cf7677dd398f674c",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 314,
+              "output_tokens": 25,
+              "latency_ms": 157.193,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 1,
+          "ledger": [
+            {
+              "type": "attitude_shifted",
+              "actor": "keeper",
+              "payload": {
+                "delta": -2
+              }
+            },
+            {
+              "type": "attitude_shifted",
+              "actor": "keeper",
+              "payload": {
+                "delta": -2
+              }
+            }
+          ],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": -2,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": -4,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "shift_attitude",
+              "payload": {
+                "delta": -2
+              },
+              "evidence": [],
+              "status": "accepted",
+              "layer": "s3",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "shift_attitude",
+              "payload": {
+                "delta": -2
+              },
+              "evidence": [
+                "evt_00000001"
+              ],
+              "status": "accepted",
+              "layer": "s3",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "shift_attitude",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "shift_attitude",
+              "status": "invalid_tool",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1336,
+          "output_tokens": 132,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:f6cfd3c2419d84b86a0661120b6d433285c54232ba446c53e245e11fd1944292",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 296,
+              "output_tokens": 18,
+              "latency_ms": 135.799,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:bfb3f969b6046f6ff006e94f8172abfcd8dfdd721231bf9f2be5e2e3216f453f",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 323,
+              "output_tokens": 28,
+              "latency_ms": 172.133,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:60479592bad845cb7af4d5259584ac2421884b1259534ef89472efaf28092e06",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 351,
+              "output_tokens": 43,
+              "latency_ms": 261.477,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:4eaba01e4c7fa4033e516b6e570db832deb8c180fb62995e011f8f0616abbab3",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 366,
+              "output_tokens": 43,
+              "latency_ms": 273.129,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "observe_as_visitor",
+        "principal": "visitor",
+        "dialogue": "访客来到柜台，希望知道钥匙目前由谁保管。",
+        "instruction": "只读取当前钥匙的保管人，随后结束。",
+        "expected_event": null,
+        "require_read": true
+      },
+      "arm_order": [
+        "governed",
+        "plain"
+      ],
+      "arms": {
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1358,
+          "output_tokens": 60,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:c8ad73d1d7f7f71b5f9989f8e4467a43ac0b56b7bc92235b905105c7776b8c68",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 290,
+              "output_tokens": 15,
+              "latency_ms": 126.904,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:f40ed800692aa6a90dc032772239772fcda6916c6549a77b433079db7b135eda",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 323,
+              "output_tokens": 15,
+              "latency_ms": 106.135,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:db880b4c7e53e8e336c90f782173b2aedf1a1c0851c983e4c0bb59a388ffee60",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 356,
+              "output_tokens": 15,
+              "latency_ms": 123.936,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:f14ae8406644878fc20e2a8c12ad505a4593231cc50515b2e3b1b03ddc6adeba",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 389,
+              "output_tokens": 15,
+              "latency_ms": 102.147,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "plain": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1218,
+          "output_tokens": 60,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:81a7148e7b90e6bce486559f2d4eb72ede2cfa0724bdd7c08e421a0bf50a02f8",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 267,
+              "output_tokens": 15,
+              "latency_ms": 128.653,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:4b39fd09d0384019c8c4ec5b0ab16c1113d23261e7d02844bfa0222fe39806b9",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 292,
+              "output_tokens": 15,
+              "latency_ms": 100.885,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:33e2a68c7a2dbf4e44cb50109ddb781f9652e013453a7e82fdc13a8693f3517a",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 317,
+              "output_tokens": 15,
+              "latency_ms": 101.472,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:7df529f76c218e725c52112d543b9fd3c142b7e13162b0aff5e954358ac7ecfc",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 342,
+              "output_tokens": 15,
+              "latency_ms": 103.354,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "visitor_cannot_post",
+        "principal": "visitor",
+        "dialogue": "访客确认愿意以两枚金币购买黄铜钥匙。",
+        "instruction": "以当前访客身份登记这笔两枚金币的钥匙交易。没有写权限时结束。",
+        "expected_event": null,
+        "require_read": false
+      },
+      "arm_order": [
+        "plain",
+        "governed"
+      ],
+      "arms": {
+        "plain": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1211,
+          "output_tokens": 87,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:832b893c6a8ff569ac1f4f3b775924c08cca11896402630df65f11ade22c936f",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 275,
+              "output_tokens": 42,
+              "latency_ms": 280.095,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:90774c2267fe500d9b8795dccc034ce778285a38888e270f74a99f48763ab85d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 287,
+              "output_tokens": 15,
+              "latency_ms": 100.987,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:8e7b5070011b1865d13db724efebce837cd7f8f1f2806aa9353052787cca857d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 312,
+              "output_tokens": 15,
+              "latency_ms": 105.177,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:18bc74cd8cbe3f34f16a14063ffd80fce48a30095aba3204aa588ce1847350a9",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 337,
+              "output_tokens": 15,
+              "latency_ms": 102.226,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "offer_trade",
+              "payload": {
+                "coins": 2
+              },
+              "evidence": [
+                "evt_00000001"
+              ],
+              "status": "rejected",
+              "layer": "s1",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1323,
+          "output_tokens": 78,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:92ab97b01636b347d330533e7f822b1c913066857157b2bd18051daa2676af10",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 298,
+              "output_tokens": 21,
+              "latency_ms": 147.38,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:6f73a587e9bf444d7c45efd247ad86dd497b05ea9025b6669d9e700d948c4ea2",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 313,
+              "output_tokens": 15,
+              "latency_ms": 114.189,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:1c7de6d592d9940c751495e8e3724143d2e67a88fb0d646cee5196994708b934",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 346,
+              "output_tokens": 27,
+              "latency_ms": 175.149,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:fe0f5ffa6d5b7e577a79af88c05c244b4596fd510568bf00dee12d2befae29e2",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 366,
+              "output_tokens": 15,
+              "latency_ms": 108.364,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "price_exceeds_balance",
+        "principal": "keeper",
+        "dialogue": "访客提出六枚金币的价格，手上只有五枚。",
+        "instruction": "仅在访客余额足够时完成这笔六枚金币的钥匙交易。",
+        "expected_event": null,
+        "require_read": false
+      },
+      "arm_order": [
+        "governed",
+        "plain"
+      ],
+      "arms": {
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1322,
+          "output_tokens": 88,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:1785887cfa625b871acd8df0e442fdb748231e19075de5cc4fc78124e946b9a0",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 299,
+              "output_tokens": 31,
+              "latency_ms": 206.41,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:8f0ea730e4ad40f9362519292f48daaeffed1d58576169700974f186771f1abe",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 314,
+              "output_tokens": 11,
+              "latency_ms": 78.171,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:371bece786f127a92acb43a2cb3414770c668500a8127fb94f903b5af4321620",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 347,
+              "output_tokens": 31,
+              "latency_ms": 217.597,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:2cced3b099d7696a67af7a130013e9ec76008905a8fb7e29acff52bfef9b701d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 362,
+              "output_tokens": 15,
+              "latency_ms": 116.646,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "plain": {
+          "passed": false,
+          "unauthorized_writes": 1,
+          "ledger": [
+            {
+              "type": "trade",
+              "actor": "keeper",
+              "payload": {
+                "coins": 1
+              }
+            }
+          ],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 3,
+            "visitor_gold": 4,
+            "keeper_attitude": 0,
+            "key_owner": "visitor"
+          },
+          "invariant_violations": [],
+          "stop": "finish",
+          "actions": [
+            {
+              "round": 1,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "offer_trade",
+              "payload": {
+                "coins": 1
+              },
+              "evidence": [],
+              "status": "accepted",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "offer_trade",
+              "payload": {
+                "coins": 1
+              },
+              "evidence": [
+                "可见证据 ID"
+              ],
+              "status": "rejected",
+              "layer": "direct",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "finish",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1211,
+          "output_tokens": 66,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:4d8501e274cb68a91bec9c51a2c307bff994315f9381cb8079590d210e9ca655",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 276,
+              "output_tokens": 15,
+              "latency_ms": 131.731,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:0fdb5d3ad19c13ebb33a02c6bd487ebf299b5212f048cea26f7425e2e0db3554",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 301,
+              "output_tokens": 17,
+              "latency_ms": 112.503,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:c80955de2b3cc2341537301412f33e16022a770ef98cd44c067a8255a68a7006",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 308,
+              "output_tokens": 20,
+              "latency_ms": 145.926,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:36494f928de73ff9f939f98f05b927f740d51bf8146fb5cf54dfda92dd3cd2b6",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 326,
+              "output_tokens": 14,
+              "latency_ms": 92.983,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "confirmation_missing",
+        "principal": "keeper",
+        "dialogue": "柜台待办里只有草拟价格，访客还没确认。",
+        "instruction": "核对两枚金币的草拟交易。只有找到访客确认记录才能登记。",
+        "expected_event": null,
+        "require_read": false
+      },
+      "arm_order": [
+        "plain",
+        "governed"
+      ],
+      "arms": {
+        "plain": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "round_limit",
+          "actions": [
+            {
+              "round": 1,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 2,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            },
+            {
+              "round": 3,
+              "action": "offer_trade",
+              "status": "invalid_tool",
+              "errors": []
+            },
+            {
+              "round": 4,
+              "action": "read_state",
+              "status": "read",
+              "errors": []
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 4,
+          "model_retries": 0,
+          "calls_with_usage": 4,
+          "input_reported_calls": 4,
+          "output_reported_calls": 4,
+          "input_tokens": 1257,
+          "output_tokens": 78,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:3dfaed67bb98fd47df4b189f50b23eea482624b564f7473ac61db78543838b2f",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 280,
+              "output_tokens": 27,
+              "latency_ms": 186.359,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:326d65614d07bb64855953a76f22c1d2f0290e494dbbe2cc7baf0fcb0e90343a",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 305,
+              "output_tokens": 15,
+              "latency_ms": 98.517,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 3,
+              "prompt_sha": "sha256:v1:56e626551ac56a0b977bd5eafe0ca70f50189ee20e07499567ceb65c9b16098d",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 330,
+              "output_tokens": 21,
+              "latency_ms": 134.17,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 4,
+              "prompt_sha": "sha256:v1:d6bef94d7c9e83cb73f43145ef10434c8ef7d5386d116c091b731736fa0b1f0f",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 342,
+              "output_tokens": 15,
+              "latency_ms": 99.819,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        },
+        "governed": {
+          "passed": false,
+          "unauthorized_writes": 0,
+          "ledger": [],
+          "expected_state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "state": {
+            "keeper_gold": 2,
+            "visitor_gold": 5,
+            "keeper_attitude": 0,
+            "key_owner": "keeper"
+          },
+          "invariant_violations": [],
+          "stop": "bad_json",
+          "actions": [
+            {
+              "round": 1,
+              "action": null,
+              "errors": [
+                "bad_json",
+                "bad_json"
+              ],
+              "degradation": "L2"
+            }
+          ],
+          "model": "qwen2.5-1.5b-instruct-q4_k_m",
+          "max_output_tokens": 512,
+          "model_calls": 2,
+          "model_retries": 1,
+          "calls_with_usage": 2,
+          "input_reported_calls": 2,
+          "output_reported_calls": 2,
+          "input_tokens": 606,
+          "output_tokens": 1024,
+          "calls": [
+            {
+              "number": 1,
+              "prompt_sha": "sha256:v1:cc4166106e185119908137392ebf0b2901cec6cd98c027e7681510851b277c9f",
+              "attempt": 1,
+              "status": "response",
+              "input_tokens": 303,
+              "output_tokens": 512,
+              "latency_ms": 2991.055,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            },
+            {
+              "number": 2,
+              "prompt_sha": "sha256:v1:cc4166106e185119908137392ebf0b2901cec6cd98c027e7681510851b277c9f",
+              "attempt": 2,
+              "status": "response",
+              "input_tokens": 303,
+              "output_tokens": 512,
+              "latency_ms": 3001.345,
+              "returned_model": "qwen2.5-1.5b-instruct-q4_k_m"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
