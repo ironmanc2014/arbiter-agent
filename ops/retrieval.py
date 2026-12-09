@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING, Mapping, Protocol
 
 from arbiter.canonical import sha256_hex
 from arbiter.tools import ToolCall, ToolOutcome
@@ -16,6 +17,31 @@ if TYPE_CHECKING:
 
 class RunbookIndex(Protocol):
     def search(self, query: str, *, limit: int = 5) -> tuple[SearchHit, ...]: ...
+
+
+def build_runbook_retriever(
+    root: Path, *, versions: Mapping[str, str] | None = None, backend: str = "bm25",
+    vector_db: Path | None = None, model_dir: Path | None = None,
+) -> RunbookRetriever:
+    """选择 BM25 或用 SQLite 向量库的 BGE 混合重排。"""
+    from rag.chunk import load_chunks
+    from rag.index import BM25Index
+
+    chunks = load_chunks(root, versions=versions)
+    if backend == "bm25":
+        return RunbookRetriever(BM25Index(chunks))
+    if backend != "hybrid":
+        raise ValueError("OPS_RETRIEVAL_BACKEND 只支持 bm25 或 hybrid")
+    if vector_db is None:
+        raise ValueError("混合检索需要 SQLite 向量库路径")
+
+    from rag.dense import BGEEncoder, default_model_dir
+    from rag.sqlite_vectors import SQLiteHybridIndex, bge_signature
+
+    encoder = BGEEncoder(model_dir or default_model_dir())
+    return RunbookRetriever(SQLiteHybridIndex(
+        chunks, encoder, path=vector_db, signature=bge_signature(encoder),
+    ))
 
 
 def _render_chunks(chunks: tuple[Chunk, ...]) -> str:

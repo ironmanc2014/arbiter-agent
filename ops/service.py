@@ -24,8 +24,6 @@ from arbiter import Principal, SqliteStore
 from arbiter.canonical import canon_text
 from arbiter.tokenizer import HeuristicCounter
 from bench.scripted_model import ScriptedTransport, ok_response
-from rag.chunk import load_chunks
-from rag.index import BM25Index
 
 from .application import OpsApplication, OpsError
 from .autonomous import AutonomousOpsAgent
@@ -34,7 +32,7 @@ from .model_transport import MeteredChat
 from .models_config import ModelAlias, ModelCatalog
 from .pack import OpsPack
 from .planner import plan_compensation
-from .retrieval import RunbookRead, RunbookRetriever
+from .retrieval import RunbookRead, build_runbook_retriever
 from .trace import OpsTraceStore
 
 _RUNBOOK = Path(__file__).resolve().parents[1] / "corpus" / "ops_runbook"
@@ -116,7 +114,13 @@ class _Runtime:
         self.models = models
         self.checkpoint_path = path.with_name(path.name + ".workflows.sqlite3")
         self._workflows = None
-        self.retriever = RunbookRetriever(BM25Index(load_chunks(_RUNBOOK, versions=_DOC_VERSIONS)))
+        model_dir = os.environ.get("OPS_BGE_MODEL_DIR")
+        self.retriever = build_runbook_retriever(
+            _RUNBOOK, versions=_DOC_VERSIONS,
+            backend=os.environ.get("OPS_RETRIEVAL_BACKEND", "bm25"),
+            vector_db=Path(os.environ.get("OPS_VECTOR_DB", path.with_name("runbook-vectors.sqlite3"))),
+            model_dir=Path(model_dir) if model_dir else None,
+        )
         self.reference_chunks = self.retriever.search(_SEARCH_QUERY, call_index=0, head_seq=0).chunks
         path.parent.mkdir(parents=True, exist_ok=True)
         self.store = SqliteStore(path)
