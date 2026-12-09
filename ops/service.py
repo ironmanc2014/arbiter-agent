@@ -18,6 +18,7 @@ from typing import Annotated, Literal
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from arbiter import Principal, SqliteStore
@@ -421,6 +422,10 @@ def create_app(
         if _ACCOUNTS[principal.id] != "ops_lead":
             raise OpsError("forbidden", "需要主管身份查看聚合统计")
         return await dispatch(application.state.runtime.traces.metrics)
+
+    frontend = Path(__file__).resolve().parents[1] / "web" / "dist"
+    if (frontend / "index.html").is_file():
+        application.mount("/", StaticFiles(directory=frontend, html=True), name="workbench")
 
     return application
 

@@ -46,6 +46,32 @@ flowchart LR
 
 ## 快速安装
 
+### 启动 Vue 3 工作台
+
+在仓库根目录运行 `docker compose up --build -d`，打开 [本机工作台](http://127.0.0.1:8080)。演示模式会使用本地合成账本。生成草稿后可展开规范原文，提交审批，再通过页面右上角切换主管身份批准和冲正。“规范复核”展示研究员与复核员的交接，“账本审计”展示当前身份可见的事件。
+
+使用本机 Python 3.13 和 Node.js 24 开发时，可分别构建前端并启动 HTTP 服务：
+
+```console
+python -m pip install -r requirements.txt
+npm --prefix web ci
+npm --prefix web run build
+python -m uvicorn ops.service:app --host 127.0.0.1 --port 8080
+```
+
+### 切换模型
+
+启动服务前在服务端配置模型别名。下例假定本机已有监听 18447 端口且提供相应模型 ID 的推理服务。Docker 用户需将模型地址设为容器可达的服务地址。
+
+```powershell
+$env:ARBITER_MODELS_JSON = '{"qwen":{"model":"qwen2.5-1.5b-instruct-q4_k_m","base_url":"http://127.0.0.1:18447/v1"}}'
+$env:ARBITER_DEFAULT_MODEL = 'demo'
+```
+
+工作台的模型菜单可以为每个新请求选择已登记的别名，无需重启。新增端点后重启服务以载入目录。补偿草稿要求兼容 Chat Completions 的 JSON 输出，多 Agent 规范复核还需要工具调用。远程端点可通过 `api_key_env` 指定密钥的环境变量名。共享部署时，通过 `OPS_TOKENS_JSON` 映射访问令牌到 `operator_01`、`lead_01` 或 `lead_02`，服务随即启用独立身份登录。[角色扩展、LangGraph 审批与 LangSmith 评测](docs/workflows.md) · [提示词、RAG 与持久向量库](docs/prompt-rag.md)
+
+### 终端演示
+
 需要 **Python 3.13** 和 **Git**。克隆后可以直接跑终端演示，演示使用脚本化响应。
 
 ```console

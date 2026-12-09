@@ -3,8 +3,15 @@
 !bench/__init__.py
 !bench/scripted_model.py
 !ops/**
+!workflows/**
 !rag/**
 !corpus/ops_runbook/**
+!corpus/ops_rag_holdout.json
+!requirements*.txt
+!web/package*.json
+!web/src/**
+!web/index.html
+!web/vite.config.js
 **/__pycache__
 **/*.pyc
 **/.env*

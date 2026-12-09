@@ -91,15 +91,8 @@ B 接法有一个必须守的纪律：**框架里不能同时存在"能直接写
 
 ---
 
-## 已验证 / 未验证
+## 可运行的集成
 
-| 项 | 状态 |
-|---|---|
-| `complete()` 形状与 LangChain `ChatModel` 一致 | 已验证（鸭子类型 + 9 条测试，含假对象） |
-| `AIMessage.content` 提取 | 已验证（用假消息对象） |
-| `propose` 工具返回可执行观测 | 已验证（accepted / rejected@s1 两条） |
-| 真装 LangChain 跑通 | **未验证**（本机未安装，未跑过真实 `StructuredTool`） |
-| LangGraph 状态图嵌入 | 未验证 |
+补偿请求通过 LangChain StructuredTool 提交后进入 LangGraph 的人工审批节点。SQLite 检查点保留待审状态，主管可以在重启后继续处理。规范复核使用独立的研究员和复核员，选定支持工具调用的模型时由 LangChain Agent 驱动。LangSmith SDK 支持本地评测和按配置上报工作区。[实现与运行方法](workflows.md)
 
-最后两行是设计层面的推断，不是实测。要在简历上写「接过 LangChain」，
-至少得装一次真跑一个最小 agent——这件事我没有做。
+通用桥接返回三种状态。待审时返回票号，拒绝时返回规则与原因，接受时返回 `accepted`。调用方可显式指定提案 ID。[桥接回归测试](../tests/test_framework_bridge.py) · [图与模型回归](../tests/test_workflows_graph.py)

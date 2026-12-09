@@ -5,6 +5,14 @@ services:
       dockerfile: deploy/Dockerfile
     ports:
       - "127.0.0.1:${OPS_PORT:-8080}:8080"
+    environment:
+      - ARBITER_MODELS_JSON
+      - ARBITER_DEFAULT_MODEL
+      - ARBITER_API_KEY
+      - OPS_TOKENS_JSON
+      - LANGSMITH_TRACING
+      - LANGSMITH_API_KEY
+      - LANGSMITH_PROJECT
     volumes:
       - ops-data:/data
     healthcheck:
