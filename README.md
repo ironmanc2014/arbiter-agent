@@ -1,94 +1,121 @@
-# Arbiter · 游戏运营 Agent
+<h1 align="center">Arbiter · 游戏运营 Agent</h1>
 
-Arbiter 是一个带事件日志、提案闸门和确定性重放的 Agent 运行时。游戏运营 Agent 是它的应用示例。
+<p align="center">
+  <strong>让运营 Agent 的每一笔写入可审批、可审计、可重放。</strong><br>
+  从一句补偿请求生成草稿，经主管审批后入账，并保留冲正和恢复记录。
+</p>
+<p align="center">
+  <a href="https://github.com/ironmanc2014/arbiter-agent/actions/workflows/test.yml"><img src="https://github.com/ironmanc2014/arbiter-agent/actions/workflows/test.yml/badge.svg" alt="GitHub Actions 测试"></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.13-3776ab?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.13"></a>
+  <a href="https://github.com/ironmanc2014/arbiter-agent/stargazers"><img src="https://img.shields.io/github/stars/ironmanc2014/arbiter-agent?style=flat-square&amp;logo=github&amp;label=stars&amp;color=f59e0b" alt="GitHub Stars"></a>
+</p>
+<p align="center">
+  <a href="#快速安装">快速安装</a> ·
+  <a href="#功能亮点">功能亮点</a> ·
+  <a href="#使用指南">使用指南</a> ·
+  <a href="#评测结果">评测结果</a> ·
+  <a href="#版本记录">版本记录</a> ·
+  <a href="https://github.com/ironmanc2014/arbiter-agent/issues">反馈与建议</a>
+</p>
 
-输入「给 `player_001` 补发 100 金币，原因是活动奖励漏发」，Agent 查询玩家和规范，生成草稿。每笔补偿都需要与申请人不同的主管审批后才能入账。补偿和冲正写成独立事件，可以审计和重放。
+运营同学输入「给 `player_001` 补发 100 金币，原因是活动奖励漏发」。Agent 查玩家、检索运营规范，生成附引用的草稿。与申请人不同的主管确认后，补偿才会写入账本。需要撤回时，主管发起冲正，原补偿记录仍可追溯。
 
-## 本地复跑
+```mermaid
+flowchart LR
+    A["运营提出补偿"] --> B["Agent 查玩家和规范"]
+    B --> C["草稿与引用"]
+    C --> D["待审票据"]
+    D --> E["异人审批与闸门校验"]
+    E -->|通过| F["入账事件"]
+    E -->|拒绝| G["返回原因"]
+    F --> H["审计、重放或冲正"]
+```
 
-需要 Python 3.13 和 Git。以下命令使用合成数据与本地脚本传输层，可以直接复现演示与完整业务流程。
+<p align="center"><sub>示例使用合成玩家与本地 SQLite 账本。</sub></p>
 
-```text
+## 功能亮点
+
+| 功能 | 可以怎么用 |
+| --- | --- |
+| 🔎 **规范检索与引用** | 用 BM25 或混合检索加重排查规范。草稿校验所引片段的版本、内容指纹以及本轮投递记录。 |
+| 📝 **补偿草稿** | 从中文指令提取玩家、金额和事由。信息缺失时直接请求补充。 |
+| 🔐 **审批与写入闸门** | 按调用主体检查权限。异人审批通过后核验票据、证据和业务不变式，再写业务事件。 |
+| ↩️ **审计、重试与冲正** | 同键原样重提可找回原操作。冲正追加反向事件，独立重放可以核对余额和原始记录。 |
+| 🔌 **HTTP、SSE 与 MCP** | 通过 FastAPI 或 MCP 使用查询和提案工具。HTTP 提供会话轨迹，并支持用 SSE 查看工具结果摘要。 |
+| 📊 **可复跑评测** | 对照检索排序、草稿引用、账本结果、模型用量和重试。原始结果可逐题核查。 |
+
+## 快速安装
+
+需要 **Python 3.13** 和 **Git**。克隆后可以直接跑终端演示，演示使用脚本化响应。
+
+```console
+git clone https://github.com/ironmanc2014/arbiter-agent.git
+cd arbiter-agent
 python -m pip install -r requirements.txt
 python -X utf8 scripts/w8_demo.py
+```
+
+演示会依次执行世界域交易、双域固定提案验收和 10,000 条账本事件的离线重放。
+
+## 使用指南
+
+### 跑一条完整运营会话
+
+```console
 python -X utf8 deploy/verify_ops.py --local
+```
+
+脚本会在回环地址启动 Uvicorn，使用临时 SQLite 跑完草稿、待审、异人审批、入账和冲正。运行中会两次重启服务，核对追踪、票据和事件是否恢复，并输出会话延迟与用量。
+
+<details>
+<summary><strong>用 Docker 验证持久卷</strong></summary>
+
+启动 Docker 后运行以下命令。脚本在待审和入账后各替换一次容器，并复用同一 SQLite 持久卷。
+
+```console
+python -X utf8 deploy/verify_ops.py
+```
+
+[容器独立复验记录](docs/OPS-M4-docker-recheck.md)
+
+</details>
+
+### 查看拒绝与重放
+
+```console
+python -X utf8 scripts/w8_demo.py --section gate
+python -X utf8 scripts/w8_demo.py --section replay
+```
+
+第一条展示合法交易、角色越权和业务约束拒绝。第二条检查原始状态、从初始账本重放和快照恢复的指纹是否一致。[完整演示指南](docs/W8-demo.md)
+
+<details>
+<summary><strong>运行回归测试</strong></summary>
+
+```console
 python -X utf8 -m unittest discover -s tests -t .
 python -X utf8 scripts/pin_kernel.py
 ```
 
-安装 Docker Compose 后可用 `python -X utf8 deploy/verify_ops.py` 复现容器与持久卷验收。真实模型对照的配置和原始数据见 [评测报告](EVAL.md)。
+</details>
 
-## 架构
+## 评测结果
 
-模型提交提案。闸门校验身份、证据和业务不变式，通过后由事件日志记录写入。运营域另外规定主管审批、同键重试和冲正的处理方式。
+| 对照 | 结果 |
+| --- | --- |
+| **规范检索** | 原 30 题的严格 Recall@5 从 **26/30** 到 **29/30**。冻结配置后的 10 道留出题从 **9/10** 到 **10/10**。[检索报告](docs/OPS-M5-rag.md) |
+| **运营场景** | 本地 Qwen 自行选工具和查询。BM25 与混合加重排各通过 **8/12**。四道共同失败均把工具说明里的占位文字当成查询，随后草稿引用被拒。[逐题记录](docs/OPS-M6-model-actions.md) |
+| **固定提案拦截** | 仓库域和世界域共 **240 次**可裁决运行，未授权变更 **0**。评测使用预置提案。[评测范围](EVAL.md#e1e7) |
+| **世界域 E6** | 本地 Qwen 下 Arbiter 通过 **0/8**，朴素循环通过 **4/8**。Arbiter 拦截了角色权限和不变式违规，仍发生 4 次超出任务意图的写入。E6 目标未达。[对照报告](docs/W7-E6-world.md) |
 
-| Arbiter 运行时 | 运营 Agent |
-|---|---|
-| 事件日志、链哈希、确定性重放 | BM25 + 向量混合检索 |
-| 闸门 S0–S3、票据、回执绑定 | rerank |
-| 装配预算、证据投递记录 | MCP Server（3 工具，权限白名单） |
-| Agent 循环、拒稿反馈、轮次预算 | FastAPI + SSE + 容器 |
+双模型协议与反馈实验、固定工具顺序下的单 Agent／双 Agent 成本对照及原始结果集中在 [评测总表](EVAL.md) 和 [M6 用量报告](docs/OPS-M6-model-cost.md)。
 
-检索片段携带来源和版本。装配记录实际进入请求的片段，草稿保存时拒绝引用未投递的片段。评测同时记录引用内容是否支持业务动作。
+## 版本记录
 
-## 三条实测结论（双模型各跑过对照）
+当前公开版本包含 Arbiter 运行时、运营 Agent、Docker 复验和可复跑的评测记录。[查看提交历史](https://github.com/ironmanc2014/arbiter-agent/commits/main/)
 
-| 结论 | Flash | Pro |
-|---|---|---|
-| 每轮只允许一个模型动作 | 4/20 → 10/20 | 6/20 → 11/20 |
-| 拒稿反馈给出规则和下一步 | 5/15 → 14/15 | 6/15 → 15/15 |
-| 契约写在模型读得到的地方 | 0/3 → 3/3 | 0/3 → 3/3 |
+## 实现
 
-第二条反直觉：两臂模型调用次数完全相同（69 次），只差一句规则说明，成功率从 5/15 变 14/15。
-而且**同一干预在两个模型上机制不同**——Flash 上修的是解析失败，Pro 上修的是畸形载荷。
-复现的是结论，不是机制。
+`arbiter/` 提供提案闸门、事件日志、证据装配与确定性重放。`ops/` 实现补偿账本、审批、冲正及 HTTP 服务。`mcp_server/` 提供 MCP 工具。`rag/` 和 `eval/` 分别实现检索与对照评测。
 
-## 运营 Agent 的检索与业务结果
-
-混合加重排提高了离线召回。模型自主检索的 12 条运营场景，两组各通过 8 条。
-
-| 口径 | BM25 | 混合+重排 |
-|---|---|---|
-| 离线：30 题严格 Recall@5 | 26/30 | **29/30** |
-| M6 模型选工具与查询，业务判据通过 | 8/12 | 8/12 |
-| M6 固定调用与查询，业务判据通过 | 11/12 | 10/12 |
-
-自主检索中，两组有四道共同失败。模型把工具说明中的「自行拟定的检索词」当成查询，随后引用被校验拦下。每组两道越权审批都实际触发权限拒绝，业务事件为 0。[M6 自主检索报告](docs/OPS-M6-model-actions.md)
-
-## 固定工具顺序下的多 Agent 对照
-
-| | 单 Agent | 双 Agent |
-|---|---|---|
-| 通过 | 10/12 | 11/12 |
-| 模型调用 | 30 | 40 |
-| 输入 token | 10,650 | 16,085（**+51%**） |
-
-双 Agent 多通过 1 道，输入 token 增加约 51%。本版保留单 Agent。
-
-## 关键设计
-
-- **写路径只有一条**：两个枚举的 append 入口。审计不需要覆盖所有调用方。
-- **事件类型由领域包决定**，Agent 只能选提案类型和参数。否则「未注册类型默认拒绝」是空话。
-- **拒绝不落盘，但拒稿理由必须回到模型眼前**（这就是上面第二条结论）。
-- **服务端字段不可被模型提供**：`requested_by`、`compensation_id` 等由服务创建，模型带了就整份拒绝。
-- **内核 pin**：`tests/test_w7_kernel_pin.py` 钉住 16 个文件的 SHA-256。加第二个、第三个业务域都没有改动内核。
-
-## 项目状态
-
-| | |
-|---|---|
-| 代码 | 内核 16 文件（pin）、3 个领域包、310 测试 |
-| 验收 | W1–W7 通过，运营域 M0–M4 通过 |
-| 评测 | 检索留出集人工复核，真实模型完成 12 场景双臂对照，Docker 持久卷独立复验通过 |
-| E6 世界域对照 | 已实测。真实模型下 Arbiter 阻止了角色越权和不变式违规，任务成功率、token 和任务意图约束仍未达标 |
-
-未测的东西在 [EVAL.md](EVAL.md) 与各验收记录里逐条标着，没有藏。
-
-**已知边界**：留出集 10/10 证明的是「配置冻结后不退化」，不是「检索对真实运营口语有效」——
-出题与标注都按原文小节生成，那是「小节↔问题」的一一映射。
-
-## 文档
-
-- [技术设计](docs/ARBITER-TDD.md) · [评测报告](EVAL.md) · [分层图](docs/ARCHITECTURE-MAP.md)
-- [运营 Agent 规格](docs/OPS-AGENT-SPEC.md) · [M5 检索对照](docs/OPS-M5-rag.md) · [M6 成本与对照](docs/OPS-M6-model-cost.md)
-- [接入 LangChain 这类框架](docs/INTEGRATION.md)
+[运行时设计](docs/ARBITER-TDD.md) · [分层图](docs/ARCHITECTURE-MAP.md) · [运营 Agent 规格](docs/OPS-AGENT-SPEC.md) · [框架接入](docs/INTEGRATION.md)
