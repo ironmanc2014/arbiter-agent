@@ -44,3 +44,5 @@ python scripts/pin_kernel.py
 ```
 
 现场运行入口与讲解时间轴见 [90 秒演示稿](docs/W8-demo.md)。
+
+早期提示词探针、阶段验收和当时配套的脚本可按同一个提交核对。[历史报告和原始数据](https://github.com/ironmanc2014/arbiter-agent/tree/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs) · [早期验收脚本](https://github.com/ironmanc2014/arbiter-agent/tree/fc8db1ab6220b72b54c7364a7c441a34068234e3/scripts)

@@ -4,7 +4,7 @@
 
 运营人员通过中文请求给指定玩家补偿金币。服务查询玩家和运营规范，生成可核对的草稿，发起审批，并在另一名运营主管批准后写入账本。主管可以对已入账的补偿执行冲正。首版使用合成玩家、示例规范和本地 SQLite 账本，演示数据由夹具初始化。目标交付是可复跑的 Agent 写入流程和一份有原始记录的评测报告。
 
-[项目背景](OPS-AGENT-PLAN.md) · [Arbiter 设计](ARBITER-TDD.md)
+[项目背景](https://github.com/ironmanc2014/arbiter-agent/blob/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs/OPS-AGENT-PLAN.md) · [Arbiter 设计](ARBITER-TDD.md)
 
 ## 1. 首版范围和示例
 
@@ -220,14 +220,14 @@ python deploy/verify_ops.py --local --sessions 20
 
 BM25 评测只比较检索排名。QA 清单声明固定文档版本，每题保存显式 gold chunk、答案和标注依据。份额 Recall@5 对每题的前五名 gold 覆盖比例取平均，用于观察检索趋势。严格 Recall@5 统计所有 gold 都进入前五的题目比例，用于 M5 修复验收。MRR@10 对逐题首个 gold 在前十名中的倒数排名取平均。M2 的份额 Recall@5 为 0.8833，严格 Recall@5 为 0.8667（26/30），只适用于这批 5 份示例规范和 28 个 chunk。对外引用时同时注明计分口径。标注依据维护在 QA 清单中，报告从清单载入。
 
-M5 逐题检查 M2 的四道未完整召回题。`qa-06` 命中一条 gold chunk 时，该题 Recall@5 为 0.5，两条都进入前五时才算完整召回并通过修复验收。其余三题各需要一条 gold chunk。[M2 基线报告](OPS-M2-bm25.json)
+M5 逐题检查 M2 的四道未完整召回题。`qa-06` 命中一条 gold chunk 时，该题 Recall@5 为 0.5，两条都进入前五时才算完整召回并通过修复验收。其余三题各需要一条 gold chunk。[M2 基线报告](https://github.com/ironmanc2014/arbiter-agent/blob/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs/OPS-M2-bm25.json)
 
 完成原 30 题的对照并固定检索配置后，使用同一批文档的 10 道新题复核。新题独立撰写，不参与调参，gold 逐题提交人工复核。用相同的检索配置运行，单独报告两种 Recall@5、MRR@10 和逐题结果。[M5 实测报告](OPS-M5-rag.md)
 
 M6 的真实模型会话基线使用固定的模型、配置和场景。报告保留失败会话的已消耗用量，并记录真实模型调用的用量覆盖率。本地 Qwen 基线完成一次完整会话，输入 1,045、输出 150 token，3 次请求全部返回用量。M4 脚本会话的外部用量为 0，适用范围为本地流程验收。[M6 用量基线](OPS-M6-model-cost.md)
 
 ```powershell
-python -m eval.ops_rag --out docs/OPS-M2-bm25.json
+python -m eval.ops_rag --out (Join-Path $env:TEMP ('ops-bm25-' + [guid]::NewGuid() + '.json'))
 ```
 
 评测报告保留代码版本、夹具版本、模型或脚本配置、随机种子、失败原因和命令输出。提交面试材料时用一次合法补偿和一次被拒申请演示全链路，再展示冲正及重放的业务结果。

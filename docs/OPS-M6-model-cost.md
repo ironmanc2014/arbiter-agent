@@ -8,7 +8,7 @@
 
 耗时从 Agent 开始处理到冲正及重放核对完成。SDK 自动重试关闭，评测按每次请求尝试记录端点用量。端点返回缺失时保留空值。表中是单次本机运行的实际 token 数，范围为该模型、任务和配置。[成功会话原始记录](OPS-M6-model-cost.json)
 
-探索期间，第一版提示出现过早提案，终止前 3 次调用含 1 次重试，输入 603、输出 161 token。第二版在第三轮重复检索，3 次调用，输入 1,082、输出 142 token。最终提示在每轮声明当前动作和出参，草稿阶段仍通过原有的引用与写入校验。另有诊断调用。[第一版失败复跑](OPS-M6-model-cost-v1-replay.json) · [第二版失败复跑](OPS-M6-model-cost-v2-replay.json)
+探索期间，第一版提示出现过早提案，终止前 3 次调用含 1 次重试，输入 603、输出 161 token。第二版在第三轮重复检索，3 次调用，输入 1,082、输出 142 token。最终提示在每轮声明当前动作和出参，草稿阶段仍通过原有的引用与写入校验。另有诊断调用。[第一版失败复跑](https://github.com/ironmanc2014/arbiter-agent/blob/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs/OPS-M6-model-cost-v1-replay.json) · [第二版失败复跑](https://github.com/ironmanc2014/arbiter-agent/blob/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs/OPS-M6-model-cost-v2-replay.json)
 
 ## 复跑
 
@@ -28,7 +28,7 @@ python -X utf8 -m eval.ops_model_cost --base-url http://127.0.0.1:18447/v1 --mod
 
 ## M6 三组实验的口径与结论（补记 2026-12-09）
 
-三份原始记录：`OPS-M6-retrieval-probe.json`、`OPS-M6-retrieval.json`、`OPS-M6-topology.json`。
+三份原始记录：[OPS-M6-retrieval-probe.json](https://github.com/ironmanc2014/arbiter-agent/blob/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs/OPS-M6-retrieval-probe.json)、`OPS-M6-retrieval.json`、`OPS-M6-topology.json`。
 12 条运营场景，模型 `qwen2.5-1.5b-instruct-q4_k_m`。
 
 ### 1. 模型参与度不同，三组不能混为一谈

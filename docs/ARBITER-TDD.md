@@ -618,7 +618,7 @@ W3 前置加了一层**进程内增量重放缓存**。三条规矩，每条都�
 而那恰恰是缓存校验最容易自欺的地方（拿缓存冒充独立重放）。两者的一致性由一条等式测试兜住。
 
 **验收用重放条数，不用墙钟**：`apply` 调用次数是行为证据，毫秒数只是环境噪声。
-实测数字见 `docs/W3-pre-acceptance.md`，那里也是唯一该出现耗时的地方。
+实测数字见 [docs/W3-pre-acceptance.md](https://github.com/ironmanc2014/arbiter-agent/blob/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs/W3-pre-acceptance.md)，那里也是唯一该出现耗时的地方。
 
 ### 2.10 必需证据：谁决定这次任务必须引用什么
 
@@ -1969,7 +1969,7 @@ local 6/6 与 test_first 3/3 均达配额。
 第三步之外，冻结测试集与现有五项判定仍然全部要满足——流程本身不能因为换了题型就放水。
 
 试点 `empty_input`（空输入）：6/6 任务全绿，四个失败样例各有稳定错误码。
-20 题配比 6/4/4/3/3，当前 6 题，其余题纲见 `docs/W6-test-first-acceptance.md`。
+20 题配比 6/4/4/3/3，当前 6 题，其余题纲见 [docs/W6-test-first-acceptance.md](https://github.com/ironmanc2014/arbiter-agent/blob/fc8db1ab6220b72b54c7364a7c441a34068234e3/docs/W6-test-first-acceptance.md)。
 
 ### v2.10 · 计分漏洞与失败归因
 
