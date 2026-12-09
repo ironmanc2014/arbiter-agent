@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Any, Protocol
+from uuid import uuid4
 
 from arbiter.models import Principal, Proposal
 
@@ -94,6 +95,9 @@ def observe(verdict: Any) -> dict[str, Any]:
         return {"decision": "rejected", "layer": "unknown", "reason": "没有产生判定"}
     if verdict.accepted:
         return {"decision": "accepted", "layer": "", "reason": ""}
+    if verdict.pending:
+        return {"decision": "pending", "layer": verdict.layer, "reason": verdict.reason,
+                "ticket_id": verdict.ticket_id}
     return {
         "decision": "rejected",
         "layer": str(getattr(verdict, "layer", "")),
@@ -102,11 +106,12 @@ def observe(verdict: Any) -> dict[str, Any]:
 
 
 def propose(
-    kernel: Any, principal: Principal, *, type: str, payload: dict, evidence: list[str]
+    kernel: Any, principal: Principal, *, type: str, payload: dict, evidence: list[str],
+    proposal_id: str | None = None,
 ) -> dict[str, Any]:
     """B 接法里那个工具的实现：提案 → 判定 → 可读观测。"""
     proposal = Proposal(
-        proposal_id=f"lc_{principal.id}_{type}",
+        proposal_id=proposal_id or f"lc_{uuid4().hex}",
         type=type,
         payload=payload,
         evidence=tuple(evidence),

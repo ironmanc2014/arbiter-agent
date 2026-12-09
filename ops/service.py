@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 from collections.abc import AsyncIterator, Callable, Mapping
@@ -56,6 +57,10 @@ _ERROR_STATUS = {
     "idempotency_conflict": 409,
     "unknown_model": 400,
     "model_unconfigured": 503,
+    "workflow_not_found": 404,
+    "workflow_unavailable": 503,
+    "workflow_model_failed": 502,
+    "unknown_player": 404,
 }
 
 _Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -94,9 +99,23 @@ class ReversalBody(_Body):
     idempotency_key: _Text
 
 
+class WorkflowBody(_Body):
+    workflow_id: _SessionId
+    kind: Literal["review", "compensation"]
+    instruction: _Text
+    model: ModelAlias | None = None
+
+
+class WorkflowDecision(_Body):
+    decision: Literal["approve", "deny"]
+    reason: str = ""
+
+
 class _Runtime:
     def __init__(self, path: Path, business_day: Callable[[], str] | None, models: ModelCatalog) -> None:
         self.models = models
+        self.checkpoint_path = path.with_name(path.name + ".workflows.sqlite3")
+        self._workflows = None
         self.retriever = RunbookRetriever(BM25Index(load_chunks(_RUNBOOK, versions=_DOC_VERSIONS)))
         self.reference_chunks = self.retriever.search(_SEARCH_QUERY, call_index=0, head_seq=0).chunks
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -109,6 +128,42 @@ class _Runtime:
         except BaseException:
             self.store.close()
             raise
+
+    def close(self) -> None:
+        try:
+            if self._workflows is not None:
+                self._workflows.close()
+        finally:
+            self.store.close()
+
+    def workflows(self):
+        if self._workflows is None:
+            try:
+                from workflows.graph import WorkflowService
+            except ModuleNotFoundError as error:
+                if error.name and error.name.startswith(("langchain", "langgraph", "langsmith")):
+                    raise OpsError("workflow_unavailable", "服务端需安装 requirements-workflows.txt") from None
+                raise
+            tracing = os.environ.get("LANGSMITH_TRACING", "").lower() == "true"
+            self._workflows = WorkflowService(
+                self.checkpoint_path, self.application, self.retriever, tracing=tracing
+            )
+        return self._workflows
+
+    def start_workflow(self, principal: Principal, body: WorkflowBody) -> dict:
+        workflows = self.workflows()
+        alias = self.models.resolve(body.model)
+        args = (principal, body.workflow_id, body.kind, body.instruction)
+        if body.kind == "compensation" or alias == "demo":
+            return workflows.start(*args)
+        from langgraph.errors import GraphRecursionError
+        from openai import OpenAIError
+
+        try:
+            with self.models.endpoints[alias].open_review_model() as model:
+                return workflows.start(*args, model=model)
+        except (OpenAIError, GraphRecursionError):
+            raise OpsError("workflow_model_failed", "模型调用失败或用尽工具回合，可使用同一流程 ID 重试") from None
 
     def check_session(self, principal: Principal, session_id: str) -> None:
         previous = self.traces.get(session_id)
@@ -206,8 +261,21 @@ def create_app(
     business_day: Callable[[], str] | None = None,
 ) -> FastAPI:
     models = ModelCatalog.from_env()
-    login = dict(_DEMO_TOKENS if tokens is None else tokens)
-    if any(not token or account not in _ACCOUNTS for token, account in login.items()):
+    configured = os.environ.get("OPS_TOKENS_JSON")
+    demo_login = tokens is None and configured is None
+    if tokens is not None:
+        login = dict(tokens)
+    elif demo_login:
+        login = dict(_DEMO_TOKENS)
+    else:
+        try:
+            login = json.loads(configured)
+        except (ValueError, TypeError):
+            raise ValueError("OPS_TOKENS_JSON 必须是令牌到运营账号的 JSON 对象") from None
+    if not isinstance(login, dict) or not login or any(
+        not isinstance(token, str) or not token.strip() or not isinstance(account, str) or account not in _ACCOUNTS
+        for token, account in login.items()
+    ):
         raise ValueError("HTTP 登录配置含空令牌或未知账号")
 
     @asynccontextmanager
@@ -220,7 +288,7 @@ def create_app(
             try:
                 yield
             finally:
-                await loop.run_in_executor(writer, runtime.store.close)
+                await loop.run_in_executor(writer, runtime.close)
 
     application = FastAPI(title="Arbiter Ops", lifespan=lifespan)
 
@@ -271,6 +339,34 @@ def create_app(
     @application.get("/models")
     async def list_models(principal: Principal = Depends(authenticate)) -> dict:
         return models.public()
+
+    @application.get("/settings")
+    async def settings() -> dict:
+        return {"demo_login": demo_login}
+
+    @application.get("/account")
+    async def account(principal: Principal = Depends(authenticate)) -> dict:
+        return {"id": principal.id, "role": _ACCOUNTS[principal.id]}
+
+    @application.get("/players/{player_id}")
+    async def player(player_id: str, principal: Principal = Depends(authenticate)) -> dict:
+        return await dispatch(application.state.runtime.application.query_player, principal, player_id)
+
+    @application.post("/workflows")
+    async def start_workflow(body: WorkflowBody, principal: Principal = Depends(authenticate)) -> dict:
+        return await dispatch(application.state.runtime.start_workflow, principal, body)
+
+    @application.get("/workflows/{workflow_id}")
+    async def workflow(workflow_id: _SessionId, principal: Principal = Depends(authenticate)) -> dict:
+        return await dispatch(lambda: application.state.runtime.workflows().get(principal, workflow_id))
+
+    @application.post("/workflows/{workflow_id}/resume")
+    async def resume_workflow(
+        workflow_id: _SessionId, body: WorkflowDecision, principal: Principal = Depends(authenticate)
+    ) -> dict:
+        return await dispatch(lambda: application.state.runtime.workflows().resume(
+            principal, workflow_id, body.decision, body.reason
+        ))
 
     @application.post("/chat", response_model=None)
     async def chat(

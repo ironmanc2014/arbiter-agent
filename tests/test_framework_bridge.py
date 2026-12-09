@@ -107,6 +107,14 @@ class ProposeToolTests(unittest.TestCase):
         )
         self.assertEqual(self.store.event_count(), before)
 
+    def test_two_distinct_calls_get_different_proposal_ids(self):
+        for _ in range(2):
+            result = propose(self.kernel, Principal("visitor"), type="offer_trade",
+                             payload={"coins": 2}, evidence=[self.dialogue])
+            self.assertEqual(result["layer"], "s1")
+        self.assertEqual(self.store.raw_connection().execute(
+            "SELECT COUNT(DISTINCT proposal_id) FROM proposals").fetchone()[0], 2)
+
     def test_schema_tells_the_agent_not_to_resend_identical_content(self) -> None:
         text = PROPOSE_TOOL_SCHEMA["description"]
         self.assertIn("reason", text)
@@ -114,6 +122,11 @@ class ProposeToolTests(unittest.TestCase):
 
 
 class ObserveTests(unittest.TestCase):
+    def test_pending_preserves_the_ticket(self):
+        from arbiter.models import Verdict
+        result = observe(Verdict("pending", "s4a", "等待审批", "p1", ticket_id="t1"))
+        self.assertEqual((result["decision"], result["ticket_id"]), ("pending", "t1"))
+
     def test_none_verdict_is_not_silently_accepted(self) -> None:
         self.assertEqual(observe(None)["decision"], "rejected")
 

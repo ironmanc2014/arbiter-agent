@@ -221,6 +221,14 @@ class OpsApplication:
         ).fetchall()
         return tuple(self._advance(row) for row in rows)
 
+    def approval_record(self, ticket_id: str) -> dict[str, str] | None:
+        """Read the human decision actually recorded for this ticket."""
+        row = self._conn.execute(
+            "SELECT approver_id AS approver, decision, reason FROM ops_approvals WHERE ticket_id = ?",
+            (ticket_id,),
+        ).fetchone()
+        return dict(row) if row else None
+
     def _find_operation(self, owner: str, kind: str, key: str) -> sqlite3.Row | None:
         return self._conn.execute(
             "SELECT * FROM ops_operations WHERE owner = ? AND kind = ? AND idempotency_key = ?",

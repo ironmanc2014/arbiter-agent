@@ -1,3 +1,4 @@
+-r requirements-workflows.txt
 anyio==4.12.1
 fastapi==0.135.1
 httpx==0.28.1

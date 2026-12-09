@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Annotated
 
@@ -21,9 +23,7 @@ class ModelEndpoint(BaseModel):
     api_key_env: Annotated[str, StringConstraints(pattern=r"^[A-Za-z_][A-Za-z0-9_]*$")] | None = None
     timeout_s: float = Field(default=30, gt=0, allow_inf_nan=False)
 
-    def open_client(self):
-        from openai import OpenAI
-
+    def _key(self) -> str:
         if self.api_key_env:
             key = os.environ.get(self.api_key_env)
         elif self.base_url.host in {"localhost", "127.0.0.1", "[::1]"}:
@@ -32,7 +32,28 @@ class ModelEndpoint(BaseModel):
             key = os.environ.get("ARBITER_API_KEY") or os.environ.get("OPENAI_API_KEY")
         if not key:
             raise OpsError("model_unconfigured", "模型端点缺少服务端凭据")
-        return OpenAI(api_key=key, base_url=str(self.base_url), timeout=self.timeout_s, max_retries=0)
+        return key
+
+    def open_client(self):
+        from openai import OpenAI
+
+        return OpenAI(api_key=self._key(), base_url=str(self.base_url), timeout=self.timeout_s, max_retries=0)
+
+    @contextmanager
+    def open_review_model(self):
+        from langchain_openai import ChatOpenAI
+
+        chat = ChatOpenAI(
+            model=self.model, api_key=self._key(), base_url=str(self.base_url),
+            timeout=self.timeout_s, max_retries=0, temperature=0, use_responses_api=False,
+        )
+        try:
+            yield chat
+        finally:
+            try:
+                chat.root_client.close()
+            finally:
+                asyncio.run(chat.root_async_client.close())
 
 
 @dataclass(frozen=True, slots=True)
