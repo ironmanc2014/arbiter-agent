@@ -27,10 +27,13 @@ from rag.chunk import load_chunks
 from rag.index import BM25Index
 
 from .application import OpsApplication, OpsError
+from .autonomous import AutonomousOpsAgent
 from .loop import OpsAgent
+from .model_transport import MeteredChat
+from .models_config import ModelAlias, ModelCatalog
 from .pack import OpsPack
 from .planner import plan_compensation
-from .retrieval import RunbookRetriever
+from .retrieval import RunbookRead, RunbookRetriever
 from .trace import OpsTraceStore
 
 _RUNBOOK = Path(__file__).resolve().parents[1] / "corpus" / "ops_runbook"
@@ -51,6 +54,8 @@ _ERROR_STATUS = {
     "ticket_not_found": 404,
     "trace_not_found": 404,
     "idempotency_conflict": 409,
+    "unknown_model": 400,
+    "model_unconfigured": 503,
 }
 
 _Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -69,6 +74,7 @@ class _Body(BaseModel):
 class ChatBody(_Body):
     session_id: _SessionId
     instruction: _Text
+    model: ModelAlias | None = None
 
 
 class ProposalBody(_Body):
@@ -89,7 +95,8 @@ class ReversalBody(_Body):
 
 
 class _Runtime:
-    def __init__(self, path: Path, business_day: Callable[[], str] | None) -> None:
+    def __init__(self, path: Path, business_day: Callable[[], str] | None, models: ModelCatalog) -> None:
+        self.models = models
         self.retriever = RunbookRetriever(BM25Index(load_chunks(_RUNBOOK, versions=_DOC_VERSIONS)))
         self.reference_chunks = self.retriever.search(_SEARCH_QUERY, call_index=0, head_seq=0).chunks
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,15 +115,8 @@ class _Runtime:
         if previous is not None and previous["principal"] != principal.id:
             raise OpsError("trace_not_found", "当前账号无权访问该会话")
 
-    def chat(
-        self, principal: Principal, body: ChatBody, progress: _Progress | None = None,
-    ) -> dict:
-        started = perf_counter()
-        self.check_session(principal, body.session_id)
-        if progress is not None:
-            progress("status", {"status": "running", "session_id": body.session_id})
-
-        plan = plan_compensation(body.instruction)
+    def _demo_agent(self, instruction: str) -> OpsAgent:
+        plan = plan_compensation(instruction)
         responses = []
         if plan.status == "ready":
             responses = [
@@ -131,17 +131,52 @@ class _Runtime:
                     "citations": [chunk.chunk_id for chunk in self.reference_chunks[:1]],
                 }),
             ]
-        agent = OpsAgent(
+        return OpsAgent(
             self.application, self.retriever, ScriptedTransport(responses), counter=HeuristicCounter()
         )
+
+    def chat(
+        self, principal: Principal, body: ChatBody, progress: _Progress | None = None,
+    ) -> dict:
+        started = perf_counter()
+        self.check_session(principal, body.session_id)
+        alias = self.models.resolve(body.model)
+        mode = "scripted" if alias == "demo" else "openai_compatible"
+        if progress is not None:
+            progress("status", {"status": "running", "session_id": body.session_id, "model": alias})
+        retrievals = []
+
+        def on_runbook(read: RunbookRead) -> None:
+            retrievals.append({
+                "query": read.outcome.call.args["query"], "call_index": read.outcome.call.index,
+                "chunks": [asdict(chunk) for chunk in read.chunks],
+            })
+
         def on_tool(summary: dict) -> None:
             if progress is not None:
                 progress("tool", summary)
 
-        result = asdict(agent.run(principal, body.session_id, body.instruction, on_tool=on_tool))
+        def run(agent: OpsAgent) -> dict:
+            outcome = agent.run(
+                principal, body.session_id, body.instruction, on_tool=on_tool, on_runbook=on_runbook
+            )
+            return {**asdict(outcome), "model": alias, "model_mode": mode, "retrievals": retrievals}
+
+        usage = None
+        if alias == "demo":
+            result = run(self._demo_agent(body.instruction))
+        else:
+            endpoint = self.models.endpoints[alias]
+            with endpoint.open_client() as client:
+                transport = MeteredChat(client, endpoint.model)
+                result = run(AutonomousOpsAgent(
+                    self.application, self.retriever, transport, counter=HeuristicCounter()
+                ))
+                usage = transport.report()
+                result["model_usage"] = usage
         self.traces.record(
             body.session_id, principal.id, result, latency_ms=(perf_counter() - started) * 1000,
-            model_calls=0, usage=None,
+            model_calls=usage["model_calls"] if usage else 0, usage=usage,
         )
         return result
 
@@ -170,6 +205,7 @@ def create_app(
     tokens: Mapping[str, str] | None = None,
     business_day: Callable[[], str] | None = None,
 ) -> FastAPI:
+    models = ModelCatalog.from_env()
     login = dict(_DEMO_TOKENS if tokens is None else tokens)
     if any(not token or account not in _ACCOUNTS for token, account in login.items()):
         raise ValueError("HTTP 登录配置含空令牌或未知账号")
@@ -178,7 +214,7 @@ def create_app(
     async def lifespan(application: FastAPI):
         with ThreadPoolExecutor(max_workers=1, thread_name_prefix="ops-writer") as writer:
             loop = asyncio.get_running_loop()
-            runtime = await loop.run_in_executor(writer, _Runtime, Path(db_path), business_day)
+            runtime = await loop.run_in_executor(writer, _Runtime, Path(db_path), business_day, models)
             application.state.writer = writer
             application.state.runtime = runtime
             try:
@@ -232,10 +268,15 @@ def create_app(
             headers={"WWW-Authenticate": "Bearer"} if status == 401 else None,
         )
 
+    @application.get("/models")
+    async def list_models(principal: Principal = Depends(authenticate)) -> dict:
+        return models.public()
+
     @application.post("/chat", response_model=None)
     async def chat(
         body: ChatBody, request: Request, principal: Principal = Depends(authenticate),
     ) -> dict | StreamingResponse:
+        models.resolve(body.model)
         media_types = request.headers.get("accept", "").lower().split(",")
         if any(value.partition(";")[0].strip() == "text/event-stream" for value in media_types):
             await dispatch(application.state.runtime.check_session, principal, body.session_id)

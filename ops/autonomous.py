@@ -23,7 +23,10 @@ MAX_ROUNDS = 5
 
 _READERS = {
     "query_player": '查询玩家用 {"action":"tool","tool":"query_player","args":{"player_id":"玩家 ID"}}',
-    "search_runbook": '查询规范用 {"action":"tool","tool":"search_runbook","args":{"query":"自行拟定的检索词"}}',
+    "search_runbook": (
+        '查询规范用 {"action":"tool","tool":"search_runbook","args":{"query":"补偿 金额 审批"}}。'
+        "结合本次任务选择具体的业务关键词。"
+    ),
 }
 _DRAFT_CONTRACT = (
     "草稿原样使用任务参数中的玩家、整数金额和事由。"
@@ -85,6 +88,7 @@ class AutonomousOpsAgent(OpsAgent):
     def run(
         self, principal: Principal, session_id: str, instruction: str, *,
         on_runbook: Callable[[RunbookRead], None] | None = None,
+        on_tool: Callable[[dict[str, object]], None] | None = None,
     ) -> AutonomousResult:
         plan = plan_compensation(instruction)
         if not session_id:
@@ -149,7 +153,9 @@ class AutonomousOpsAgent(OpsAgent):
                     turn.action = call.tool
                     turn.arguments = dict(call.args)
                     if call.tool == "query_player":
-                        tool_results.append(self._query_player(principal, call, index, head, plan.player_id))
+                        player = self._query_player(principal, call, index, head, plan.player_id)
+                        tool_results.append(player)
+                        summary = {"action": call.tool, "player_id": plan.player_id, "status": player.status}
                     elif call.tool == "search_runbook":
                         query = call.args.get("query")
                         if set(call.args) != {"query"} or not isinstance(query, str) or not query.strip():
@@ -159,9 +165,15 @@ class AutonomousOpsAgent(OpsAgent):
                         tool_results.append(read.outcome)
                         if on_runbook is not None:
                             on_runbook(read)
+                        summary = {
+                            "action": call.tool, "status": read.outcome.status,
+                            "retrieved_chunk_ids": [chunk.chunk_id for chunk in read.chunks],
+                        }
                     else:
                         raise OpsError("tool_not_allowed", "本会话仅可查询玩家和运营规范")
                     actions.append(call.tool)
+                    if on_tool is not None:
+                        on_tool(summary)
                     turn.status = "read"
                     feedback = ""
                     continue

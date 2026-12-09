@@ -26,7 +26,7 @@ from arbiter.tools import ToolCall, ToolOutcome
 from bench.scripted_model import ScriptedTransport, ok_response
 from packs import world
 
-from .ops_model_cost import MeteredChat
+from ops.model_transport import MeteredChat
 
 _ROOT = Path(__file__).resolve().parents[1]
 _BUDGET = 2048
@@ -360,7 +360,7 @@ def evaluate(
             "max_attempts_per_round": _ATTEMPTS,
             "sources_sha256": {
                 filename: sha256((_ROOT / filename).read_bytes()).hexdigest()
-                for filename in ("eval/e6_world.py", "eval/ops_model_cost.py", "packs/world.py")
+                for filename in ("eval/e6_world.py", "ops/model_transport.py", "packs/world.py")
             },
         },
         "summary": summary,

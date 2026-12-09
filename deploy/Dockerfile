@@ -8,7 +8,7 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 RUN python -m pip install --no-cache-dir \
-        fastapi==0.135.1 pydantic==2.12.5 uvicorn==0.42.0 \
+        fastapi==0.135.1 pydantic==2.12.5 uvicorn==0.42.0 openai==2.29.0 \
     && mkdir /data \
     && chown 10001:10001 /data
 

@@ -27,7 +27,7 @@ from rag.hybrid import HybridIndex
 from rag.index import BM25Index, SearchHit
 
 from .ops_evidence_agent import EvidenceAdvisor
-from .ops_model_cost import MeteredChat
+from ops.model_transport import MeteredChat
 
 _ROOT = Path(__file__).resolve().parents[1]
 _RUNBOOKS = _ROOT / "corpus" / "ops_runbook"
@@ -51,7 +51,7 @@ _BUSINESS_DAY = "2026-12-09"
 _PLAYER_ID = "player_001"
 _UNDELIVERED_CITATION = "m6-fixture@v1#undelivered"
 _EXPERIMENT_FILES = (
-    "eval/ops_cases.py", "eval/ops_model_cost.py", "eval/ops_evidence_agent.py",
+    "eval/ops_cases.py", "ops/model_transport.py", "eval/ops_evidence_agent.py",
     "ops/loop.py", "ops/retrieval.py", "ops/application.py",
 )
 
