@@ -1,17 +1,16 @@
 """通过真实的 SDK HTTP 请求核对模型选择、回合记录及审批前的写入边界。"""
 
 import json
-import os
 import tempfile
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from ops.service import create_app
+from tests.support import temporary_env
 
 
 class ServiceModelTests(unittest.TestCase):
@@ -66,7 +65,7 @@ class ServiceModelTests(unittest.TestCase):
                 }),
             }
             try:
-                with patch.dict(os.environ, env), TestClient(create_app(Path(tmp) / "db")) as api:
+                with temporary_env(env), TestClient(create_app(Path(tmp) / "db")) as api:
                     self.assertEqual(api.get("/models").status_code, 401)
                     catalog = api.get("/models", headers=operator)
                     self.assertEqual(catalog.json()["default"], "local")

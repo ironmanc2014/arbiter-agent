@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import os
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -11,6 +13,21 @@ from arbiter.replay import replay_from_genesis
 from packs import ledger
 
 EventSpec = tuple[str, Mapping[str, Any]]
+
+
+@contextmanager
+def temporary_env(values: Mapping[str, str]):
+    """Only restore fixture keys; clearing Windows' environment drops unrelated empty variables."""
+    previous = {key: os.environ.get(key) for key in values}
+    try:
+        os.environ.update(values)
+        yield
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
 
 # 五条固定事件：两条开户、两次存款、一条备注。
 # 手算得出终态，所以黄金向量可以直接对照（见 test_golden_vectors.py）。

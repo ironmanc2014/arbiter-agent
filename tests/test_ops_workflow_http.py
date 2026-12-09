@@ -1,21 +1,20 @@
 import importlib.util
 import json
-import os
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from ops.service import create_app
+from tests.support import temporary_env
 
 
 class WorkflowHTTPTests(unittest.TestCase):
     def setUp(self):
         directory = self.enterContext(tempfile.TemporaryDirectory())
         self.db = Path(directory) / "ops.db"
-        self.enterContext(patch.dict(os.environ, {
+        self.enterContext(temporary_env({
             "OPS_TOKENS_JSON": json.dumps({"fixture-op": "operator_01", "fixture-lead": "lead_01"}),
             "ARBITER_DEFAULT_MODEL": "demo", "ARBITER_MODELS_JSON": "{}",
         }))
